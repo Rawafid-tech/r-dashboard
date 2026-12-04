@@ -59,7 +59,8 @@
     "createdAt": "Created",
     "carrierState": "Carrier status",
     "actions": "Actions",
-    "openMenu": "Actions for order {{number}}"
+    "openMenu": "Actions for order {{number}}",
+    "openTrackingPage": "Open the tracking page for {{tracking}}"
   },
   "kind": {
     "return": "Return",
@@ -104,7 +105,9 @@
   "actions": {
     "viewDetails": "View details",
     "printLabel": "Print label",
-    "cancel": "Cancel shipment"
+    "cancel": "Cancel shipment",
+    "openTrackingPage": "Open tracking page",
+    "copyTrackingLink": "Copy tracking link"
   },
   "timeline": {
     "states": {
@@ -335,5 +338,9 @@
     "empty": "No shipments for this order yet.",
     "loadFailed": "Could not load shipments",
     "viewAll": "Open shipments"
+  },
+  "trackingLink": {
+    "copied": "Tracking link copied",
+    "copyFailed": "Couldn't copy the link. Open the tracking page and copy it from the address bar."
   }
 }

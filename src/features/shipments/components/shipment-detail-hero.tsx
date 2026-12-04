@@ -1,4 +1,4 @@
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft, Copy, ExternalLink, Printer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ShipmentStatusBadge } from "@/features/shipments/components/shipment-status-badge";
@@ -11,6 +11,10 @@ import { shipmentCarrierLabel } from "@/features/shipments/lib/shipment-connecti
 import { ShipmentKindBadge } from "@/features/shipments/components/shipment-kind-badge";
 import { getShipmentKind } from "@/features/shipments/lib/shipment-kind";
 import { carrierStateText, isHeldForSupport } from "@/features/shipments/lib/shipment-held";
+import {
+  shipmentTrackingUrl,
+  useCopyTrackingLink,
+} from "@/features/shipments/lib/shipment-tracking-link";
 import type { Shipment } from "@/features/shipments/types";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { Button } from "@/shared/components/ui";
@@ -45,6 +49,8 @@ export function ShipmentDetailHero({
   const carrierText = carrierStateText(shipment.carrierState, t);
   const locale = useLocaleStore((state) => state.locale);
   const showCancelWithCarrier = canManage && cancelsWithCarrierOnly(shipment);
+  const trackingUrl = canRead ? shipmentTrackingUrl(shipment) : null;
+  const copyTrackingLink = useCopyTrackingLink();
 
   return (
     <div className="space-y-4">
@@ -104,6 +110,25 @@ export function ShipmentDetailHero({
         }
         actions={
           <div className="flex flex-wrap gap-2">
+            {trackingUrl ? (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void copyTrackingLink(trackingUrl)}
+                >
+                  <Copy aria-hidden="true" />
+                  {t("actions.copyTrackingLink")}
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <a href={trackingUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink aria-hidden="true" />
+                    {t("actions.openTrackingPage")}
+                  </a>
+                </Button>
+              </>
+            ) : null}
             {canRead && canPrint ? (
               <Button
                 type="button"

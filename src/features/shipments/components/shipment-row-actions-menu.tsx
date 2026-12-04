@@ -1,9 +1,14 @@
-import { Ban, Eye, Printer } from "lucide-react";
+import { Ban, Copy, ExternalLink, Eye, Printer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   canCancelShipment,
   canPrintShipmentLabel,
 } from "@/features/shipments/lib/shipment-actions";
+import {
+  openTrackingPage,
+  shipmentTrackingUrl,
+  useCopyTrackingLink,
+} from "@/features/shipments/lib/shipment-tracking-link";
 import type { Shipment } from "@/features/shipments/types";
 import {
   TableRowActionsMenu,
@@ -34,6 +39,8 @@ export function ShipmentRowActionsMenu({
   const canManage = hasPermission(MerchantPermission.SHIPMENT_MANAGE);
   const canPrint = canPrintShipmentLabel(shipment);
   const canCancel = canCancelShipment(shipment);
+  const trackingUrl = shipmentTrackingUrl(shipment);
+  const copyTrackingLink = useCopyTrackingLink();
 
   if (!canRead && !canManage) {
     return null;
@@ -62,6 +69,22 @@ export function ShipmentRowActionsMenu({
           >
             {t("actions.printLabel")}
           </TableRowActionsMenuItem>
+        ) : null}
+        {canRead && trackingUrl ? (
+          <>
+            <TableRowActionsMenuItem
+              icon={ExternalLink}
+              onSelect={() => openTrackingPage(trackingUrl)}
+            >
+              {t("actions.openTrackingPage")}
+            </TableRowActionsMenuItem>
+            <TableRowActionsMenuItem
+              icon={Copy}
+              onSelect={() => void copyTrackingLink(trackingUrl)}
+            >
+              {t("actions.copyTrackingLink")}
+            </TableRowActionsMenuItem>
+          </>
         ) : null}
         {canManage && canCancel ? (
           <>
