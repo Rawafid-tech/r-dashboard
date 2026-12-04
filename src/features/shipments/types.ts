@@ -166,6 +166,8 @@ export interface Shipment {
   connection: ShipmentConnectionRef;
   pickup: ShipmentPickupRef | null;
   trackingNumber: string | null;
+  /** Public tracking page for this shipment (docs/2026-11-21-public-tracking-page.md). */
+  trackingUrl?: string | null;
   carrierState: ShipmentCarrierState | null;
   district: ShipmentDistrict | null;
   codAmount: number;

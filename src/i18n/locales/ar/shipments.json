@@ -59,7 +59,8 @@
     "createdAt": "تاريخ الإنشاء",
     "carrierState": "حالة الناقل",
     "actions": "إجراءات",
-    "openMenu": "إجراءات للطلب {{number}}"
+    "openMenu": "إجراءات للطلب {{number}}",
+    "openTrackingPage": "فتح صفحة التتبع للشحنة {{tracking}}"
   },
   "kind": {
     "return": "مرتجع",
@@ -104,7 +105,9 @@
   "actions": {
     "viewDetails": "عرض التفاصيل",
     "printLabel": "طباعة البوليصة",
-    "cancel": "إلغاء الشحنة"
+    "cancel": "إلغاء الشحنة",
+    "openTrackingPage": "فتح صفحة التتبع",
+    "copyTrackingLink": "نسخ رابط التتبع"
   },
   "timeline": {
     "states": {
@@ -363,5 +366,9 @@
     "empty": "لا توجد شحنات لهذا الطلب بعد.",
     "loadFailed": "تعذّر تحميل الشحنات",
     "viewAll": "فتح الشحنات"
+  },
+  "trackingLink": {
+    "copied": "تم نسخ رابط التتبع",
+    "copyFailed": "تعذّر نسخ الرابط. افتح صفحة التتبع وانسخه من شريط العنوان."
   }
 }

@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +13,7 @@ import { ShipmentKindBadge } from "@/features/shipments/components/shipment-kind
 import { ShipmentStatusBadge } from "@/features/shipments/components/shipment-status-badge";
 import { getShipmentKind } from "@/features/shipments/lib/shipment-kind";
 import { carrierStateText, isHeldForSupport } from "@/features/shipments/lib/shipment-held";
+import { shipmentTrackingUrl } from "@/features/shipments/lib/shipment-tracking-link";
 import { ShipmentsToolbar } from "@/features/shipments/components/shipments-toolbar";
 import type {
   ShipmentsKindFilter,
@@ -183,14 +185,31 @@ export function ShipmentsDataTable({
       {
         id: "tracking",
         header: t("table.tracking"),
-        cell: (shipment) =>
-          shipment.trackingNumber ? (
-            <Link
-              to={`/shipments/${encodeURIComponent(shipment.id)}`}
-              className="tabular-nums font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              {shipment.trackingNumber}
-            </Link>
+        cell: (shipment) => {
+          const trackingUrl = shipmentTrackingUrl(shipment);
+          return shipment.trackingNumber ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Link
+                to={`/shipments/${encodeURIComponent(shipment.id)}`}
+                className="tabular-nums font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              >
+                {shipment.trackingNumber}
+              </Link>
+              {trackingUrl ? (
+                <a
+                  href={trackingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t("actions.openTrackingPage")}
+                  aria-label={t("table.openTrackingPage", {
+                    tracking: shipment.trackingNumber,
+                  })}
+                  className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                >
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+            </span>
           ) : (
             <Link
               to={`/shipments/${encodeURIComponent(shipment.id)}`}
@@ -198,7 +217,8 @@ export function ShipmentsDataTable({
             >
               {t("table.viewShipment")}
             </Link>
-          ),
+          );
+        },
       },
       {
         id: "receiver",
