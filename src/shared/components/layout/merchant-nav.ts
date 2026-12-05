@@ -5,6 +5,7 @@ import {
   CreditCard,
   LayoutDashboard,
   MapPin,
+  Plug,
   Package,
   RefreshCcw,
   Truck,
@@ -19,6 +20,7 @@ import {
   MerchantPermission,
   type MerchantPermissionCode,
 } from "@/shared/hooks/use-merchant-permissions";
+import { INTEGRATIONS_PAGE_ENABLED } from "@/features/integrations/lib/config";
 
 /** Sidebar sections, rendered in this order. `overview` has no heading. */
 export const MERCHANT_NAV_GROUPS = [
@@ -119,6 +121,19 @@ export const MERCHANT_NAV_ITEMS: MerchantNavItem[] = [
     group: "shipping",
     permissions: [MerchantPermission.PAGE_SENDER_LOCATIONS, MerchantPermission.SENDER_LOCATION_READ],
   },
+
+  // Hidden until the integrations go live (INTEGRATIONS_PAGE_ENABLED).
+  ...(INTEGRATIONS_PAGE_ENABLED
+    ? [
+        {
+          key: "integrations",
+          href: "/integrations",
+          icon: Plug,
+          enabled: true,
+          group: "shipping",
+        } satisfies MerchantNavItem,
+      ]
+    : []),
 
   {
     key: "wallet",

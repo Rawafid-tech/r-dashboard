@@ -41,6 +41,8 @@ import exchangesAr from "./locales/ar/exchanges.json";
 import exchangesEn from "./locales/en/exchanges.json";
 import trackingAr from "./locales/ar/tracking.json";
 import trackingEn from "./locales/en/tracking.json";
+import integrationsAr from "./locales/ar/integrations.json";
+import integrationsEn from "./locales/en/integrations.json";
 
 const resources = {
   ar: {
@@ -63,6 +65,7 @@ const resources = {
     returns: returnsAr,
     exchanges: exchangesAr,
     tracking: trackingAr,
+    integrations: integrationsAr,
   },
   en: {
     common: commonEn,
@@ -84,6 +87,7 @@ const resources = {
     returns: returnsEn,
     exchanges: exchangesEn,
     tracking: trackingEn,
+    integrations: integrationsEn,
   },
 };
 

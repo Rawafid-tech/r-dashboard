@@ -1,0 +1,30 @@
+{
+  "metaTitle": "Integrations — Rawafid",
+  "metaDescription": "Connect your online store to Rawafid.",
+  "hero": {
+    "title": "Integrations",
+    "subtitle": "Connect your online store so its orders reach Rawafid and tracking goes back to your customers."
+  },
+  "comingSoon": "Coming soon",
+  "woo": {
+    "title": "WooCommerce",
+    "description": "A plugin for your WordPress store: send orders to Rawafid, book carriers from the order page, and add tracking to your orders.",
+    "version": "Version {{version}}",
+    "download": "Download the plugin",
+    "checking": "Checking…",
+    "unavailable": "The plugin will be available to download here soon.",
+    "requirements": "Needs WordPress {{wordpress}}+ and PHP {{php}}+",
+    "released": "Released {{date}}",
+    "steps": {
+      "download": "Download the plugin file (.zip).",
+      "upload": "In WordPress, go to Plugins → Add New → Upload Plugin and choose the file.",
+      "activate": "Activate “Rawafid Shipping”.",
+      "connect": "Open WooCommerce → Rawafid and click Connect with Rawafid."
+    },
+    "updates": "New versions appear on your WordPress Updates screen, like any other plugin."
+  },
+  "shopify": {
+    "title": "Shopify",
+    "description": "The Rawafid Shipping app for Shopify will be available on the Shopify App Store."
+  }
+}
