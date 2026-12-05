@@ -16,6 +16,8 @@ export const shipmentKeys = {
   previews: () => [...shipmentKeys.all, "preview"] as const,
   preview: (params: ShipmentPreviewParams) =>
     [...shipmentKeys.previews(), params] as const,
+  quotes: (orderId: string) =>
+    [...shipmentKeys.all, "quotes", orderId] as const,
   bulkPreviews: () => [...shipmentKeys.all, "bulk-preview"] as const,
   bulkPreview: (lines: BulkPreviewLineRequest[]) =>
     [...shipmentKeys.bulkPreviews(), lines] as const,

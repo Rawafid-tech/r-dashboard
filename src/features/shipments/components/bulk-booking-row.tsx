@@ -2,6 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getGovernorateLabel } from "@/features/locations/lib/location-form-errors";
 import { ShipmentCodFeeNote } from "@/features/shipments/components/shipment-cod-fee-note";
+import { ShipmentEstimateLine } from "@/features/shipments/components/shipment-estimate-line";
 import { ShipmentDistrictCombobox } from "@/features/shipments/components/shipment-district-combobox";
 import { DistrictMatchNote } from "@/features/shipments/components/district-match-note";
 import {
@@ -149,6 +150,13 @@ export function BulkBookingRow({
                   pickup={previewLine.pickup}
                   connectionId={previewLine.connection.id}
                   showDefaultWarning={showDefaultPickupWarning}
+                />
+              ) : null}
+              {previewLine?.connection ? (
+                <ShipmentEstimateLine
+                  className="mt-2"
+                  estimate={previewLine.estimate}
+                  reason={previewLine.estimateReason}
                 />
               ) : null}
             </div>

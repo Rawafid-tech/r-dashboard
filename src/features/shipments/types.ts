@@ -2,6 +2,7 @@ export const SHIPMENT_STATUS_VALUES = [
   "BOOKING",
   "BOOKED",
   "IN_TRANSIT",
+  "OUT_FOR_DELIVERY",
   "RETURNING",
   "DELIVERED",
   "RETURNED",
@@ -61,6 +62,28 @@ export interface ShipmentDistrict {
   method?: ShipmentAddressMethod;
 }
 
+/**
+ * A price worked out from the merchant's own rate card — an estimate, never
+ * what the company charged.
+ */
+export interface ShipmentEstimate {
+  currency: string;
+  /** The rate card zone that matched; absent on a booked shipment. */
+  zone?: string | null;
+  shipping: number;
+  codFee: number;
+  total: number;
+  returnPrice: number | null;
+}
+
+export type EstimateReason = "NO_CARD" | "NOT_COVERED" | "NO_RETURN_PRICE";
+
+export interface ShipmentQuote {
+  connection: ShipmentConnectionRef;
+  estimate: ShipmentEstimate | null;
+  estimateReason: EstimateReason | null;
+}
+
 export interface ShipmentOrderRef {
   id: string;
   orderNumber: string;
@@ -85,6 +108,7 @@ export interface ShipmentIssue {
 export const SHIPMENT_TIMELINE_STATE_VALUES = [
   "AWAITING_PICKUP",
   "IN_TRANSIT",
+  "OUT_FOR_DELIVERY",
   "RETURNING",
   "EXCEPTION",
   "DELIVERED",
@@ -176,6 +200,10 @@ export interface Shipment {
   attempts: number | null;
   bookedAt: string | null;
   pickedUpAt: string | null;
+  /** When a courier last went out with it; stays set after a failed attempt (2026-12-05-out-for-delivery.md §2). */
+  outForDeliveryAt?: string | null;
+  /** What the rate card said when it was booked; null without a card. */
+  estimate?: ShipmentEstimate | null;
   deliveredAt: string | null;
   returnedAt: string | null;
   cancelledAt: string | null;
@@ -258,6 +286,8 @@ export interface ShipmentPreview {
   problems: ShipmentProblem[];
   quota: ShipmentQuota | null;
   bookable: boolean;
+  estimate?: ShipmentEstimate | null;
+  estimateReason?: EstimateReason | null;
 }
 
 export interface ShipmentPreviewParams {
@@ -334,6 +364,8 @@ export interface BulkPreviewLine {
   problems: ShipmentProblem[];
   bookable: boolean;
   error: BulkPreviewLineError | null;
+  estimate?: ShipmentEstimate | null;
+  estimateReason?: EstimateReason | null;
 }
 
 export interface BulkPreviewQuota extends ShipmentQuota {

@@ -39,6 +39,10 @@ const ShippingPartnersPage = lazy(() =>
   import("@/app/merchant/shipping-partners-page").then((m) => ({ default: m.ShippingPartnersPage })),
 );
 
+const ShippingRatesPage = lazy(() =>
+  import("@/app/merchant/shipping-rates-page").then((m) => ({ default: m.ShippingRatesPage })),
+);
+
 const ShipmentDetailPage = lazy(() =>
   import("@/app/merchant/shipment-detail-page").then((m) => ({ default: m.ShipmentDetailPage })),
 );
@@ -98,6 +102,10 @@ export const merchantRoutes: RouteObject[] = [
       {
         path: "shipping-partners",
         element: <ShippingPartnersPage />,
+      },
+      {
+        path: "shipping-rates",
+        element: <ShippingRatesPage />,
       },
       {
         path: "users",

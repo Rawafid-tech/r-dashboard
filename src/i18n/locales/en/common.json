@@ -20,7 +20,7 @@
     "locations": "Sender locations",
     "shippingBoxes": "Shipping boxes",
     "shippingPartners": "Shipping partners",
-    "shippingRates": "Shipping Rates"
+    "shippingRates": "Shipping rates"
   },
   "auth": {
     "login": "Login",

@@ -19,6 +19,7 @@ export function exchangeStatusLabelKey(
     BOOKING: "status.exchange.BOOKING",
     BOOKED: "status.exchange.BOOKED",
     IN_TRANSIT: "status.exchange.IN_TRANSIT",
+    OUT_FOR_DELIVERY: "status.exchange.OUT_FOR_DELIVERY",
     CANCELLED: "status.exchange.CANCELLED",
     LOST: "status.exchange.LOST",
     FAILED: "status.exchange.FAILED",

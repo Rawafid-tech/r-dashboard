@@ -1,5 +1,7 @@
 import type {
+  EstimateReason,
   ShipmentConnectionRef,
+  ShipmentEstimate,
   ShipmentPreviewAddress,
   ShipmentPreviewPickup,
   ShipmentProblem,
@@ -45,6 +47,8 @@ export interface ReturnPreview {
   quota: ShipmentQuota | null;
   existingReturn: ExistingReturnRef | null;
   bookable: boolean;
+  estimate?: ShipmentEstimate | null;
+  estimateReason?: EstimateReason | null;
 }
 
 export interface ReturnPreviewParams {

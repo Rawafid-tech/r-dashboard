@@ -25,6 +25,8 @@ import shippingBoxesAr from "./locales/ar/shipping-boxes.json";
 import shippingBoxesEn from "./locales/en/shipping-boxes.json";
 import shippingPartnersAr from "./locales/ar/shipping-partners.json";
 import shippingPartnersEn from "./locales/en/shipping-partners.json";
+import shippingRatesAr from "./locales/ar/shipping-rates.json";
+import shippingRatesEn from "./locales/en/shipping-rates.json";
 import productsAr from "./locales/ar/products.json";
 import productsEn from "./locales/en/products.json";
 import walletAr from "./locales/ar/wallet.json";
@@ -57,6 +59,7 @@ const resources = {
     locations: locationsAr,
     shippingBoxes: shippingBoxesAr,
     shippingPartners: shippingPartnersAr,
+    shippingRates: shippingRatesAr,
     products: productsAr,
     wallet: walletAr,
     orders: ordersAr,
@@ -79,6 +82,7 @@ const resources = {
     locations: locationsEn,
     shippingBoxes: shippingBoxesEn,
     shippingPartners: shippingPartnersEn,
+    shippingRates: shippingRatesEn,
     products: productsEn,
     wallet: walletEn,
     orders: ordersEn,

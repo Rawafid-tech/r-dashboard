@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import {
   AlertTriangle,
+  Bike,
   Check,
   Clock3,
   Copy,
@@ -75,6 +76,7 @@ const STATUS_ICON: Record<PublicTrackingStatus, ComponentType<{ className?: stri
   BOOKING: Clock3,
   BOOKED: Clock3,
   IN_TRANSIT: Truck,
+  OUT_FOR_DELIVERY: Bike,
   RETURNING: Undo2,
   DELIVERED: PackageCheck,
   RETURNED: RotateCcw,

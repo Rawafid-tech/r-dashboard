@@ -12,6 +12,7 @@ export const MerchantPermission = {
   PAGE_PRODUCTS: "page:products",
   PAGE_SHIPPING_BOXES: "page:shippingBoxes",
   PAGE_SHIPPING_PARTNERS: "page:shippingPartners",
+  PAGE_SHIPPING_RATES: "page:shippingRates",
   PAGE_WALLET: "page:wallet",
   PAGE_ORDERS: "page:orders",
   PAGE_SHIPMENTS: "page:shipments",
@@ -29,6 +30,8 @@ export const MerchantPermission = {
   SHIPPING_BOX_MANAGE: "shippingBox:manage",
   CARRIER_CONNECTION_READ: "carrierConnection:read",
   CARRIER_CONNECTION_MANAGE: "carrierConnection:manage",
+  SHIPPING_RATE_READ: "shippingRate:read",
+  SHIPPING_RATE_MANAGE: "shippingRate:manage",
   WALLET_READ: "wallet:read",
   WALLET_TOPUP: "wallet:topup",
   ORDER_READ: "order:read",
@@ -96,6 +99,10 @@ export function useMerchantPermissions() {
     ),
     canManageShippingPartners: hasPermission(
       MerchantPermission.CARRIER_CONNECTION_MANAGE,
+    ),
+    canReadShippingRates: hasPermission(MerchantPermission.SHIPPING_RATE_READ),
+    canManageShippingRates: hasPermission(
+      MerchantPermission.SHIPPING_RATE_MANAGE,
     ),
     canReadWallet: hasPermission(MerchantPermission.WALLET_READ),
     canTopUpWallet:

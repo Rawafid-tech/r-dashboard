@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { cancelsWithCarrierOnly } from "@/features/shipments/lib/shipment-actions";
+import {
+  canCancelShipment,
+  canPrintShipmentLabel,
+  cancelsWithCarrierOnly,
+  statusesForTab,
+} from "@/features/shipments/lib/shipment-actions";
 import type { Shipment, ShipmentStatus } from "@/features/shipments/types";
 import type { CarrierCapabilities } from "@/shared/types/carrier-capabilities";
 
@@ -36,5 +41,18 @@ describe("cancelsWithCarrierOnly", () => {
   it("is false once the shipment is past booking", () => {
     expect(cancelsWithCarrierOnly(shipment("IN_TRANSIT", turboCapabilities))).toBe(false);
     expect(cancelsWithCarrierOnly(shipment("CANCELLED", turboCapabilities))).toBe(false);
+  });
+});
+
+describe("out for delivery", () => {
+  it("counts as currently shipping", () => {
+    expect(statusesForTab("CURRENTLY_SHIPPING")).toEqual(["IN_TRANSIT", "OUT_FOR_DELIVERY", "RETURNING"]);
+  });
+
+  it("cannot be cancelled, like in transit, but still prints a label", () => {
+    const capabilities = { ...turboCapabilities, cancel: true, labels: true };
+    expect(canCancelShipment(shipment("OUT_FOR_DELIVERY", capabilities))).toBe(false);
+    expect(cancelsWithCarrierOnly(shipment("OUT_FOR_DELIVERY", turboCapabilities))).toBe(false);
+    expect(canPrintShipmentLabel(shipment("OUT_FOR_DELIVERY", capabilities))).toBe(true);
   });
 });

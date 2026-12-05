@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   MapPin,
   Plug,
+  Receipt,
   Package,
   RefreshCcw,
   Truck,
@@ -112,6 +113,14 @@ export const MERCHANT_NAV_ITEMS: MerchantNavItem[] = [
     enabled: true,
     group: "shipping",
     permissions: [MerchantPermission.PAGE_SHIPPING_PARTNERS, MerchantPermission.CARRIER_CONNECTION_READ],
+  },
+  {
+    key: "shippingRates",
+    href: "/shipping-rates",
+    icon: Receipt,
+    enabled: true,
+    group: "shipping",
+    permissions: [MerchantPermission.PAGE_SHIPPING_RATES, MerchantPermission.SHIPPING_RATE_READ],
   },
   {
     key: "locations",

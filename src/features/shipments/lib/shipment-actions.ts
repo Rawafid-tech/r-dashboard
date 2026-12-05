@@ -13,6 +13,7 @@ import {
 const LABEL_STATUSES: ShipmentStatus[] = [
   "BOOKED",
   "IN_TRANSIT",
+  "OUT_FOR_DELIVERY",
   "RETURNING",
   "DELIVERED",
   "RETURNED",
@@ -24,7 +25,7 @@ export function statusesForTab(tab: ShipmentsListTab): ShipmentStatus[] {
     case "AWAITING_PICKUP":
       return ["BOOKED"];
     case "CURRENTLY_SHIPPING":
-      return ["IN_TRANSIT", "RETURNING"];
+      return ["IN_TRANSIT", "OUT_FOR_DELIVERY", "RETURNING"];
     case "DELIVERED":
       return ["DELIVERED"];
     case "RETURNED":

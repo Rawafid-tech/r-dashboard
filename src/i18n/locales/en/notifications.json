@@ -66,6 +66,7 @@
   },
   "topics": {
     "SHIPMENT_PICKED_UP": "Carrier picked up shipment",
+    "SHIPMENT_OUT_FOR_DELIVERY": "Out for delivery",
     "SHIPMENT_DELIVERED": "Shipment delivered",
     "SHIPMENT_RETURNED": "Shipment returned to you",
     "SHIPMENT_RETURNING": "Shipment on its way back",

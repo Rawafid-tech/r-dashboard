@@ -70,6 +70,7 @@
   },
   "topics": {
     "SHIPMENT_PICKED_UP": "استلمت شركة الشحن الشحنة",
+    "SHIPMENT_OUT_FOR_DELIVERY": "خرجت للتوصيل",
     "SHIPMENT_DELIVERED": "تم تسليم الشحنة",
     "SHIPMENT_RETURNED": "عادت الشحنة إليك",
     "SHIPMENT_RETURNING": "الشحنة في طريقها للعودة",

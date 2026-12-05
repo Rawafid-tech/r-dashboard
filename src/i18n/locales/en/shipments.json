@@ -70,6 +70,7 @@
     "BOOKING": "Confirming",
     "BOOKED": "Awaiting pickup",
     "IN_TRANSIT": "In transit",
+    "OUT_FOR_DELIVERY": "Out for delivery",
     "RETURNING": "Returning",
     "DELIVERED": "Delivered",
     "RETURNED": "Returned",
@@ -90,6 +91,7 @@
       "BOOKING": "Booking…",
       "BOOKED": "Awaiting pickup",
       "IN_TRANSIT": "On its way to the customer",
+      "OUT_FOR_DELIVERY": "Courier on the way to the customer",
       "RETURNING": "Coming back, not exchanged",
       "RETURNING_swapped": "Exchanged, coming back",
       "RETURNED": "Not exchanged",
@@ -113,6 +115,7 @@
     "states": {
       "AWAITING_PICKUP": "Awaiting pickup",
       "IN_TRANSIT": "In transit",
+      "OUT_FOR_DELIVERY": "Out for delivery",
       "RETURNING": "Returning to sender",
       "EXCEPTION": "Delivery exception",
       "DELIVERED": "Delivered",
@@ -145,12 +148,14 @@
       "issue": "Current issue",
       "bookedAt": "Booked",
       "pickedUpAt": "Picked up",
+      "outForDeliveryAt": "Out for delivery",
       "deliveredAt": "Delivered",
       "returnedAt": "Returned",
       "lastUpdateAt": "Last carrier update",
       "collectedFrom": "Collected from",
       "returnedTo": "Returned to",
-      "refundAtPickup": "Refund at pickup"
+      "refundAtPickup": "Refund at pickup",
+      "estimatedCost": "Estimated cost"
     },
     "returnPickup": {
       "title": "Return details",
@@ -342,5 +347,26 @@
   "trackingLink": {
     "copied": "Tracking link copied",
     "copyFailed": "Couldn't copy the link. Open the tracking page and copy it from the address bar."
+  },
+  "estimate": {
+    "label": "Estimated cost",
+    "zone": "zone: {{zone}}",
+    "breakdown": "Shipping {{shipping}} + cash fee {{codFee}}",
+    "ifReturned": "If returned: {{amount}}",
+    "fromYourCard": "Estimate from your own rate card, not the company's invoice.",
+    "bookedFromCard": "From your rate card when it was booked, not the company's invoice.",
+    "addRates": "Add rates",
+    "compareHint": "Estimated prices from your rate cards, cheapest first.",
+    "cheapest": "Cheapest",
+    "reason": {
+      "NO_CARD": "No rates for this company.",
+      "NOT_COVERED": "No rate for this governorate.",
+      "NO_RETURN_PRICE": "No return price on the rate card."
+    },
+    "reasonShort": {
+      "NO_CARD": "No rates",
+      "NOT_COVERED": "Not covered",
+      "NO_RETURN_PRICE": "No return price"
+    }
   }
 }

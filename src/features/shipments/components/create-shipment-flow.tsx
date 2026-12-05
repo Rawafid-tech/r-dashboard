@@ -13,6 +13,9 @@ import {
 import { useBookShipment } from "@/features/shipments/hooks/use-book-shipment";
 import { shipmentKeys } from "@/features/shipments/hooks/query-keys";
 import { useShipmentPreview } from "@/features/shipments/hooks/use-shipment-preview";
+import { useShipmentQuotes } from "@/features/shipments/hooks/use-shipment-quotes";
+import { ShipmentEstimateLine } from "@/features/shipments/components/shipment-estimate-line";
+import { orderByQuote } from "@/features/shipments/lib/quote-order";
 import { getShipmentDistrictLabel } from "@/features/shipments/lib/district-label";
 import { parseShipmentBookingError } from "@/features/shipments/lib/shipment-booking-errors";
 import { isHeldForSupport } from "@/features/shipments/lib/shipment-held";
@@ -102,6 +105,10 @@ export function CreateShipmentFlow({
   });
 
   const preview = previewQuery.data;
+
+  const quotesQuery = useShipmentQuotes(order?.id, {
+    enabled: open && step === "connection",
+  });
   const needsDistrictPicker = preview?.address.method === "NONE";
 
   useEffect(() => {
@@ -270,7 +277,12 @@ export function CreateShipmentFlow({
                 </div>
               ) : (
                 <ul className="space-y-2">
-                  {connections.map((item) => {
+                  {quotesQuery.data && quotesQuery.data.length > 0 ? (
+                    <li className="text-xs text-muted-foreground">
+                      {t("estimate.compareHint")}
+                    </li>
+                  ) : null}
+                  {orderByQuote(connections, quotesQuery.data).map(({ item, quote, cheapest }) => {
                     const carrierName = carrierDisplayName(
                       item.carrier,
                       locale,
@@ -297,6 +309,22 @@ export function CreateShipmentFlow({
                               {carrierName}
                             </span>
                           </span>
+                          {quote?.estimate ? (
+                            <span className="shrink-0 text-end">
+                              <span className="block text-sm font-medium tabular-nums">
+                                ≈ {formatCurrency(quote.estimate.total, quote.estimate.currency || "EGP", intlLocale)}
+                              </span>
+                              {cheapest ? (
+                                <span className="block text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                                  {t("estimate.cheapest")}
+                                </span>
+                              ) : null}
+                            </span>
+                          ) : quote?.estimateReason ? (
+                            <span className="shrink-0 text-end text-xs text-muted-foreground">
+                              {t(`estimate.reasonShort.${quote.estimateReason}`)}
+                            </span>
+                          ) : null}
                         </button>
                       </li>
                     );
@@ -392,6 +420,11 @@ export function CreateShipmentFlow({
                       })}
                     </p>
                   )}
+
+                  <ShipmentEstimateLine
+                    estimate={preview.estimate}
+                    reason={preview.estimateReason}
+                  />
 
                   {preview.pickup ? (
                     <ShipmentPickupInfo

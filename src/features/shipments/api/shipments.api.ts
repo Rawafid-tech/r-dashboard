@@ -10,6 +10,7 @@ import type {
   ShipmentDistrict,
   ShipmentPreview,
   ShipmentPreviewParams,
+  ShipmentQuote,
   ShipmentDistrictsParams,
   ShipmentsListParams,
 } from "@/features/shipments/types";
@@ -84,6 +85,18 @@ export async function getShipmentPreview(
   const { data } = await apiClient.get<ShipmentPreview>(
     "/api/shipments/preview",
     { params, signal },
+  );
+  return data;
+}
+
+/** What each company with a rate card would charge for the order, cheapest first. */
+export async function getShipmentQuotes(
+  orderId: string,
+  signal?: AbortSignal,
+): Promise<ShipmentQuote[]> {
+  const { data } = await apiClient.get<ShipmentQuote[]>(
+    "/api/shipments/quotes",
+    { params: { orderId }, signal },
   );
   return data;
 }

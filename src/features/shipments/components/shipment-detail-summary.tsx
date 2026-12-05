@@ -119,6 +119,33 @@ export function ShipmentDetailSummary({ shipment }: ShipmentDetailSummaryProps) 
             )}
           </DetailRow>
         )}
+        {shipment.estimate ? (
+          <DetailRow label={t("detail.summary.estimatedCost")}>
+            <div className="space-y-1">
+              <span className="block tabular-nums">
+                ≈ {formatCurrency(shipment.estimate.total, shipment.estimate.currency || "EGP", intlLocale)}
+              </span>
+              {shipment.estimate.codFee > 0 ? (
+                <span className="block text-xs text-muted-foreground tabular-nums">
+                  {t("estimate.breakdown", {
+                    shipping: formatCurrency(shipment.estimate.shipping, shipment.estimate.currency || "EGP", intlLocale),
+                    codFee: formatCurrency(shipment.estimate.codFee, shipment.estimate.currency || "EGP", intlLocale),
+                  })}
+                </span>
+              ) : null}
+              {(shipment.kind ?? "DELIVERY") === "DELIVERY" && shipment.estimate.returnPrice !== null ? (
+                <span className="block text-xs text-muted-foreground tabular-nums">
+                  {t("estimate.ifReturned", {
+                    amount: formatCurrency(shipment.estimate.returnPrice, shipment.estimate.currency || "EGP", intlLocale),
+                  })}
+                </span>
+              ) : null}
+              <span className="block text-xs text-muted-foreground">
+                {t("estimate.bookedFromCard")}
+              </span>
+            </div>
+          </DetailRow>
+        ) : null}
         {typeof shipment.attempts === "number" ? (
           <DetailRow label={t("detail.summary.attempts")}>
             {shipment.attempts.toLocaleString(intlLocale)}
@@ -139,6 +166,13 @@ export function ShipmentDetailSummary({ shipment }: ShipmentDetailSummaryProps) 
             {formatWhen(shipment.pickedUpAt)}
           </time>
         </DetailRow>
+        {shipment.outForDeliveryAt ? (
+          <DetailRow label={t("detail.summary.outForDeliveryAt")}>
+            <time dateTime={shipment.outForDeliveryAt}>
+              {formatWhen(shipment.outForDeliveryAt)}
+            </time>
+          </DetailRow>
+        ) : null}
         <DetailRow label={t("detail.summary.deliveredAt")}>
           <time dateTime={shipment.deliveredAt ?? undefined}>
             {formatWhen(shipment.deliveredAt)}

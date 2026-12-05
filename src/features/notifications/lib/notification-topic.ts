@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   Ban,
+  Bike,
   CheckCircle2,
   Package,
   PackageCheck,
@@ -21,6 +22,10 @@ const TOPIC_META: Record<NotificationTopic, NotificationTopicMeta> = {
   SHIPMENT_PICKED_UP: {
     icon: Truck,
     toneClassName: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
+  },
+  SHIPMENT_OUT_FOR_DELIVERY: {
+    icon: Bike,
+    toneClassName: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
   },
   SHIPMENT_DELIVERED: {
     icon: PackageCheck,

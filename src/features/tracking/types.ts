@@ -4,6 +4,7 @@ export type PublicTrackingStatus =
   | "BOOKING"
   | "BOOKED"
   | "IN_TRANSIT"
+  | "OUT_FOR_DELIVERY"
   | "RETURNING"
   | "DELIVERED"
   | "RETURNED"
@@ -11,7 +12,13 @@ export type PublicTrackingStatus =
   | "FAILED"
   | "CANCELLED";
 
-export type PublicTrackingStep = "BOOKED" | "PICKED_UP" | "DELIVERED" | "SWAPPED" | "RETURNED";
+export type PublicTrackingStep =
+  | "BOOKED"
+  | "PICKED_UP"
+  | "OUT_FOR_DELIVERY"
+  | "DELIVERED"
+  | "SWAPPED"
+  | "RETURNED";
 
 export interface PublicTracking {
   status: PublicTrackingStatus;

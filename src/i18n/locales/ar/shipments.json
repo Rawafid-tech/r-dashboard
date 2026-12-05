@@ -70,6 +70,7 @@
     "BOOKING": "قيد التأكيد",
     "BOOKED": "بانتظار الاستلام",
     "IN_TRANSIT": "في الطريق",
+    "OUT_FOR_DELIVERY": "خرجت للتوصيل",
     "RETURNING": "في طريق المرتجع",
     "DELIVERED": "تم التسليم",
     "RETURNED": "مرتجع",
@@ -90,6 +91,7 @@
       "BOOKING": "جاري الحجز…",
       "BOOKED": "بانتظار الاستلام",
       "IN_TRANSIT": "في طريقها إلى العميل",
+      "OUT_FOR_DELIVERY": "المندوب في الطريق إلى العميل",
       "RETURNING": "في طريق العودة، لم يتم الاستبدال",
       "RETURNING_swapped": "تم الاستبدال، في طريق العودة",
       "RETURNED": "لم يتم الاستبدال",
@@ -113,6 +115,7 @@
     "states": {
       "AWAITING_PICKUP": "بانتظار الاستلام",
       "IN_TRANSIT": "في الطريق",
+      "OUT_FOR_DELIVERY": "خرجت للتوصيل",
       "RETURNING": "في طريق المرتجع",
       "EXCEPTION": "استثناء تسليم",
       "DELIVERED": "تم التسليم",
@@ -145,12 +148,14 @@
       "issue": "المشكلة الحالية",
       "bookedAt": "تاريخ الحجز",
       "pickedUpAt": "تم الاستلام",
+      "outForDeliveryAt": "خرجت للتوصيل",
       "deliveredAt": "تم التسليم",
       "returnedAt": "تاريخ المرتجع",
       "lastUpdateAt": "آخر تحديث من الناقل",
       "collectedFrom": "يُستلم من",
       "returnedTo": "يُعاد إلى",
-      "refundAtPickup": "مبلغ مسترد عند الاستلام"
+      "refundAtPickup": "مبلغ مسترد عند الاستلام",
+      "estimatedCost": "التكلفة التقديرية"
     },
     "returnPickup": {
       "title": "تفاصيل المرتجع",
@@ -370,5 +375,26 @@
   "trackingLink": {
     "copied": "تم نسخ رابط التتبع",
     "copyFailed": "تعذّر نسخ الرابط. افتح صفحة التتبع وانسخه من شريط العنوان."
+  },
+  "estimate": {
+    "label": "التكلفة التقديرية",
+    "zone": "المنطقة: {{zone}}",
+    "breakdown": "الشحن {{shipping}} + رسوم التحصيل {{codFee}}",
+    "ifReturned": "في حال الإرجاع: {{amount}}",
+    "fromYourCard": "تقدير من جدول أسعارك أنت، وليس فاتورة الشركة.",
+    "bookedFromCard": "من جدول أسعارك وقت الحجز، وليس فاتورة الشركة.",
+    "addRates": "أضف الأسعار",
+    "compareHint": "أسعار تقديرية من جداول أسعارك، الأرخص أولًا.",
+    "cheapest": "الأرخص",
+    "reason": {
+      "NO_CARD": "لا توجد أسعار لهذه الشركة.",
+      "NOT_COVERED": "لا يوجد سعر لهذه المحافظة.",
+      "NO_RETURN_PRICE": "لا يوجد سعر إرجاع في جدول الأسعار."
+    },
+    "reasonShort": {
+      "NO_CARD": "بلا أسعار",
+      "NOT_COVERED": "غير مغطاة",
+      "NO_RETURN_PRICE": "بلا سعر إرجاع"
+    }
   }
 }

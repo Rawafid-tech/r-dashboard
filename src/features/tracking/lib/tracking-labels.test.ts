@@ -8,6 +8,7 @@ const STATUSES: PublicTrackingStatus[] = [
   "BOOKING",
   "BOOKED",
   "IN_TRANSIT",
+  "OUT_FOR_DELIVERY",
   "RETURNING",
   "DELIVERED",
   "RETURNED",
@@ -15,7 +16,7 @@ const STATUSES: PublicTrackingStatus[] = [
   "FAILED",
   "CANCELLED",
 ];
-const STEPS: PublicTrackingStep[] = ["BOOKED", "PICKED_UP", "DELIVERED", "SWAPPED", "RETURNED"];
+const STEPS: PublicTrackingStep[] = ["BOOKED", "PICKED_UP", "OUT_FOR_DELIVERY", "DELIVERED", "SWAPPED", "RETURNED"];
 
 function resolve(locale: "ar" | "en", key: string): unknown {
   const json = JSON.parse(

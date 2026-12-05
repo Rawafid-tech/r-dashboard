@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   Ban,
+  Bike,
   CheckCircle2,
   CircleDot,
   HelpCircle,
@@ -53,6 +54,8 @@ function timelineIcon(state: ShipmentTimelineState) {
       return Package;
     case "IN_TRANSIT":
       return Truck;
+    case "OUT_FOR_DELIVERY":
+      return Bike;
     case "IGNORED":
     default:
       return CircleDot;

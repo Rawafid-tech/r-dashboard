@@ -14,6 +14,7 @@ import { useOrder } from "@/features/orders/hooks/use-order";
 import { parseMoneyInput } from "@/features/orders/schema";
 import { ReturnItemQuantityStepper } from "@/features/returns/components/return-item-quantity-stepper";
 import { ShipmentDistrictCombobox } from "@/features/shipments/components/shipment-district-combobox";
+import { ShipmentEstimateLine } from "@/features/shipments/components/shipment-estimate-line";
 import { ShipmentPickupInfo } from "@/features/shipments/components/shipment-pickup-info";
 import { getShipmentDistrictLabel } from "@/features/shipments/lib/district-label";
 import { DistrictMatchNote } from "@/features/shipments/components/district-match-note";
@@ -491,6 +492,12 @@ export function BookExchangeDialog({
                   kind="EXCHANGE"
                 />
               ) : null}
+
+              <ShipmentEstimateLine
+                estimate={preview.estimate}
+                reason={preview.estimateReason}
+                kind="return"
+              />
 
               {preview.problems.length > 0 ? (
                 <div

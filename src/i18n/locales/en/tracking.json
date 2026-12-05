@@ -14,6 +14,7 @@
     "BOOKING": "Preparing your shipment",
     "BOOKED": "Waiting for pickup",
     "IN_TRANSIT": "On the way",
+    "OUT_FOR_DELIVERY": "Out for delivery today",
     "RETURNING": "On its way back to the store",
     "DELIVERED": "Delivered",
     "RETURNED": "Returned to the store",
@@ -24,6 +25,7 @@
     "BOOKING": "The store is booking your shipment with the shipping company.",
     "BOOKED": "The shipping company will pick up your order from the store soon.",
     "IN_TRANSIT": "Your order is with the shipping company and on its way to you.",
+    "OUT_FOR_DELIVERY": "A courier has your order and is on the way to you.",
     "RETURNING": "The order could not be delivered and is going back to the store.",
     "DELIVERED": "Your order has been delivered. Enjoy!",
     "RETURNED": "The order went back to the store. Contact the store for details.",
@@ -35,6 +37,7 @@
     "BOOKED": "Shipment created",
     "PICKED_UP": "Picked up",
     "PICKED_UP_FROM_YOU": "Picked up from you",
+    "OUT_FOR_DELIVERY": "Out for delivery",
     "DELIVERED": "Delivered",
     "SWAPPED": "Exchanged",
     "RETURNED": "Returned to the store"
