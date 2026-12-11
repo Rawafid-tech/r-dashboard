@@ -43,7 +43,7 @@ export function AuthBrandPanel() {
           </ul>
         </div>
 
-        <p className="auth-brand-subtle text-xs">rawafid.softizone.net</p>
+        <p className="auth-brand-subtle text-xs">rawafid.site</p>
       </div>
     </aside>
   );

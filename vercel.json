@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://rawafid.softizone.net/api/:path*"
+      "destination": "https://api.rawafid.site/api/:path*"
     },
     {
       "source": "/((?!api/|assets/).*)",

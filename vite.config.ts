@@ -16,7 +16,7 @@ export default defineConfig({
     proxy: {
       // Avoid browser CORS in local dev by proxying API through Vite
       "/api": {
-        target: "https://rawafid.softizone.net",
+        target: "https://api.rawafid.site",
         changeOrigin: true,
         secure: true,
       },
