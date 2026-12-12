@@ -12,16 +12,14 @@ import { ShipmentDetailTimeline } from "@/features/shipments/components/shipment
 import { ShipmentsErrorState } from "@/features/shipments/components/shipments-error-state";
 import { useShipmentLabel } from "@/features/shipments/hooks/use-shipment-label";
 import { useShipment } from "@/features/shipments/hooks/use-shipment";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+import { isUuid } from "@/shared/lib/uuid";
 
 export function ShipmentDetailHome() {
   const { t } = useTranslation("shipments");
   const { shipmentId } = useParams<{ shipmentId: string }>();
   const [cancelOpen, setCancelOpen] = useState(false);
 
-  const isValidId = Boolean(shipmentId && UUID_PATTERN.test(shipmentId));
+  const isValidId = Boolean(shipmentId && isUuid(shipmentId));
 
   const shipmentQuery = useShipment(isValidId ? shipmentId! : null, {
     live: true,

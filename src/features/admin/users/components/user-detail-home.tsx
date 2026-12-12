@@ -9,9 +9,7 @@ import { UserProfileCard } from "@/features/admin/users/components/user-profile-
 import { UserTrustPanel } from "@/features/admin/users/components/user-trust-panel";
 import { useAdminUser } from "@/features/admin/users/hooks/use-admin-user";
 import { AdminRole } from "@/shared/types/enums";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+import { isUuid } from "@/shared/lib/uuid";
 
 export function UserDetailHome() {
   const { t } = useTranslation("admin");
@@ -21,7 +19,7 @@ export function UserDetailHome() {
 
   const canModerate = admin?.role === AdminRole.SUPER_ADMIN;
 
-  if (!userId || !UUID_PATTERN.test(userId)) {
+  if (!userId || !isUuid(userId)) {
     return <Navigate to="/admin/users" replace />;
   }
 

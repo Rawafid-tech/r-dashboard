@@ -16,9 +16,7 @@ import { useAdminCompanySubscriptions } from "@/features/admin/companies/hooks/u
 import { useAdminCompanyUsers } from "@/features/admin/companies/hooks/use-admin-company-users";
 import { useAdminCompanyWallet } from "@/features/admin/companies/hooks/use-admin-company-wallet";
 import { AdminRole } from "@/shared/types/enums";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+import { isUuid } from "@/shared/lib/uuid";
 
 export function CompanyDetailHome() {
   const { t } = useTranslation("admin");
@@ -37,7 +35,7 @@ export function CompanyDetailHome() {
     (subscription) => subscription.status === "ACTIVE",
   );
 
-  if (!companyId || !UUID_PATTERN.test(companyId)) {
+  if (!companyId || !isUuid(companyId)) {
     return <Navigate to="/admin/companies" replace />;
   }
 
