@@ -8,23 +8,58 @@
   "comingSoon": "Coming soon",
   "woo": {
     "title": "WooCommerce",
-    "description": "A plugin for your WordPress store: send orders to Rawafid, book carriers from the order page, and add tracking to your orders.",
-    "version": "Version {{version}}",
+    "available": "Available",
+    "tagline": "Plugin for WordPress stores",
+    "description": "Sends your store's orders to Rawafid, books carriers from the order page, and lets your customers follow the shipment from their account and emails.",
+    "features": {
+      "autoSend": "Sends orders automatically",
+      "bookFromOrder": "Book from the order page",
+      "customerTracking": "Tracking for your customers"
+    },
     "download": "Download the plugin",
+    "copyLink": "Copy download link",
+    "copied": "Download link copied",
+    "copyFailed": "Couldn't copy the link. Use the download button instead.",
     "checking": "Checking…",
     "unavailable": "The plugin will be available to download here soon.",
-    "requirements": "Needs WordPress {{wordpress}}+ and PHP {{php}}+",
-    "released": "Released {{date}}",
+    "details": {
+      "version": "Version",
+      "wordpress": "WordPress",
+      "php": "PHP",
+      "updated": "Last updated"
+    },
     "steps": {
-      "download": "Download the plugin file (.zip).",
-      "upload": "In WordPress, go to Plugins → Add New → Upload Plugin and choose the file.",
-      "activate": "Activate “Rawafid Shipping”.",
-      "connect": "Open WooCommerce → Rawafid and click Connect with Rawafid."
+      "title": "Install in 4 steps",
+      "download": {
+        "title": "Download the plugin",
+        "hint": "A .zip file from the download button."
+      },
+      "upload": {
+        "title": "Upload it to WordPress",
+        "hint": "Plugins → Add New → Upload Plugin."
+      },
+      "activate": {
+        "title": "Activate it",
+        "hint": "Activate “Rawafid Shipping” on the Plugins screen."
+      },
+      "connect": {
+        "title": "Connect your store",
+        "hint": "WooCommerce → Rawafid, then click Connect with Rawafid."
+      }
     },
     "updates": "New versions appear on your WordPress Updates screen, like any other plugin."
   },
+  "upcoming": {
+    "title": "Coming next"
+  },
   "shopify": {
     "title": "Shopify",
-    "description": "The Rawafid Shipping app for Shopify will be available on the Shopify App Store."
+    "description": "The Rawafid Shipping app on the Shopify App Store."
+  },
+  "request": {
+    "title": "Don't see your platform?",
+    "description": "Tell us which platform your store runs on.",
+    "action": "Message us on WhatsApp",
+    "message": "Hi, I'd like to connect my store to Rawafid. My store runs on: "
   }
 }

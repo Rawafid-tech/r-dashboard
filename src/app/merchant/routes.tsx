@@ -1,7 +1,6 @@
 import { lazy } from "react";
 import type { RouteObject } from "react-router-dom";
 import { MerchantLayout } from "@/app/merchant/MerchantLayout";
-import { INTEGRATIONS_PAGE_ENABLED } from "@/features/integrations/lib/config";
 
 const BillingPage = lazy(() =>
   import("@/app/merchant/billing-page").then((m) => ({ default: m.BillingPage })),
@@ -111,8 +110,10 @@ export const merchantRoutes: RouteObject[] = [
         path: "users",
         element: <UsersPage />,
       },
-      // Hidden until the integrations go live (INTEGRATIONS_PAGE_ENABLED).
-      ...(INTEGRATIONS_PAGE_ENABLED ? [{ path: "integrations", element: <IntegrationsPage /> }] : []),
+      {
+        path: "integrations",
+        element: <IntegrationsPage />,
+      },
       {
         path: "locations",
         element: <LocationsPage />,
