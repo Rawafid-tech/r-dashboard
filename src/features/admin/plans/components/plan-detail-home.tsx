@@ -8,9 +8,7 @@ import { PlanLifecycleActions } from "@/features/admin/plans/components/plan-lif
 import { useAdminPlan } from "@/features/admin/plans/hooks/use-admin-plan";
 import { useAdminMe } from "@/features/admin/auth/hooks/use-admin-me";
 import { AdminRole } from "@/shared/types/enums";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+import { isUuid } from "@/shared/lib/uuid";
 
 export function PlanDetailHome() {
   const { t } = useTranslation("admin");
@@ -20,7 +18,7 @@ export function PlanDetailHome() {
 
   const canManage = admin?.role === AdminRole.SUPER_ADMIN;
 
-  if (!planId || !UUID_PATTERN.test(planId)) {
+  if (!planId || !isUuid(planId)) {
     return <Navigate to="/admin/plans" replace />;
   }
 

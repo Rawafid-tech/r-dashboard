@@ -1,17 +1,15 @@
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { isUuid } from "@/shared/lib/uuid";
 
 export interface ShellBreadcrumb {
   label: string;
   href?: string;
 }
 
-const UUID_SEGMENT =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
 function isDynamicId(segment: string) {
-  return UUID_SEGMENT.test(segment) || /^\d+$/.test(segment);
+  return isUuid(segment) || /^\d+$/.test(segment);
 }
 
 export function useMerchantShellBreadcrumbs(): ShellBreadcrumb[] {
