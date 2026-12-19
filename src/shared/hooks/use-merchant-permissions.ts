@@ -16,6 +16,7 @@ export const MerchantPermission = {
   PAGE_WALLET: "page:wallet",
   PAGE_ORDERS: "page:orders",
   PAGE_SHIPMENTS: "page:shipments",
+  PAGE_INTEGRATIONS: "page:integrations",
   USER_READ: "user:read",
   USER_MANAGE: "user:manage",
   USER_INVITE_REVEAL: "user:invite:reveal",
@@ -38,6 +39,8 @@ export const MerchantPermission = {
   ORDER_MANAGE: "order:manage",
   SHIPMENT_READ: "shipment:read",
   SHIPMENT_MANAGE: "shipment:manage",
+  INTEGRATION_READ: "integration:read",
+  INTEGRATION_MANAGE: "integration:manage",
 } as const;
 
 export type MerchantPermissionCode =

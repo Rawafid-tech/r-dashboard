@@ -10,6 +10,15 @@ export type OrderStatus = (typeof ORDER_STATUS_VALUES)[number];
 export const ORDER_PAYMENT_METHOD_VALUES = ["COD", "PREPAID"] as const;
 export type OrderPaymentMethod = (typeof ORDER_PAYMENT_METHOD_VALUES)[number];
 
+export const ORDER_SOURCE_VALUES = ["MANUAL", "API", "SHOPIFY", "WOOCOMMERCE"] as const;
+export type OrderSource = (typeof ORDER_SOURCE_VALUES)[number];
+
+export interface OrderChannelRef {
+  id: string;
+  name: string;
+  platform: Exclude<OrderSource, "MANUAL">;
+}
+
 export type OrdersSortField = "ORDER_DATE" | "CREATED_AT" | "ORDER_VALUE";
 
 export type OrdersListTab =
@@ -30,6 +39,7 @@ export interface OrdersListParams {
   governorateId?: string;
   senderLocationId?: string;
   paymentMethod?: OrderPaymentMethod;
+  source?: OrderSource;
   from?: string;
   to?: string;
   minValue?: number;
@@ -100,7 +110,10 @@ export interface Order {
   id: string;
   orderNumber: string;
   status: OrderStatus;
-  source: string;
+  source: OrderSource;
+  channel: OrderChannelRef | null;
+  externalId: string | null;
+  externalName: string | null;
   orderDate: string;
   senderLocation: OrderSenderLocationRef;
   receiver: OrderReceiver;
@@ -122,6 +135,9 @@ export interface OrderListRow {
   id: string;
   orderNumber: string;
   status: OrderStatus;
+  source?: OrderSource;
+  channel?: OrderChannelRef | null;
+  externalName?: string | null;
   orderDate: string;
   senderLocation: OrderSenderLocationRef;
   receiverName: string;

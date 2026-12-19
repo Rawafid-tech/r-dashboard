@@ -14,6 +14,7 @@ export interface ApiError {
   instance: string;
   /** Some endpoints name a single invalid field instead of `errors[]`. */
   field?: string;
+  code?: string;
   errors?: ValidationError[];
 }
 

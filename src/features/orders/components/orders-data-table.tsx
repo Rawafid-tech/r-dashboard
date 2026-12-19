@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { OrderRowActionsMenu } from "@/features/orders/components/order-row-actions-menu";
 import type { OrderRowAction } from "@/features/orders/components/order-row-actions-menu";
+import { OrderSourceBadge } from "@/features/orders/components/order-source-badge";
 import { OrderStatusBadge } from "@/features/orders/components/order-status-badge";
 import { OrdersToolbar } from "@/features/orders/components/orders-toolbar";
 import type { OrdersSortOption } from "@/features/orders/lib/orders-list-params";
@@ -29,6 +30,7 @@ interface OrdersDataTableProps {
   governorateFilter: string;
   senderLocationFilter: string;
   paymentMethodFilter: string;
+  sourceFilter: string;
   dateFrom: string;
   dateTo: string;
   minValue: string;
@@ -38,6 +40,7 @@ interface OrdersDataTableProps {
   onGovernorateFilterChange: (value: string) => void;
   onSenderLocationFilterChange: (value: string) => void;
   onPaymentMethodFilterChange: (value: string) => void;
+  onSourceFilterChange: (value: string) => void;
   onDateFromChange: (value: string) => void;
   onDateToChange: (value: string) => void;
   onMinValueChange: (value: string) => void;
@@ -66,6 +69,7 @@ export function OrdersDataTable({
   governorateFilter,
   senderLocationFilter,
   paymentMethodFilter,
+  sourceFilter,
   dateFrom,
   dateTo,
   minValue,
@@ -75,6 +79,7 @@ export function OrdersDataTable({
   onGovernorateFilterChange,
   onSenderLocationFilterChange,
   onPaymentMethodFilterChange,
+  onSourceFilterChange,
   onDateFromChange,
   onDateToChange,
   onMinValueChange,
@@ -162,14 +167,17 @@ export function OrdersDataTable({
         id: "orderNumber",
         header: t("table.orderNumber"),
         cell: (order) => (
-          <Button
-            type="button"
-            variant="link"
-            className="h-auto p-0 font-medium"
-            onClick={() => onRowAction("view", order)}
-          >
-            {order.orderNumber}
-          </Button>
+          <div className="flex flex-col items-start gap-1">
+            <Button
+              type="button"
+              variant="link"
+              className="h-auto p-0 font-medium"
+              onClick={() => onRowAction("view", order)}
+            >
+              {order.orderNumber}
+            </Button>
+            <OrderSourceBadge channel={order.channel} externalName={order.externalName} />
+          </div>
         ),
       },
       {
@@ -301,6 +309,7 @@ export function OrdersDataTable({
             governorateFilter={governorateFilter}
             senderLocationFilter={senderLocationFilter}
             paymentMethodFilter={paymentMethodFilter}
+            sourceFilter={sourceFilter}
             dateFrom={dateFrom}
             dateTo={dateTo}
             minValue={minValue}
@@ -311,6 +320,7 @@ export function OrdersDataTable({
             onGovernorateFilterChange={onGovernorateFilterChange}
             onSenderLocationFilterChange={onSenderLocationFilterChange}
             onPaymentMethodFilterChange={onPaymentMethodFilterChange}
+            onSourceFilterChange={onSourceFilterChange}
             onDateFromChange={onDateFromChange}
             onDateToChange={onDateToChange}
             onMinValueChange={onMinValueChange}
