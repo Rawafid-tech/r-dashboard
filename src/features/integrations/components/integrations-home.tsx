@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Badge, Button } from "@/shared/components/ui";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { ShopifyLogo, WhatsAppLogo, WooCommerceLogo } from "@/features/integrations/components/brand-logos";
+import { SalesChannels } from "@/features/integrations/components/sales-channels";
 import { useWooPluginRelease } from "@/features/integrations/hooks/use-woo-plugin-release";
 import { supportWhatsAppUrl, WOO_PLUGIN_DOWNLOAD_URL } from "@/features/integrations/lib/config";
 import { useLocaleStore } from "@/stores/locale.store";
@@ -25,6 +26,7 @@ export function IntegrationsHome() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader title={t("hero.title")} description={t("hero.subtitle")} />
       <WooCommerceCard />
+      <SalesChannels />
       <section aria-labelledby="integrations-upcoming" className="flex flex-col gap-3">
         <h2 id="integrations-upcoming" className="text-sm font-medium text-muted-foreground">
           {t("upcoming.title")}

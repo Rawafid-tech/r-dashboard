@@ -1,4 +1,10 @@
-import type { OrderPaymentMethod, OrdersListTab, OrdersSortField } from "@/features/orders/types";
+import {
+  ORDER_SOURCE_VALUES,
+  type OrderPaymentMethod,
+  type OrderSource,
+  type OrdersListTab,
+  type OrdersSortField,
+} from "@/features/orders/types";
 import { parseISODate, toISODate } from "@/shared/components/ui/date-picker";
 
 export type OrdersSortOption =
@@ -54,6 +60,10 @@ export function readPaymentMethodFilter(
 ): OrderPaymentMethod | undefined {
   if (value === "COD" || value === "PREPAID") return value;
   return undefined;
+}
+
+export function readSourceFilter(value: string | null): OrderSource | undefined {
+  return ORDER_SOURCE_VALUES.find((source) => source === value);
 }
 
 export function readOptionalNumber(value: string | null): number | undefined {

@@ -5,6 +5,7 @@ import { useGovernorates } from "@/features/locations/hooks/use-governorates";
 import { useSenderLocations } from "@/features/locations/hooks/use-sender-locations";
 import { getGovernorateLabel } from "@/features/locations/lib/location-form-errors";
 import type { OrdersSortOption } from "@/features/orders/lib/orders-list-params";
+import { ORDER_SOURCE_VALUES } from "@/features/orders/types";
 import {
   Button,
   DatePicker,
@@ -53,6 +54,7 @@ interface OrdersToolbarProps {
   governorateFilter: string;
   senderLocationFilter: string;
   paymentMethodFilter: string;
+  sourceFilter: string;
   dateFrom: string;
   dateTo: string;
   minValue: string;
@@ -63,6 +65,7 @@ interface OrdersToolbarProps {
   onGovernorateFilterChange: (value: string) => void;
   onSenderLocationFilterChange: (value: string) => void;
   onPaymentMethodFilterChange: (value: string) => void;
+  onSourceFilterChange: (value: string) => void;
   onDateFromChange: (value: string) => void;
   onDateToChange: (value: string) => void;
   onMinValueChange: (value: string) => void;
@@ -81,6 +84,7 @@ export function OrdersToolbar({
   governorateFilter,
   senderLocationFilter,
   paymentMethodFilter,
+  sourceFilter,
   dateFrom,
   dateTo,
   minValue,
@@ -91,6 +95,7 @@ export function OrdersToolbar({
   onGovernorateFilterChange,
   onSenderLocationFilterChange,
   onPaymentMethodFilterChange,
+  onSourceFilterChange,
   onDateFromChange,
   onDateToChange,
   onMinValueChange,
@@ -303,6 +308,25 @@ export function OrdersToolbar({
               <SelectItem value="all">{t("toolbar.allPayments")}</SelectItem>
               <SelectItem value="COD">{t("payment.COD")}</SelectItem>
               <SelectItem value="PREPAID">{t("payment.PREPAID")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </FilterField>
+        <FilterField id="orders-source" label={t("toolbar.source")}>
+          <Select
+            value={sourceFilter || "all"}
+            onValueChange={(value) => onSourceFilterChange(value === "all" ? "" : value)}
+            disabled={filtersDisabled}
+          >
+            <SelectTrigger id="orders-source" className="h-9 w-full">
+              <SelectValue placeholder={t("toolbar.allSources")} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("toolbar.allSources")}</SelectItem>
+              {ORDER_SOURCE_VALUES.map((source) => (
+                <SelectItem key={source} value={source}>
+                  {t(`source.${source}`)}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </FilterField>

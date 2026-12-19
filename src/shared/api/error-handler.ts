@@ -25,6 +25,7 @@ export function parseApiError(error: unknown): ApiError {
       detail: data.detail || fallbackDetail(status),
       instance: data.instance || "",
       field: typeof data.field === "string" ? data.field : undefined,
+      code: typeof data.code === "string" ? data.code : undefined,
       errors: data.errors,
     };
   }

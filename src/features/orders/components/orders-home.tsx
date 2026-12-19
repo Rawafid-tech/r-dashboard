@@ -27,6 +27,7 @@ import {
   readOrdersSortOption,
   readOrdersTab,
   readPaymentMethodFilter,
+  readSourceFilter,
 } from "@/features/orders/lib/orders-list-params";
 import type { OrderListRow, OrdersListTab } from "@/features/orders/types";
 import { useListSearchParam } from "@/shared/hooks/use-list-search-param";
@@ -94,6 +95,7 @@ export function OrdersHome() {
   const governorateFilter = searchParams.get("governorate") ?? "";
   const senderLocationFilter = searchParams.get("pickup") ?? "";
   const paymentMethodFilter = searchParams.get("payment") ?? "";
+  const sourceFilter = searchParams.get("source") ?? "";
   const dateFrom = searchParams.get("from") ?? "";
   const dateTo = searchParams.get("to") ?? "";
   const minValueRaw = searchParams.get("minValue") ?? "";
@@ -131,6 +133,7 @@ export function OrdersHome() {
       governorateId: governorateFilter || undefined,
       senderLocationId: senderLocationFilter || undefined,
       paymentMethod: readPaymentMethodFilter(paymentMethodFilter || null),
+      source: readSourceFilter(sourceFilter || null),
       from: dateFrom ? localDateToInstantStart(dateFrom) : undefined,
       to: dateTo ? localDateToInstantEndExclusive(dateTo) : undefined,
       minValue: readOptionalNumber(minValueRaw),
@@ -145,6 +148,7 @@ export function OrdersHome() {
       governorateFilter,
       senderLocationFilter,
       paymentMethodFilter,
+      sourceFilter,
       dateFrom,
       dateTo,
       minValueRaw,
@@ -283,6 +287,7 @@ export function OrdersHome() {
     Boolean(governorateFilter) ||
     Boolean(senderLocationFilter) ||
     Boolean(paymentMethodFilter) ||
+    Boolean(sourceFilter) ||
     Boolean(dateFrom) ||
     Boolean(dateTo) ||
     Boolean(minValueRaw) ||
@@ -327,6 +332,7 @@ export function OrdersHome() {
                 governorateFilter={governorateFilter}
                 senderLocationFilter={senderLocationFilter}
                 paymentMethodFilter={paymentMethodFilter}
+                sourceFilter={sourceFilter}
                 dateFrom={dateFrom}
                 dateTo={dateTo}
                 minValue={minValueRaw}
@@ -341,6 +347,9 @@ export function OrdersHome() {
                 }
                 onPaymentMethodFilterChange={(value) =>
                   updateParams({ payment: value || null, page: null })
+                }
+                onSourceFilterChange={(value) =>
+                  updateParams({ source: value || null, page: null })
                 }
                 onDateFromChange={(value) =>
                   updateParams({ from: value || null, page: null })
@@ -361,6 +370,7 @@ export function OrdersHome() {
                     governorate: null,
                     pickup: null,
                     payment: null,
+                    source: null,
                     from: null,
                     to: null,
                     minValue: null,

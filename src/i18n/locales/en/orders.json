@@ -59,7 +59,9 @@
       "createdAsc": "Oldest created",
       "valueDesc": "Highest value",
       "valueAsc": "Lowest value"
-    }
+    },
+    "source": "Source",
+    "allSources": "All sources"
   },
   "table": {
     "caption": "Orders",
@@ -211,6 +213,14 @@
       "weightPositive": "Weight must be greater than zero",
       "weightMax": "Weight is too large",
       "weightDecimals": "Weight allows up to 3 decimal places"
-    }
+    },
+    "fromChannel": "From",
+    "storeOrderNumber": "Store order"
+  },
+  "source": {
+    "MANUAL": "Manual",
+    "API": "API",
+    "SHOPIFY": "Shopify",
+    "WOOCOMMERCE": "WooCommerce"
   }
 }

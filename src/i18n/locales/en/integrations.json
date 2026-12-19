@@ -61,5 +61,152 @@
     "description": "Tell us which platform your store runs on.",
     "action": "Message us on WhatsApp",
     "message": "Hi, I'd like to connect my store to Rawafid. My store runs on: "
+  },
+  "channels": {
+    "stores": {
+      "title": "Connected stores",
+      "description": "Stores that send their orders to Rawafid.",
+      "empty": "No stores are connected yet. Install the plugin or app, then connect it from your store."
+    },
+    "platform": {
+      "SHOPIFY": "Shopify",
+      "WOOCOMMERCE": "WooCommerce",
+      "API": "API"
+    },
+    "status": {
+      "enabled": "On",
+      "disabled": "Off"
+    },
+    "lastUsed": "Last used",
+    "connectedOn": "Connected on",
+    "neverUsed": "Not used yet",
+    "prefixLabel": "Order prefix",
+    "loadFailed": "Couldn't load your stores and API keys.",
+    "retry": "Try again",
+    "actions": {
+      "menu": "Actions for {{name}}",
+      "disable": "Turn off",
+      "enable": "Turn on",
+      "edit": "Edit",
+      "disconnect": "Disconnect store"
+    },
+    "form": {
+      "editTitle": "Edit",
+      "editDescription": "Change the name and the order number prefix.",
+      "name": "Name",
+      "prefix": "Order number prefix",
+      "prefixHint": "Optional. Letters, digits and -, up to 10. It goes in front of new order numbers exactly as typed: SH- turns #1001 into SH-1001.",
+      "saving": "Saving…",
+      "validation": {
+        "nameRequired": "Enter a name.",
+        "nameMax": "Use 100 characters or fewer.",
+        "prefixMax": "Use 10 characters or fewer.",
+        "prefixChars": "Use only letters, digits and -."
+      }
+    },
+    "disconnect": {
+      "title": "Disconnect this store?",
+      "description": "{{name}} will stop sending orders until it is connected again. Its past orders stay in Rawafid.",
+      "confirm": "Disconnect",
+      "working": "Disconnecting…",
+      "done": "Store disconnected"
+    },
+    "toast": {
+      "enabled": "Turned on",
+      "disabled": "Turned off. It can't send orders until you turn it back on.",
+      "saveFailed": "Couldn't save the changes.",
+      "rotateFailed": "Couldn't create a new key.",
+      "deleteFailed": "Couldn't remove it."
+    }
+  },
+  "keys": {
+    "title": "API keys",
+    "description": "For your own system or script that sends orders to Rawafid. A key can create and update orders, book shipments and print labels, and read the wallet balance.",
+    "create": "New API key",
+    "empty": "No API keys yet.",
+    "table": {
+      "name": "Name",
+      "key": "Key",
+      "prefix": "Prefix",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "actions": {
+      "rotate": "Replace key",
+      "delete": "Delete key"
+    },
+    "form": {
+      "createTitle": "New API key",
+      "createDescription": "Name it after the system that will use it.",
+      "namePlaceholder": "Example: Warehouse system",
+      "create": "Create key"
+    },
+    "rotate": {
+      "title": "Replace this key?",
+      "description": "The current key for {{name}} stops working right away. Update your system with the new key.",
+      "confirm": "Replace key",
+      "working": "Replacing…"
+    },
+    "delete": {
+      "title": "Delete this API key?",
+      "description": "Anything using {{name}} will stop working right away. Its past orders stay in Rawafid.",
+      "confirm": "Delete",
+      "working": "Deleting…",
+      "done": "API key deleted"
+    },
+    "reveal": {
+      "createdTitle": "Your new API key",
+      "createdDescription": "Add it to your system to start sending orders.",
+      "rotatedTitle": "Your new API key",
+      "rotatedDescription": "The old key no longer works.",
+      "warning": "Copy the key now. It won't be shown again.",
+      "label": "API key",
+      "copy": "Copy",
+      "copiedShort": "Copied",
+      "copied": "API key copied",
+      "copyFailed": "Couldn't copy. Select the key and copy it.",
+      "done": "Done"
+    }
+  },
+  "connect": {
+    "metaTitle": "Connect your store — Rawafid",
+    "metaDescription": "Approve a store connection to your Rawafid account.",
+    "loading": "Loading…",
+    "title": "{{app}} wants to connect to your Rawafid account",
+    "store": "Store:",
+    "capabilities": {
+      "title": "It will be able to:",
+      "orders": "Create and update your orders",
+      "shipments": "Book shipments and print labels",
+      "wallet": "Read your wallet balance"
+    },
+    "account": "Connecting to <strong>{{company}}</strong> as <strong>{{email}}</strong>.",
+    "allow": "Allow",
+    "allowing": "Connecting…",
+    "redirecting": "Returning to the app…",
+    "cancel": "Cancel",
+    "back": "Back to the app",
+    "noAccess": "Only the account owner, or someone allowed to manage sales channels, can connect a store. Ask your account owner to connect it.",
+    "guest": {
+      "body": "Sign in to your Rawafid account to continue, or create one.",
+      "login": "Sign in",
+      "register": "Create an account"
+    },
+    "invalid": {
+      "title": "This link is incomplete",
+      "body": "Start the connection again from your store's app."
+    },
+    "blocked": {
+      "title": "This connection can't continue"
+    },
+    "loadFailed": {
+      "title": "Couldn't load this page",
+      "body": "Check your connection and try again."
+    },
+    "retry": "Try again",
+    "errors": {
+      "restart": "This request has expired. Start the connection again from your store's app."
+    }
   }
 }

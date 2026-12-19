@@ -439,6 +439,23 @@ export function OrderFormSheet({
       >
         <DialogHeader className="border-b border-border/60 px-6 py-4 pe-12">
           <DialogTitle>{title}</DialogTitle>
+          {mode !== "create" && orderQuery.data?.channel ? (
+            <p className="text-sm text-muted-foreground">
+              {t("form.fromChannel")}{" "}
+              <span dir="ltr" className="font-medium text-foreground">
+                {orderQuery.data.channel.name}
+              </span>
+              {orderQuery.data.externalName ? (
+                <>
+                  {" · "}
+                  {t("form.storeOrderNumber")}{" "}
+                  <span dir="ltr" className="font-medium text-foreground tabular-nums">
+                    {orderQuery.data.externalName}
+                  </span>
+                </>
+              ) : null}
+            </p>
+          ) : null}
           <DialogDescription className="sr-only">
             {isDelivered
               ? t("form.deliveredLock")

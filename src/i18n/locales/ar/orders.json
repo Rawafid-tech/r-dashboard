@@ -59,7 +59,9 @@
       "createdAsc": "الأقدم إنشاءً",
       "valueDesc": "الأعلى قيمة",
       "valueAsc": "الأقل قيمة"
-    }
+    },
+    "source": "المصدر",
+    "allSources": "كل المصادر"
   },
   "table": {
     "caption": "الطلبات",
@@ -211,6 +213,14 @@
       "weightPositive": "الوزن يجب أن يكون أكبر من صفر",
       "weightMax": "الوزن كبير جداً",
       "weightDecimals": "الوزن يقبل حتى 3 منازل عشرية"
-    }
+    },
+    "fromChannel": "من",
+    "storeOrderNumber": "رقم الطلب في المتجر"
+  },
+  "source": {
+    "MANUAL": "يدوي",
+    "API": "API",
+    "SHOPIFY": "شوبيفاي",
+    "WOOCOMMERCE": "ووكومرس"
   }
 }

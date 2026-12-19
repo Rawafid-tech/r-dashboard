@@ -26,6 +26,12 @@ const ResetPasswordPage = lazy(() =>
   })),
 );
 
+const ConnectPage = lazy(() =>
+  import("@/app/public/connect-page").then((m) => ({
+    default: m.ConnectPage,
+  })),
+);
+
 const TrackPage = lazy(() =>
   import("@/app/public/track-page").then((m) => ({
     default: m.TrackPage,
@@ -42,6 +48,10 @@ export const publicRoutes: RouteObject[] = [
   {
     path: "/track/:code",
     element: <TrackPage />,
+  },
+  {
+    path: "/connect",
+    element: <ConnectPage />,
   },
   {
     element: <GuestRoute />,
