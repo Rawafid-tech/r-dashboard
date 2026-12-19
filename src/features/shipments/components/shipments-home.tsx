@@ -19,8 +19,8 @@ import {
 import {
   DEFAULT_SHIPMENTS_SORT,
   DEFAULT_SHIPMENTS_TAB,
-  localDateToInstantEndExclusive,
-  localDateToInstantStart,
+  dateToInstantEndExclusive,
+  dateToInstantStart,
   parseShipmentsSortOption,
   readShipmentsKindFilter,
   readShipmentsSortOption,
@@ -128,8 +128,8 @@ export function ShipmentsHome({ scope = "shipments" }: ShipmentsHomeProps) {
       search: debouncedSearch || undefined,
       connectionId: connectionFilter || undefined,
       orderId: orderFilter || undefined,
-      from: dateFrom ? localDateToInstantStart(dateFrom) : undefined,
-      to: dateTo ? localDateToInstantEndExclusive(dateTo) : undefined,
+      from: dateFrom ? dateToInstantStart(dateFrom) : undefined,
+      to: dateTo ? dateToInstantEndExclusive(dateTo) : undefined,
     }),
     [
       page,

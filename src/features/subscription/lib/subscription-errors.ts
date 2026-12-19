@@ -25,7 +25,21 @@ const INSUFFICIENT_BALANCE_PATTERNS = [
   "رصيد المحفظة غير كاف",
 ];
 
+const ERROR_CODE_KEYS: Record<string, SubscriptionErrorKey> = {
+  ALREADY_ON_PLAN: "alreadyOnPlan",
+  SUBSCRIPTION_CHANGE_IN_PROGRESS: "changeInProgress",
+  INSUFFICIENT_WALLET_BALANCE: "insufficientBalance",
+  PLAN_NOT_FOUND: "planNotFound",
+  INVALID_TIER: "invalidTier",
+  PLAN_NOT_ASSIGNABLE: "planNotAssignable",
+};
+
 export function getSubscriptionErrorKey(error: unknown): SubscriptionErrorKey {
+  const code = parseApiError(error).code;
+  if (code && code in ERROR_CODE_KEYS) {
+    return ERROR_CODE_KEYS[code] ?? "generic";
+  }
+
   if (isApiError(error, 403)) {
     return "ownerOnly";
   }

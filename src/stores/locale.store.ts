@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { STORAGE_KEYS, DEFAULT_LOCALE } from "@/shared/lib/constants";
 import type { SupportedLocale } from "@/shared/lib/constants";
-import i18n from "@/i18n/config";
+import i18n, { loadLanguage } from "@/i18n/config";
 
 interface LocaleState {
   locale: SupportedLocale;
@@ -20,23 +20,32 @@ function getInitialLocale(): SupportedLocale {
   return DEFAULT_LOCALE;
 }
 
-function applyLocale(locale: SupportedLocale) {
+async function switchLanguage(locale: SupportedLocale): Promise<void> {
+  try {
+    await loadLanguage(locale);
+  } catch {
+    return;
+  }
+  await i18n.changeLanguage(locale);
+}
+
+function applyLocale(locale: SupportedLocale): Promise<void> {
   const dir = locale === "ar" ? "rtl" : "ltr";
   document.documentElement.setAttribute("lang", locale);
   document.documentElement.setAttribute("dir", dir);
   localStorage.setItem(STORAGE_KEYS.LOCALE, locale);
-  void i18n.changeLanguage(locale);
+  return switchLanguage(locale);
 }
 
 const initialLocale = getInitialLocale();
-applyLocale(initialLocale);
+export const localeReady = applyLocale(initialLocale);
 
 export const useLocaleStore = create<LocaleState>((set) => ({
   locale: initialLocale,
   dir: initialLocale === "ar" ? "rtl" : "ltr",
 
   setLocale: (locale) => {
-    applyLocale(locale);
+    void applyLocale(locale);
     set({ locale, dir: locale === "ar" ? "rtl" : "ltr" });
   },
 }));
