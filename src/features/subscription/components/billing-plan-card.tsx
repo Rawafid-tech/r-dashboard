@@ -54,6 +54,7 @@ function PlanPriceDisplay({
   priceSuffix: string;
   isFree: boolean;
 }) {
+  const { t } = useTranslation("billing");
   const parts = useMemo(() => {
     const hasDecimals = price % 1 !== 0;
     return new Intl.NumberFormat(intlLocale, {
@@ -101,7 +102,7 @@ function PlanPriceDisplay({
       </span>
       {isFree ? (
         <span className="ms-2 inline-flex items-center rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-          مجاناً
+          {t("plans.freeBadge")}
         </span>
       ) : null}
     </div>
@@ -258,7 +259,7 @@ export function BillingPlanCard({
               </span>
               {plan.tiers.length > 1 ? (
                 <span className="text-[11px] font-normal text-muted-foreground/80">
-                  {plan.tiers.length} خيارات
+                  {t("plans.tierOptions", { count: plan.tiers.length })}
                 </span>
               ) : null}
             </div>
