@@ -6,11 +6,14 @@ import "@/styles/global.css";
 import "@/i18n/config";
 import { AppProviders } from "@/app/providers";
 import App from "@/app/App";
+import { localeReady } from "@/stores/locale.store";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <AppProviders>
-      <App />
-    </AppProviders>
-  </StrictMode>,
-);
+void localeReady.finally(() => {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <AppProviders>
+        <App />
+      </AppProviders>
+    </StrictMode>,
+  );
+});

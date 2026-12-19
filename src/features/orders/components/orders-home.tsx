@@ -20,8 +20,8 @@ import { useOrderCounts } from "@/features/orders/hooks/use-order-counts";
 import { useOrders } from "@/features/orders/hooks/use-orders";
 import {
   DEFAULT_ORDERS_SORT,
-  localDateToInstantEndExclusive,
-  localDateToInstantStart,
+  dateToInstantEndExclusive,
+  dateToInstantStart,
   parseOrdersSortOption,
   readOptionalNumber,
   readOrdersSortOption,
@@ -134,8 +134,8 @@ export function OrdersHome() {
       senderLocationId: senderLocationFilter || undefined,
       paymentMethod: readPaymentMethodFilter(paymentMethodFilter || null),
       source: readSourceFilter(sourceFilter || null),
-      from: dateFrom ? localDateToInstantStart(dateFrom) : undefined,
-      to: dateTo ? localDateToInstantEndExclusive(dateTo) : undefined,
+      from: dateFrom ? dateToInstantStart(dateFrom) : undefined,
+      to: dateTo ? dateToInstantEndExclusive(dateTo) : undefined,
       minValue: readOptionalNumber(minValueRaw),
       maxValue: readOptionalNumber(maxValueRaw),
     }),

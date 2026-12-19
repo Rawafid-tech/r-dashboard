@@ -1,8 +1,9 @@
-import type { WorkBook } from "xlsx";
+import type ExcelJS from "exceljs";
 import { resolveHandlingValue } from "@/features/products/lib/import-handling-labels";
 import { getMappedKeys, type ColumnMapping } from "@/features/products/lib/import-map-columns";
 import {
   IMPORT_FIELD_KEYS,
+  IMPORT_MAX_FILE_BYTES,
   IMPORT_MAX_ROWS,
   IMPORT_MAX_VARIANT_ROWS,
   type ImportFieldKey,
@@ -10,11 +11,15 @@ import {
 } from "@/features/products/types";
 
 export const SPREADSHEET_ACCEPT =
-  ".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv";
+  ".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv";
 
-const ACCEPTED_EXTENSIONS = [".xlsx", ".xls", ".csv"] as const;
+const ACCEPTED_EXTENSIONS = [".xlsx", ".csv"] as const;
 
-export type SpreadsheetParseCode = "invalidType" | "empty" | "unreadable";
+export type SpreadsheetParseCode =
+  | "invalidType"
+  | "tooLarge"
+  | "empty"
+  | "unreadable";
 
 export class SpreadsheetParseError extends Error {
   constructor(readonly code: SpreadsheetParseCode) {
@@ -35,13 +40,15 @@ export interface ParsedSheet {
   truncated: boolean;
 }
 
-/** SheetJS is loaded on demand so it stays out of the products page chunk. */
-type XlsxModule = typeof import("xlsx");
-
 export interface ParsedWorkbook {
   products: ParsedSheet | null;
   variants: ParsedSheet | null;
   isMultiSheet: boolean;
+}
+
+interface SheetMatrix {
+  name: string;
+  rows: string[][];
 }
 
 const PRODUCTS_SHEET_NAMES = ["products", "product", "منتجات"];
@@ -51,69 +58,31 @@ function normalizeSheetName(value: string): string {
   return value.trim().toLowerCase();
 }
 
-function findSheetName(
-  workbook: WorkBook,
+function findSheet(
+  sheets: SheetMatrix[],
   candidates: string[],
-): string | undefined {
+): SheetMatrix | undefined {
   for (const candidate of candidates) {
-    const match = workbook.SheetNames.find(
-      (name) => normalizeSheetName(name) === normalizeSheetName(candidate),
+    const match = sheets.find(
+      (sheet) => normalizeSheetName(sheet.name) === normalizeSheetName(candidate),
     );
     if (match) return match;
   }
   return undefined;
 }
 
-function extractSheetFromWorkbook(
-  xlsx: XlsxModule,
-  workbook: WorkBook,
-  sheetName: string,
-  maxRows: number,
-): ParsedSheet | null {
-  const sheet = workbook.Sheets[sheetName];
-  if (!sheet) return null;
-
-  const matrix = xlsx.utils.sheet_to_json<unknown[]>(sheet, {
-    header: 1,
-    raw: false,
-    defval: "",
-    blankrows: true,
-  });
-
-  if (matrix.length === 0) return null;
-
-  let headerIndex = -1;
-  for (let index = 0; index < matrix.length; index += 1) {
-    if (!isBlankRow(matrix[index] ?? [])) {
-      headerIndex = index;
-      break;
-    }
-  }
-
+function sheetFromMatrix(matrix: string[][], maxRows: number): ParsedSheet | null {
+  const headerIndex = matrix.findIndex((row) => !isBlankRow(row));
   if (headerIndex < 0) return null;
 
-  const headers = (matrix[headerIndex] ?? []).map((cell) =>
-    String(cell ?? "").trim(),
-  );
+  const headers = (matrix[headerIndex] ?? []).map((cell) => cell.trim());
 
   const dataRows: ParsedSheetRow[] = [];
   for (let index = headerIndex + 1; index < matrix.length; index += 1) {
     const raw = matrix[index] ?? [];
     if (isBlankRow(raw)) continue;
 
-    dataRows.push({
-      rowNumber: index + 1,
-      cells: raw.map(toCellValue),
-    });
-  }
-
-  if (dataRows.length === 0) {
-    return {
-      headers,
-      rows: [],
-      totalDataRows: 0,
-      truncated: false,
-    };
+    dataRows.push({ rowNumber: index + 1, cells: raw });
   }
 
   const truncated = dataRows.length > maxRows;
@@ -126,23 +95,18 @@ function extractSheetFromWorkbook(
   };
 }
 
-function parseWorkbook(xlsx: XlsxModule, workbook: WorkBook): ParsedWorkbook {
-  const variantsSheet = findSheetName(workbook, VARIANTS_SHEET_NAMES);
+function parseSheets(sheets: SheetMatrix[]): ParsedWorkbook {
+  const variantsSheet = findSheet(sheets, VARIANTS_SHEET_NAMES);
   const productsSheet =
-    findSheetName(workbook, PRODUCTS_SHEET_NAMES) ??
-    workbook.SheetNames.find((name) => name !== variantsSheet);
+    findSheet(sheets, PRODUCTS_SHEET_NAMES) ??
+    sheets.find((sheet) => sheet !== variantsSheet);
 
   const products = productsSheet
-    ? extractSheetFromWorkbook(xlsx, workbook, productsSheet, IMPORT_MAX_ROWS)
+    ? sheetFromMatrix(productsSheet.rows, IMPORT_MAX_ROWS)
     : null;
 
   const variants = variantsSheet
-    ? extractSheetFromWorkbook(
-        xlsx,
-        workbook,
-        variantsSheet,
-        IMPORT_MAX_VARIANT_ROWS,
-      )
+    ? sheetFromMatrix(variantsSheet.rows, IMPORT_MAX_VARIANT_ROWS)
     : null;
 
   const hasProductRows = (products?.rows.length ?? 0) > 0;
@@ -171,24 +135,99 @@ function detectCsvSeparator(text: string): string {
   return semicolons > commas ? ";" : ",";
 }
 
-function isBlankRow(cells: unknown[]): boolean {
-  return cells.every((cell) => String(cell ?? "").trim() === "");
-}
+export function parseCsv(input: string): string[][] {
+  const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input;
+  const separator = detectCsvSeparator(text);
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
 
-function toCellValue(cell: unknown): string | number {
-  if (typeof cell === "number" && Number.isFinite(cell)) {
-    return cell;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+
+    if (inQuotes) {
+      if (char !== '"') {
+        field += char;
+      } else if (text[index + 1] === '"') {
+        field += '"';
+        index += 1;
+      } else {
+        inQuotes = false;
+      }
+      continue;
+    }
+
+    if (char === '"' && field === "") {
+      inQuotes = true;
+    } else if (char === separator) {
+      row.push(field);
+      field = "";
+    } else if (char === "\n" || char === "\r") {
+      if (char === "\r" && text[index + 1] === "\n") index += 1;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += char;
+    }
   }
 
-  return String(cell ?? "");
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  return rows;
 }
 
-function extractSheet(xlsx: XlsxModule, workbook: WorkBook): ParsedSheet {
-  const parsed = parseWorkbook(xlsx, workbook);
-  if (!parsed.products?.rows.length) {
-    throw new SpreadsheetParseError("empty");
+function isBlankRow(cells: string[]): boolean {
+  return cells.every((cell) => cell.trim() === "");
+}
+
+function formatDate(date: Date): string {
+  const iso = date.toISOString();
+  return iso.endsWith("T00:00:00.000Z") ? iso.slice(0, 10) : iso.slice(0, 19).replace("T", " ");
+}
+
+export function excelCellText(value: ExcelJS.CellValue): string {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
+  if (typeof value === "boolean") return value ? "TRUE" : "FALSE";
+  if (value instanceof Date) return formatDate(value);
+  if ("richText" in value) return value.richText.map((part) => part.text).join("");
+  if ("hyperlink" in value) return excelCellText(value.text as ExcelJS.CellValue);
+  if ("result" in value) return excelCellText(value.result as ExcelJS.CellValue);
+  return "";
+}
+
+function worksheetMatrix(worksheet: ExcelJS.Worksheet): string[][] {
+  const rows: string[][] = [];
+  const columnCount = worksheet.columnCount;
+
+  for (let rowNumber = 1; rowNumber <= worksheet.rowCount; rowNumber += 1) {
+    const row = worksheet.getRow(rowNumber);
+    const cells: string[] = [];
+    for (let column = 1; column <= columnCount; column += 1) {
+      cells.push(excelCellText(row.getCell(column).value));
+    }
+    rows.push(cells);
   }
-  return parsed.products;
+
+  return rows;
+}
+
+async function readXlsx(file: File): Promise<SheetMatrix[]> {
+  const { Workbook } = (await import("exceljs")).default;
+  const workbook = new Workbook();
+  await workbook.xlsx.load(await file.arrayBuffer());
+
+  return workbook.worksheets.map((worksheet) => ({
+    name: worksheet.name,
+    rows: worksheetMatrix(worksheet),
+  }));
 }
 
 export async function parseSpreadsheetWorkbook(
@@ -198,37 +237,20 @@ export async function parseSpreadsheetWorkbook(
     throw new SpreadsheetParseError("invalidType");
   }
 
+  if (file.size > IMPORT_MAX_FILE_BYTES) {
+    throw new SpreadsheetParseError("tooLarge");
+  }
+
+  let sheets: SheetMatrix[];
   try {
-    const xlsx = await import("xlsx");
-    const name = file.name.toLowerCase();
-    let workbook: WorkBook;
-
-    if (name.endsWith(".csv")) {
-      const text = await file.text();
-      workbook = xlsx.read(text, {
-        type: "string",
-        FS: detectCsvSeparator(text),
-        raw: false,
-      });
-
-      const products = extractSheet(xlsx, workbook);
-      return {
-        products,
-        variants: null,
-        isMultiSheet: false,
-      };
-    }
-
-    const buffer = await file.arrayBuffer();
-    workbook = xlsx.read(buffer, { type: "array", raw: false });
-    return parseWorkbook(xlsx, workbook);
-  } catch (error) {
-    if (error instanceof SpreadsheetParseError) {
-      throw error;
-    }
-
+    sheets = file.name.toLowerCase().endsWith(".csv")
+      ? [{ name: "", rows: parseCsv(await file.text()) }]
+      : await readXlsx(file);
+  } catch {
     throw new SpreadsheetParseError("unreadable");
   }
+
+  return parseSheets(sheets);
 }
 
 export async function parseSpreadsheet(file: File): Promise<ParsedSheet> {

@@ -87,8 +87,8 @@ export function readShipmentsTab(value: string | null): ShipmentsListTab {
 }
 
 export {
-  localDateToInstantEndExclusive,
-  localDateToInstantStart,
+  dateToInstantEndExclusive,
+  dateToInstantStart,
 } from "@/features/orders/lib/orders-list-params";
 
 export { parseISODate, toISODate };

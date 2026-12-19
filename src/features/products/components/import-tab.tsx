@@ -268,6 +268,7 @@ export function ImportTab({ onGoToProducts }: ImportTabProps) {
         if (error instanceof SpreadsheetParseError) {
           const messages: Record<SpreadsheetParseError["code"], string> = {
             invalidType: t("import.upload.invalidType"),
+            tooLarge: t("import.upload.tooLarge"),
             empty: t("import.upload.emptyFile"),
             unreadable: t("import.upload.unreadable"),
           };

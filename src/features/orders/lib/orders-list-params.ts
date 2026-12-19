@@ -5,7 +5,7 @@ import {
   type OrdersListTab,
   type OrdersSortField,
 } from "@/features/orders/types";
-import { parseISODate, toISODate } from "@/shared/components/ui/date-picker";
+import { zonedDateOf, zonedDayStart, zonedNextDayStart } from "@/shared/lib/zoned-date";
 
 export type OrdersSortOption =
   | "ORDER_DATE_DESC"
@@ -72,24 +72,15 @@ export function readOptionalNumber(value: string | null): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-/** Local calendar day → ISO instant (inclusive start of day in local TZ). */
-export function localDateToInstantStart(isoDate: string): string {
-  const date = parseISODate(isoDate);
-  if (!date) return "";
-  return date.toISOString();
+export function dateToInstantStart(isoDate: string): string {
+  return zonedDayStart(isoDate);
 }
 
-/** Local calendar day → ISO instant at start of the next day (exclusive end). */
-export function localDateToInstantEndExclusive(isoDate: string): string {
-  const date = parseISODate(isoDate);
-  if (!date) return "";
-  date.setDate(date.getDate() + 1);
-  return date.toISOString();
+export function dateToInstantEndExclusive(isoDate: string): string {
+  return zonedNextDayStart(isoDate);
 }
 
 export function formatInstantToDateParam(instant: string | undefined): string {
   if (!instant) return "";
-  const date = new Date(instant);
-  if (Number.isNaN(date.getTime())) return "";
-  return toISODate(date);
+  return zonedDateOf(instant);
 }
