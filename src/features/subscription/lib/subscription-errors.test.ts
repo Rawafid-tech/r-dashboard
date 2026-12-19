@@ -14,30 +14,37 @@ function apiError(status: number, body: Record<string, unknown>): AxiosError {
 }
 
 describe("getSubscriptionErrorKey", () => {
-  it("prefers the error code, whatever language the detail is in", () => {
-    expect(
-      getSubscriptionErrorKey(
-        apiError(409, { code: "INSUFFICIENT_WALLET_BALANCE", detail: "نص عربي غير معروف" }),
-      ),
-    ).toBe("insufficientBalance");
-    expect(
-      getSubscriptionErrorKey(apiError(400, { code: "PLAN_NOT_ASSIGNABLE", detail: "x" })),
-    ).toBe("planNotAssignable");
+  it.each([
+    [409, "subscription.alreadyOnThisPlan", "alreadyOnPlan"],
+    [409, "subscription.concurrentChange", "changeInProgress"],
+    [409, "wallet.insufficientBalance", "insufficientBalance"],
+    [404, "plan.notFound", "planNotFound"],
+    [400, "subscription.tierNotFound", "invalidTier"],
+    [400, "subscription.planNotAssignable", "planNotAssignable"],
+    [404, "subscription.noActiveSubscription", "noActiveSubscription"],
+  ])("maps %i %s to %s, whatever language the detail is in", (status, code, key) => {
+    expect(getSubscriptionErrorKey(apiError(status, { code, detail: "نص عربي غير معروف" }))).toBe(key);
   });
 
-  it("falls back to the detail text when there is no known code", () => {
+  it("ignores the detail text and unknown codes", () => {
     expect(
       getSubscriptionErrorKey(apiError(409, { detail: "Insufficient wallet balance" })),
-    ).toBe("insufficientBalance");
+    ).toBe("generic");
     expect(
-      getSubscriptionErrorKey(apiError(409, { code: "SOMETHING_NEW", detail: "Company is already on this plan" })),
-    ).toBe("alreadyOnPlan");
+      getSubscriptionErrorKey(apiError(409, { code: "INSUFFICIENT_WALLET_BALANCE", detail: "x" })),
+    ).toBe("generic");
+    expect(getSubscriptionErrorKey(apiError(404, { code: "toString", detail: "x" }))).toBe(
+      "generic",
+    );
   });
 
-  it("maps statuses without a code or known text", () => {
+  it("maps a 403 without a known code to ownerOnly", () => {
     expect(getSubscriptionErrorKey(apiError(403, { detail: "Forbidden" }))).toBe("ownerOnly");
-    expect(getSubscriptionErrorKey(apiError(404, { detail: "Not found" }))).toBe("planNotFound");
-    expect(getSubscriptionErrorKey(apiError(409, { detail: "Other" }))).toBe("generic");
+  });
+
+  it("falls back to generic for anything else", () => {
+    expect(getSubscriptionErrorKey(apiError(404, { detail: "Not found" }))).toBe("generic");
+    expect(getSubscriptionErrorKey(apiError(400, { errors: [{ field: "tier" }] }))).toBe("generic");
     expect(getSubscriptionErrorKey(new Error("offline"))).toBe("generic");
   });
 });

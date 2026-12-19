@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { STORAGE_KEYS, DEFAULT_LOCALE } from "@/shared/lib/constants";
 import type { SupportedLocale } from "@/shared/lib/constants";
 import i18n, { loadLanguage } from "@/i18n/config";
+import { queryClient } from "@/shared/api/query-client";
 
 interface LocaleState {
   locale: SupportedLocale;
@@ -40,12 +41,14 @@ function applyLocale(locale: SupportedLocale): Promise<void> {
 const initialLocale = getInitialLocale();
 export const localeReady = applyLocale(initialLocale);
 
-export const useLocaleStore = create<LocaleState>((set) => ({
+export const useLocaleStore = create<LocaleState>((set, get) => ({
   locale: initialLocale,
   dir: initialLocale === "ar" ? "rtl" : "ltr",
 
   setLocale: (locale) => {
+    if (locale === get().locale) return;
     void applyLocale(locale);
     set({ locale, dir: locale === "ar" ? "rtl" : "ltr" });
+    void queryClient.invalidateQueries();
   },
 }));

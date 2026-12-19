@@ -80,6 +80,13 @@
     "shipmentUnit": "شحنة / شهر",
     "unlimitedShipments": "شحنات غير محدودة",
     "freeHint": "مجاناً دائماً",
+    "freeBadge": "مجاناً",
+    "tierOptions_zero": "لا خيارات",
+    "tierOptions_one": "خيار واحد",
+    "tierOptions_two": "خياران",
+    "tierOptions_few": "{{count}} خيارات",
+    "tierOptions_many": "{{count}} خياراً",
+    "tierOptions_other": "{{count}} خيار",
     "table": {
       "plan": "الباقة",
       "shipments": "شحنات / شهر",
@@ -109,6 +116,7 @@
       "planNotFound": "الباقة غير موجودة.",
       "invalidTier": "هذه الباقة لا تتضمن هذا الحجم.",
       "planNotAssignable": "لا يمكن شراء هذه الباقة.",
+      "noActiveSubscription": "لا يوجد اشتراك فعّال حالياً.",
       "ownerOnly": "مالك الحساب فقط يمكنه تغيير الاشتراك.",
       "generic": "تعذر تحديث الاشتراك. يرجى المحاولة مرة أخرى."
     }
@@ -129,6 +137,7 @@
     "enabledSuccess": "تم تفعيل التجديد التلقائي.",
     "disabledSuccess": "تم إيقاف التجديد التلقائي.",
     "errors": {
+      "noActiveSubscription": "لا يوجد اشتراك فعّال حالياً.",
       "ownerOnly": "مالك الحساب فقط يمكنه تغيير إعدادات التجديد.",
       "generic": "تعذر تحديث إعداد التجديد. يرجى المحاولة مرة أخرى."
     }

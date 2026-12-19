@@ -80,6 +80,9 @@
     "shipmentUnit": "shipments / mo",
     "unlimitedShipments": "Unlimited shipments",
     "freeHint": "Free forever",
+    "freeBadge": "Free",
+    "tierOptions_one": "{{count}} option",
+    "tierOptions_other": "{{count}} options",
     "table": {
       "plan": "Plan",
       "shipments": "Shipments / month",
@@ -109,6 +112,7 @@
       "planNotFound": "Plan not found.",
       "invalidTier": "This plan does not include that shipment volume.",
       "planNotAssignable": "This plan cannot be purchased.",
+      "noActiveSubscription": "You don't have an active subscription.",
       "ownerOnly": "Only the account owner can change the subscription.",
       "generic": "Could not update subscription. Please try again."
     }
@@ -129,6 +133,7 @@
     "enabledSuccess": "Automatic renewal turned on.",
     "disabledSuccess": "Automatic renewal turned off.",
     "errors": {
+      "noActiveSubscription": "You don't have an active subscription.",
       "ownerOnly": "Only the account owner can change renewal settings.",
       "generic": "Could not update renewal setting. Please try again."
     }
