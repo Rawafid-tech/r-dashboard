@@ -34,3 +34,20 @@ export function getSubscriptionErrorKey(error: unknown): SubscriptionErrorKey {
 
   return "generic";
 }
+
+const AUTO_RENEW_ERROR_KEYS = [
+  "noActiveSubscription",
+  "changeInProgress",
+  "ownerOnly",
+] as const satisfies readonly SubscriptionErrorKey[];
+
+export type AutoRenewErrorKey = (typeof AUTO_RENEW_ERROR_KEYS)[number] | "generic";
+
+function isAutoRenewErrorKey(key: SubscriptionErrorKey): key is AutoRenewErrorKey {
+  return (AUTO_RENEW_ERROR_KEYS as readonly SubscriptionErrorKey[]).includes(key);
+}
+
+export function getAutoRenewErrorKey(error: unknown): AutoRenewErrorKey {
+  const key = getSubscriptionErrorKey(error);
+  return isAutoRenewErrorKey(key) ? key : "generic";
+}

@@ -1,6 +1,9 @@
 import { AxiosError, AxiosHeaders } from "axios";
 import { describe, expect, it } from "vitest";
-import { getSubscriptionErrorKey } from "@/features/subscription/lib/subscription-errors";
+import {
+  getAutoRenewErrorKey,
+  getSubscriptionErrorKey,
+} from "@/features/subscription/lib/subscription-errors";
 
 function apiError(status: number, body: Record<string, unknown>): AxiosError {
   const headers = new AxiosHeaders();
@@ -46,5 +49,28 @@ describe("getSubscriptionErrorKey", () => {
     expect(getSubscriptionErrorKey(apiError(404, { detail: "Not found" }))).toBe("generic");
     expect(getSubscriptionErrorKey(apiError(400, { errors: [{ field: "tier" }] }))).toBe("generic");
     expect(getSubscriptionErrorKey(new Error("offline"))).toBe("generic");
+  });
+});
+
+describe("getAutoRenewErrorKey", () => {
+  it.each([
+    [404, "subscription.noActiveSubscription", "noActiveSubscription"],
+    [409, "subscription.concurrentChange", "changeInProgress"],
+  ])("keeps %i %s as %s", (status, code, key) => {
+    expect(getAutoRenewErrorKey(apiError(status, { code, detail: "x" }))).toBe(key);
+  });
+
+  it("keeps ownerOnly for a 403", () => {
+    expect(getAutoRenewErrorKey(apiError(403, { detail: "Forbidden" }))).toBe("ownerOnly");
+  });
+
+  it.each([
+    [409, "subscription.alreadyOnThisPlan"],
+    [409, "wallet.insufficientBalance"],
+    [404, "plan.notFound"],
+    [400, "subscription.tierNotFound"],
+    [400, "subscription.planNotAssignable"],
+  ])("shows the generic renewal error for %i %s", (status, code) => {
+    expect(getAutoRenewErrorKey(apiError(status, { code, detail: "x" }))).toBe("generic");
   });
 });
