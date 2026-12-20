@@ -6,6 +6,7 @@
     "eyebrow": "Billing & subscription",
     "title": "Billing & subscription",
     "description": "Your current plan, renewal settings, and available upgrades — paid from your wallet balance.",
+    "shopifyDescription": "Your current plan and renewal settings.",
     "walletBalance": "Wallet"
   },
   "layout": {
@@ -88,7 +89,8 @@
       "shipments": "Shipments / month",
       "price": "Price",
       "action": "Action"
-    }
+    },
+    "shopifyLocked": "While a Shopify store is connected, your account stays on the Free plan and can't be changed here."
   },
   "checkout": {
     "title": "Confirm subscription",
