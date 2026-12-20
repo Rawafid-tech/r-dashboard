@@ -136,6 +136,7 @@
     "disabledSuccess": "Automatic renewal turned off.",
     "errors": {
       "noActiveSubscription": "You don't have an active subscription.",
+      "changeInProgress": "Another change was in progress. Please try again.",
       "ownerOnly": "Only the account owner can change renewal settings.",
       "generic": "Could not update renewal setting. Please try again."
     }

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { patchAutoRenew } from "@/features/subscription/api/subscription.api";
 import type { PatchAutoRenewRequest } from "@/features/subscription/types";
 import { subscriptionQueryKeys } from "@/features/subscription/hooks/use-subscription";
-import { getSubscriptionErrorKey } from "@/features/subscription/lib/subscription-errors";
+import { getAutoRenewErrorKey } from "@/features/subscription/lib/subscription-errors";
 import { isApiError } from "@/shared/api/error-handler";
 
 export function usePatchAutoRenew() {
@@ -31,7 +31,7 @@ export function usePatchAutoRenew() {
         return;
       }
 
-      const errorKey = getSubscriptionErrorKey(error);
+      const errorKey = getAutoRenewErrorKey(error);
       toast.error(t(`autoRenew.errors.${errorKey}`));
     },
   });
