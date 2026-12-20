@@ -28,6 +28,7 @@ interface BillingCurrentPlanCardProps {
   subscription: Subscription;
   currency?: string;
   dateFormat?: DateFormat;
+  canEnableAutoRenew?: boolean;
   className?: string;
 }
 
@@ -59,6 +60,7 @@ export function BillingCurrentPlanCard({
   subscription,
   currency = "EGP",
   dateFormat = "DD_MM_YYYY",
+  canEnableAutoRenew = true,
   className,
 }: BillingCurrentPlanCardProps) {
   const { t } = useTranslation("billing");
@@ -115,6 +117,7 @@ export function BillingCurrentPlanCard({
       setCancelOpen(true);
       return;
     }
+    if (!canEnableAutoRenew) return;
     void patchMutation.mutateAsync({ autoRenew: true });
   };
 
@@ -222,7 +225,7 @@ export function BillingCurrentPlanCard({
                   id={switchId}
                   checked={subscription.autoRenew}
                   onCheckedChange={handleAutoRenewChange}
-                  disabled={!isOwner || busy}
+                  disabled={!isOwner || busy || (!subscription.autoRenew && !canEnableAutoRenew)}
                   aria-busy={busy}
                   className="shrink-0"
                 />

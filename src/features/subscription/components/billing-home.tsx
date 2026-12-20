@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useSettings } from "@/features/account/hooks/use-settings";
+import { useHasShopifyStore } from "@/features/integrations/hooks/use-has-shopify-store";
 import { BillingErrorState } from "@/features/subscription/components/billing-error-state";
 import { BillingGraceBanner } from "@/features/subscription/components/billing-grace-banner";
 import { BillingHero } from "@/features/subscription/components/billing-hero";
@@ -13,12 +14,14 @@ export function BillingHome() {
   const { t } = useTranslation("billing");
   const subscriptionQuery = useSubscription();
   const settingsQuery = useSettings();
+  const shopifyStore = useHasShopifyStore();
   const locale = useLocaleStore((state) => state.locale);
   const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
 
   const isLoading =
     subscriptionQuery.isLoading ||
-    (settingsQuery.isLoading && !settingsQuery.data);
+    (settingsQuery.isLoading && !settingsQuery.data) ||
+    shopifyStore.isLoading;
 
   const isError = subscriptionQuery.isError;
 
@@ -42,7 +45,7 @@ export function BillingHome() {
         <BillingPageSkeleton />
       ) : (
         <>
-          <BillingHero />
+          <BillingHero shopifyLocked={shopifyStore.hasShopifyStore} />
 
           {isError ? (
             <BillingErrorState
@@ -70,14 +73,27 @@ export function BillingHome() {
                   subscription={subscription}
                   currency={currency}
                   dateFormat={dateFormat}
+                  canEnableAutoRenew={!shopifyStore.hasShopifyStore}
                 />
               </section>
 
-              <BillingPlansSection
-                subscription={subscription}
-                currency={currency}
-                className="border-t border-border pt-6"
-              />
+              {shopifyStore.hasShopifyStore ? (
+                <section
+                  aria-labelledby="billing-plans-heading"
+                  className="space-y-1 border-t border-border pt-6 text-start"
+                >
+                  <h2 id="billing-plans-heading" className="text-base font-semibold">
+                    {t("layout.changePlan")}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">{t("plans.shopifyLocked")}</p>
+                </section>
+              ) : (
+                <BillingPlansSection
+                  subscription={subscription}
+                  currency={currency}
+                  className="border-t border-border pt-6"
+                />
+              )}
             </div>
           ) : null}
         </>

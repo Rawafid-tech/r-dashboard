@@ -21,6 +21,7 @@ import { parseShipmentBookingError } from "@/features/shipments/lib/shipment-boo
 import { isHeldForSupport } from "@/features/shipments/lib/shipment-held";
 import type { ShipmentDistrict } from "@/features/shipments/types";
 import { CarrierMark } from "@/features/shipping-partners/components/carrier-mark";
+import { useHasShopifyStore } from "@/features/integrations/hooks/use-has-shopify-store";
 import { useSenderLocations } from "@/features/locations/hooks/use-sender-locations";
 import { useCarrierConnections } from "@/features/shipping-partners/hooks/use-carrier-connections";
 import { carrierDisplayName } from "@/features/shipping-partners/lib/carrier-label";
@@ -65,6 +66,7 @@ export function CreateShipmentFlow({
   onEditOrder,
 }: CreateShipmentFlowProps) {
   const { t } = useTranslation(["shipments", "common"]);
+  const { hasShopifyStore } = useHasShopifyStore();
   const locale = useLocaleStore((state) => state.locale);
   const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
   const formId = useId();
@@ -386,11 +388,13 @@ export function CreateShipmentFlow({
                   {preview.quota === null ? (
                     <div className="rounded-lg border border-border/70 bg-muted/40 p-3 text-sm">
                       <p className="font-medium">{t("booking.subscriptionRequired")}</p>
-                      <div className="mt-2">
-                        <Button type="button" size="sm" variant="outline" asChild>
-                          <Link to="/billing">{t("booking.upgradePlan")}</Link>
-                        </Button>
-                      </div>
+                      {hasShopifyStore ? null : (
+                        <div className="mt-2">
+                          <Button type="button" size="sm" variant="outline" asChild>
+                            <Link to="/billing">{t("booking.upgradePlan")}</Link>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   ) : preview.quota.remaining === 0 ? (
                     <div
@@ -406,11 +410,13 @@ export function CreateShipmentFlow({
                           limit: preview.quota.limit,
                         })}
                       </p>
-                      <div className="mt-2">
-                        <Button type="button" size="sm" variant="outline" asChild>
-                          <Link to="/billing">{t("booking.upgradePlan")}</Link>
-                        </Button>
-                      </div>
+                      {hasShopifyStore ? null : (
+                        <div className="mt-2">
+                          <Button type="button" size="sm" variant="outline" asChild>
+                            <Link to="/billing">{t("booking.upgradePlan")}</Link>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <p className="text-xs text-muted-foreground">
