@@ -9,6 +9,7 @@ export type SubscriptionErrorKey =
   | "planNotAssignable"
   | "noActiveSubscription"
   | "ownerOnly"
+  | "managedByShopify"
   | "generic";
 
 const ERROR_CODE_KEYS = new Map<string, SubscriptionErrorKey>([
@@ -19,6 +20,7 @@ const ERROR_CODE_KEYS = new Map<string, SubscriptionErrorKey>([
   ["subscription.tierNotFound", "invalidTier"],
   ["subscription.planNotAssignable", "planNotAssignable"],
   ["subscription.noActiveSubscription", "noActiveSubscription"],
+  ["subscription.managedByShopify", "managedByShopify"],
 ]);
 
 export function getSubscriptionErrorKey(error: unknown): SubscriptionErrorKey {
@@ -39,6 +41,7 @@ const AUTO_RENEW_ERROR_KEYS = [
   "noActiveSubscription",
   "changeInProgress",
   "ownerOnly",
+  "managedByShopify",
 ] as const satisfies readonly SubscriptionErrorKey[];
 
 export type AutoRenewErrorKey = (typeof AUTO_RENEW_ERROR_KEYS)[number] | "generic";

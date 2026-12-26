@@ -25,6 +25,7 @@ describe("getSubscriptionErrorKey", () => {
     [400, "subscription.tierNotFound", "invalidTier"],
     [400, "subscription.planNotAssignable", "planNotAssignable"],
     [404, "subscription.noActiveSubscription", "noActiveSubscription"],
+    [409, "subscription.managedByShopify", "managedByShopify"],
   ])("maps %i %s to %s, whatever language the detail is in", (status, code, key) => {
     expect(getSubscriptionErrorKey(apiError(status, { code, detail: "نص عربي غير معروف" }))).toBe(key);
   });
@@ -56,6 +57,7 @@ describe("getAutoRenewErrorKey", () => {
   it.each([
     [404, "subscription.noActiveSubscription", "noActiveSubscription"],
     [409, "subscription.concurrentChange", "changeInProgress"],
+    [409, "subscription.managedByShopify", "managedByShopify"],
   ])("keeps %i %s as %s", (status, code, key) => {
     expect(getAutoRenewErrorKey(apiError(status, { code, detail: "x" }))).toBe(key);
   });

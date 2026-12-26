@@ -7,6 +7,7 @@ import { BillingHero } from "@/features/subscription/components/billing-hero";
 import { BillingPageSkeleton } from "@/features/subscription/components/billing-page-skeleton";
 import { BillingCurrentPlanCard } from "@/features/subscription/components/billing-current-plan-card";
 import { BillingPlansSection } from "@/features/subscription/components/billing-plans-section";
+import { BillingShopifySection } from "@/features/subscription/components/billing-shopify-section";
 import { useSubscription } from "@/features/subscription/hooks/use-subscription";
 import { useLocaleStore } from "@/stores/locale.store";
 
@@ -29,6 +30,8 @@ export function BillingHome() {
     Promise.all([subscriptionQuery.refetch(), settingsQuery.refetch()]);
 
   const subscription = subscriptionQuery.data;
+  const managedByShopify =
+    subscription?.billingSource === "SHOPIFY" || shopifyStore.hasShopifyStore;
   const currency = settingsQuery.data?.currency;
   const dateFormat = settingsQuery.data?.dateFormat;
 
@@ -45,7 +48,7 @@ export function BillingHome() {
         <BillingPageSkeleton />
       ) : (
         <>
-          <BillingHero shopifyLocked={shopifyStore.hasShopifyStore} />
+          <BillingHero shopifyManaged={managedByShopify} />
 
           {isError ? (
             <BillingErrorState
@@ -73,20 +76,17 @@ export function BillingHome() {
                   subscription={subscription}
                   currency={currency}
                   dateFormat={dateFormat}
-                  canEnableAutoRenew={!shopifyStore.hasShopifyStore}
+                  canEnableAutoRenew={!managedByShopify}
                 />
               </section>
 
-              {shopifyStore.hasShopifyStore ? (
-                <section
-                  aria-labelledby="billing-plans-heading"
-                  className="space-y-1 border-t border-border pt-6 text-start"
-                >
-                  <h2 id="billing-plans-heading" className="text-base font-semibold">
-                    {t("layout.changePlan")}
-                  </h2>
-                  <p className="text-sm text-muted-foreground">{t("plans.shopifyLocked")}</p>
-                </section>
+              {managedByShopify ? (
+                <BillingShopifySection
+                  subscription={subscription}
+                  shopifyPlansUrl={shopifyStore.shopifyPlansUrl}
+                  dateFormat={dateFormat}
+                  className="border-t border-border pt-6"
+                />
               ) : (
                 <BillingPlansSection
                   subscription={subscription}

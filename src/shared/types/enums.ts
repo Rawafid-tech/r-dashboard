@@ -30,6 +30,12 @@ export const SubscriptionStatus = {
 export type SubscriptionStatus =
   (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus];
 
+export const BillingSource = {
+  WALLET: "WALLET",
+  SHOPIFY: "SHOPIFY",
+} as const;
+export type BillingSource = (typeof BillingSource)[keyof typeof BillingSource];
+
 export const PlanStatus = {
   ACTIVE: "ACTIVE",
   ARCHIVED: "ARCHIVED",

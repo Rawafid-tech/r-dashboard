@@ -34,13 +34,16 @@
     "startedAt": "تاريخ البدء",
     "validUntil": "الصلاحية",
     "endsAt": "تاريخ الانتهاء / التجديد",
-    "graceBadge": "تجديد معلّق"
+    "graceBadge": "تجديد معلّق",
+    "billedThrough": "الدفع عن طريق",
+    "shopify": "Shopify"
   },
   "period": {
     "renewing": "يتجدد في {{date}} — {{price}}",
     "ending": "تنتهي خطتك في {{date}}",
     "grace": "تعذّر التجديد — الموعد النهائي {{date}}",
-    "open": "بدون انتهاء"
+    "open": "بدون انتهاء",
+    "shopify": "تتجدد تلقائيًا عن طريق Shopify"
   },
   "billingPeriod": {
     "MONTHLY": "شهري",
@@ -94,7 +97,11 @@
       "price": "السعر",
       "action": "إجراء"
     },
-    "shopifyLocked": "ما دام متجر Shopify مربوطًا، يبقى حسابك على الباقة المجانية ولا يمكن تغييرها من هنا."
+    "shopifyManaged": "باقتك تُدار من Shopify.",
+    "shopifyRenewAfter": "باقتك الحالية مستمرة حتى {{date}}. جدّد باقتك من Shopify بعد انتهائها.",
+    "shopifyUpgrade": "لترقية باقتك، اختر باقة من صفحة الباقات في تطبيق Shopify.",
+    "manageInShopify": "إدارة الباقة في Shopify",
+    "opensInNewTab": "(يفتح في نافذة جديدة)"
   },
   "checkout": {
     "title": "تأكيد الاشتراك",
@@ -120,7 +127,8 @@
       "planNotAssignable": "لا يمكن شراء هذه الباقة.",
       "noActiveSubscription": "لا يوجد اشتراك فعّال حالياً.",
       "ownerOnly": "مالك الحساب فقط يمكنه تغيير الاشتراك.",
-      "generic": "تعذر تحديث الاشتراك. يرجى المحاولة مرة أخرى."
+      "generic": "تعذر تحديث الاشتراك. يرجى المحاولة مرة أخرى.",
+      "managedByShopify": "باقتك تُدار من Shopify. غيّرها من صفحة الباقات في تطبيق Shopify."
     }
   },
   "grace": {
@@ -142,7 +150,8 @@
       "noActiveSubscription": "لا يوجد اشتراك فعّال حالياً.",
       "changeInProgress": "كان هناك تغيير قيد التنفيذ. يرجى المحاولة مرة أخرى.",
       "ownerOnly": "مالك الحساب فقط يمكنه تغيير إعدادات التجديد.",
-      "generic": "تعذر تحديث إعداد التجديد. يرجى المحاولة مرة أخرى."
+      "generic": "تعذر تحديث إعداد التجديد. يرجى المحاولة مرة أخرى.",
+      "managedByShopify": "باقتك تُدار من Shopify، لذلك يتم تجديدها من هناك."
     }
   },
   "cancel": {
