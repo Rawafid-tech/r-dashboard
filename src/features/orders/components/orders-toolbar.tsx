@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowUpDown, ChevronDown, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGovernorates } from "@/features/locations/hooks/use-governorates";
@@ -115,8 +115,7 @@ export function OrdersToolbar({
   const governorates = governoratesQuery.data ?? [];
   const locations = locationsQuery.data?.content ?? [];
   const selectedSortLabel = t(SORT_LABEL_KEYS[sortOption]);
-  const filtersDisabled =
-    disabled || governoratesQuery.isLoading || locationsQuery.isLoading;
+  const filtersDisabled = governoratesQuery.isLoading || locationsQuery.isLoading;
 
   return (
     <section
@@ -161,7 +160,6 @@ export function OrdersToolbar({
             id="orders-search"
             type="search"
             value={search}
-            disabled={disabled}
             placeholder={t("toolbar.searchPlaceholder")}
             className="h-9 ps-9 pe-9"
             onChange={(event) => onSearchChange(event.target.value)}
@@ -171,7 +169,6 @@ export function OrdersToolbar({
               type="button"
               variant="ghost"
               size="icon-sm"
-              disabled={disabled}
               className="absolute end-1 top-1/2 -translate-y-1/2"
               aria-label={t("toolbar.clearSearch")}
               onClick={() => onSearchChange("")}
@@ -331,35 +328,72 @@ export function OrdersToolbar({
           </Select>
         </FilterField>
         <FilterField id="orders-min-value" label={t("toolbar.minValue")}>
-          <Input
+          <ValueFilterInput
             id="orders-min-value"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="0.01"
             value={minValue}
             disabled={filtersDisabled}
             placeholder={t("toolbar.valuePlaceholder")}
-            className="h-9"
-            onChange={(event) => onMinValueChange(event.target.value)}
+            onCommit={onMinValueChange}
           />
         </FilterField>
         <FilterField id="orders-max-value" label={t("toolbar.maxValue")}>
-          <Input
+          <ValueFilterInput
             id="orders-max-value"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="0.01"
             value={maxValue}
             disabled={filtersDisabled}
             placeholder={t("toolbar.valuePlaceholder")}
-            className="h-9"
-            onChange={(event) => onMaxValueChange(event.target.value)}
+            onCommit={onMaxValueChange}
           />
         </FilterField>
       </div>
     </section>
+  );
+}
+
+function ValueFilterInput({
+  id,
+  value,
+  disabled,
+  placeholder,
+  onCommit,
+}: {
+  id: string;
+  value: string;
+  disabled: boolean;
+  placeholder: string;
+  onCommit: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  const [committed, setCommitted] = useState(value);
+  if (value !== committed) {
+    setCommitted(value);
+    setDraft(value);
+  }
+
+  const commit = () => {
+    if (draft !== value) onCommit(draft);
+  };
+
+  return (
+    <Input
+      id={id}
+      type="number"
+      inputMode="decimal"
+      min={0}
+      step="0.01"
+      value={draft}
+      disabled={disabled}
+      placeholder={placeholder}
+      className="h-9"
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit();
+        }
+      }}
+    />
   );
 }
 

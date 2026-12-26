@@ -13,7 +13,7 @@ import {
   Input,
   Popover,
   PopoverContent,
-  PopoverTrigger,
+  PopoverAnchor,
 } from "@/shared/components/ui";
 import {
   useAreaSearch,
@@ -69,6 +69,7 @@ export function AreaComboboxField({
   const locale = useLocaleStore((state) => state.locale);
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
@@ -178,8 +179,8 @@ export function AreaComboboxField({
       {hint ? <FieldDescription className="m-0">{hint}</FieldDescription> : null}
 
       <Popover open={showList} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <div className="relative">
+        <PopoverAnchor asChild>
+          <div ref={anchorRef} className="relative">
             <Input
               ref={inputRef}
               id={id}
@@ -205,15 +206,21 @@ export function AreaComboboxField({
               onFocus={() => {
                 if (hasGovernorate) setOpen(true);
               }}
+              onClick={() => {
+                if (hasGovernorate) setOpen(true);
+              }}
               onKeyDown={handleKeyDown}
             />
           </div>
-        </PopoverTrigger>
+        </PopoverAnchor>
 
         <PopoverContent
           className="w-[var(--radix-popover-trigger-width)] p-0"
           align="start"
           onOpenAutoFocus={(event) => event.preventDefault()}
+          onInteractOutside={(event) => {
+            if (anchorRef.current?.contains(event.target as Node)) event.preventDefault();
+          }}
         >
           <div
             id={listboxId}

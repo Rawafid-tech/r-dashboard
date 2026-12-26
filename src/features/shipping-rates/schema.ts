@@ -81,7 +81,7 @@ export function createRateCardZoneSchema(t: RatesT) {
     price: amountField(t, true),
     extraKgPrice: amountField(t, true),
     returnPrice: amountField(t, false),
-    governorateIds: z.array(z.string()),
+    governorateIds: z.array(z.string()).min(1, t("form.validation.governoratesRequired")),
   });
 }
 

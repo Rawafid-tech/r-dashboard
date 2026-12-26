@@ -16,7 +16,7 @@ import {
   Input,
   Popover,
   PopoverContent,
-  PopoverTrigger,
+  PopoverAnchor,
 } from "@/shared/components/ui";
 import { useDebounce } from "@/shared/hooks/use-debounce";
 import { cn } from "@/shared/lib/utils";
@@ -47,6 +47,7 @@ export function ShipmentDistrictCombobox({
   const locale = useLocaleStore((state) => state.locale);
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -143,8 +144,8 @@ export function ShipmentDistrictCombobox({
       <FieldDescription className="m-0">{t("booking.districtHint")}</FieldDescription>
 
       <Popover open={showList} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <div className="relative">
+        <PopoverAnchor asChild>
+          <div ref={anchorRef} className="relative">
             <Input
               ref={inputRef}
               id={id}
@@ -166,15 +167,19 @@ export function ShipmentDistrictCombobox({
                 if (!open) setOpen(true);
               }}
               onFocus={() => setOpen(true)}
+              onClick={() => setOpen(true)}
               onKeyDown={handleKeyDown}
             />
           </div>
-        </PopoverTrigger>
+        </PopoverAnchor>
 
         <PopoverContent
           className="w-[var(--radix-popover-trigger-width)] p-0"
           align="start"
           onOpenAutoFocus={(event) => event.preventDefault()}
+          onInteractOutside={(event) => {
+            if (anchorRef.current?.contains(event.target as Node)) event.preventDefault();
+          }}
         >
           <div
             id={listboxId}
