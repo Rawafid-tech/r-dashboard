@@ -1,5 +1,6 @@
 import type {
   BillingPeriod,
+  BillingSource,
   SubscriptionStatus,
   PlanFeatureType,
 } from "@/shared/types/enums";
@@ -41,6 +42,7 @@ export interface Subscription {
   status: SubscriptionStatus;
   autoRenew: boolean;
   graceUntil: string | null;
+  billingSource: BillingSource;
 }
 
 export interface CreateSubscriptionRequest {

@@ -34,13 +34,16 @@
     "startedAt": "Started on",
     "validUntil": "Valid until",
     "endsAt": "Ends / renews on",
-    "graceBadge": "Renewal pending"
+    "graceBadge": "Renewal pending",
+    "billedThrough": "Billed through",
+    "shopify": "Shopify"
   },
   "period": {
     "renewing": "Renews on {{date}} — {{price}}",
     "ending": "Your plan ends on {{date}}",
     "grace": "We could not renew — deadline {{date}}",
-    "open": "No expiry"
+    "open": "No expiry",
+    "shopify": "Renews automatically through Shopify"
   },
   "billingPeriod": {
     "MONTHLY": "Monthly",
@@ -90,7 +93,11 @@
       "price": "Price",
       "action": "Action"
     },
-    "shopifyLocked": "While a Shopify store is connected, your account stays on the Free plan and can't be changed here."
+    "shopifyManaged": "Your plan is managed in Shopify.",
+    "shopifyRenewAfter": "Your current plan stays until {{date}}. Renew it from Shopify after it ends.",
+    "shopifyUpgrade": "To upgrade, choose a plan on the app's plan page in Shopify.",
+    "manageInShopify": "Manage plan in Shopify",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "checkout": {
     "title": "Confirm subscription",
@@ -116,7 +123,8 @@
       "planNotAssignable": "This plan cannot be purchased.",
       "noActiveSubscription": "You don't have an active subscription.",
       "ownerOnly": "Only the account owner can change the subscription.",
-      "generic": "Could not update subscription. Please try again."
+      "generic": "Could not update subscription. Please try again.",
+      "managedByShopify": "Your plan is managed in Shopify. Change it from the app's plan page in Shopify."
     }
   },
   "grace": {
@@ -138,7 +146,8 @@
       "noActiveSubscription": "You don't have an active subscription.",
       "changeInProgress": "Another change was in progress. Please try again.",
       "ownerOnly": "Only the account owner can change renewal settings.",
-      "generic": "Could not update renewal setting. Please try again."
+      "generic": "Could not update renewal setting. Please try again.",
+      "managedByShopify": "Your plan is managed in Shopify, so it renews there."
     }
   },
   "cancel": {

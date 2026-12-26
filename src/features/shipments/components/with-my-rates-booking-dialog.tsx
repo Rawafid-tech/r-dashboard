@@ -21,7 +21,7 @@ import type {
   BulkPreviewLine,
   ShipmentDistrict,
 } from "@/features/shipments/types";
-import { useHasShopifyStore } from "@/features/integrations/hooks/use-has-shopify-store";
+import { UpgradePlanButton } from "@/features/subscription/components/upgrade-plan-button";
 import { useSenderLocations } from "@/features/locations/hooks/use-sender-locations";
 import { useCarrierConnections } from "@/features/shipping-partners/hooks/use-carrier-connections";
 import { parseApiError } from "@/shared/api/error-handler";
@@ -64,7 +64,6 @@ export function WithMyRatesBookingDialog({
   embedded = false,
 }: WithMyRatesBookingDialogProps) {
   const { t } = useTranslation(["shipments", "common"]);
-  const { hasShopifyStore } = useHasShopifyStore();
   const locale = useLocaleStore((state) => state.locale);
   const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
   const formId = useId();
@@ -509,11 +508,7 @@ export function WithMyRatesBookingDialog({
           {!previewQuery.data ? null : quota === null ? (
             <>
               <p className="text-sm font-medium">{t("booking.subscriptionRequired")}</p>
-              {hasShopifyStore ? null : (
-                <Button type="button" size="sm" variant="outline" asChild className="mt-1">
-                  <Link to="/billing">{t("booking.upgradePlan")}</Link>
-                </Button>
-              )}
+              <UpgradePlanButton className="mt-1" />
             </>
           ) : (
             <p className="text-xs text-muted-foreground">

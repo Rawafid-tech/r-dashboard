@@ -72,8 +72,9 @@ export function BillingCurrentPlanCard({
   const [cancelOpen, setCancelOpen] = useState(false);
 
   const isFree = subscription.planCode === "FREE";
+  const billedByShopify = subscription.billingSource === "SHOPIFY";
   const inGrace = subscription.graceUntil != null;
-  const showAutoRenew = subscription.endsAt !== null;
+  const showAutoRenew = subscription.endsAt !== null && !billedByShopify;
   const periodContext = getSubscriptionPeriodContext(subscription);
 
   const formattedPeriodDate = periodContext.date
@@ -92,7 +93,9 @@ export function BillingCurrentPlanCard({
         ? t("period.ending", { date: formattedPeriodDate })
         : periodContext.kind === "grace"
           ? t("period.grace", { date: formattedPeriodDate })
-          : t("period.open");
+          : billedByShopify
+            ? t("period.shopify")
+            : t("period.open");
 
   const billingPeriodLabel = subscription.billingPeriod
     ? t(`billingPeriod.${subscription.billingPeriod}`)
@@ -163,12 +166,15 @@ export function BillingCurrentPlanCard({
               <span>{shipmentsLabel}</span>
             </Stat>
 
-            {/* Price */}
-            <Stat label={t("plan.price")}>
-              <span>
-                {isFree ? t("plan.freePrice") : priceLabel}
-              </span>
-            </Stat>
+            {billedByShopify ? (
+              <Stat label={t("plan.billedThrough")}>{t("plan.shopify")}</Stat>
+            ) : (
+              <Stat label={t("plan.price")}>
+                <span>
+                  {isFree ? t("plan.freePrice") : priceLabel}
+                </span>
+              </Stat>
+            )}
 
             {/* Billing period */}
             <Stat label={t("plan.billingPeriod")}>{billingPeriodLabel}</Stat>
