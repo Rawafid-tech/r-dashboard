@@ -16,6 +16,7 @@ export function supportWhatsAppUrl(message: string): string {
 }
 
 const SHOPIFY_APP_HANDLE = "rawafid-shipping";
+export const SHOPIFY_APP_LISTING_URL = `https://apps.shopify.com/${SHOPIFY_APP_HANDLE}`;
 const MYSHOPIFY_SUFFIX = ".myshopify.com";
 
 export function shopifyPlansUrl(storeDomain: string | null | undefined): string | null {

@@ -1,6 +1,6 @@
-import { Copy, Download, MapPin, Send, Truck } from "lucide-react";
+import { Copy, Download, ExternalLink, MapPin, Send, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useCallback, type ReactNode } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Badge, Button } from "@/shared/components/ui";
@@ -8,7 +8,7 @@ import { PageHeader } from "@/shared/components/layout/page-header";
 import { ShopifyLogo, WhatsAppLogo, WooCommerceLogo } from "@/features/integrations/components/brand-logos";
 import { SalesChannels } from "@/features/integrations/components/sales-channels";
 import { useWooPluginRelease } from "@/features/integrations/hooks/use-woo-plugin-release";
-import { supportWhatsAppUrl, WOO_PLUGIN_DOWNLOAD_URL } from "@/features/integrations/lib/config";
+import { SHOPIFY_APP_LISTING_URL, supportWhatsAppUrl, WOO_PLUGIN_DOWNLOAD_URL } from "@/features/integrations/lib/config";
 import { useLocaleStore } from "@/stores/locale.store";
 
 const WOO_FEATURES: { key: string; icon: LucideIcon }[] = [
@@ -26,20 +26,9 @@ export function IntegrationsHome() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
       <PageHeader title={t("hero.title")} description={t("hero.subtitle")} />
       <WooCommerceCard />
+      <ShopifyCard />
       <SalesChannels />
-      <section aria-labelledby="integrations-upcoming" className="flex flex-col gap-3">
-        <h2 id="integrations-upcoming" className="text-sm font-medium text-muted-foreground">
-          {t("upcoming.title")}
-        </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          <li>
-            <ShopifyCard />
-          </li>
-          <li>
-            <RequestPlatformCard />
-          </li>
-        </ul>
-      </section>
+      <RequestPlatformCard />
     </div>
   );
 }
@@ -89,7 +78,7 @@ function WooCommerceCard() {
                   {t("woo.title")}
                 </h2>
                 {available ? (
-                  <Badge variant="success">{t("woo.available")}</Badge>
+                  <Badge variant="success">{t("available")}</Badge>
                 ) : unavailable ? (
                   <Badge variant="muted">{t("comingSoon")}</Badge>
                 ) : null}
@@ -181,49 +170,38 @@ function WooCommerceCard() {
   );
 }
 
-function UpcomingCard({
-  logo,
-  title,
-  badge,
-  description,
-  action,
-}: {
-  logo: ReactNode;
-  title: string;
-  badge?: string;
-  description: string;
-  action?: ReactNode;
-}) {
-  return (
-    <div className="flex h-full items-start gap-3 rounded-xl border border-dashed border-border bg-card p-5">
-      <span
-        className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted"
-        aria-hidden="true"
-      >
-        {logo}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-base font-semibold text-foreground">{title}</h3>
-          {badge ? <Badge variant="muted">{badge}</Badge> : null}
-        </div>
-        <p className="text-sm text-muted-foreground">{description}</p>
-        {action ? <div className="mt-2">{action}</div> : null}
-      </div>
-    </div>
-  );
-}
-
 function ShopifyCard() {
   const { t } = useTranslation("integrations");
 
   return (
-    <UpcomingCard
-      logo={<ShopifyLogo className="size-6" />}
-      title={t("shopify.title")}
-      badge={t("comingSoon")}
-      description={t("shopify.description")}
-    />
+    <article
+      aria-labelledby="integrations-shopify-title"
+      className="flex flex-col gap-4 rounded-xl border border-border/70 bg-card p-5 shadow-xs sm:flex-row sm:items-center sm:p-6"
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <span
+          className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-muted"
+          aria-hidden="true"
+        >
+          <ShopifyLogo className="size-7" />
+        </span>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 id="integrations-shopify-title" className="text-lg font-semibold text-foreground">
+              {t("shopify.title")}
+            </h2>
+            <Badge variant="success">{t("available")}</Badge>
+          </div>
+          <p className="text-sm text-muted-foreground">{t("shopify.description")}</p>
+        </div>
+      </div>
+      <Button asChild size="lg" className="w-full sm:w-auto">
+        <a href={SHOPIFY_APP_LISTING_URL} target="_blank" rel="noopener noreferrer">
+          <ExternalLink aria-hidden="true" />
+          {t("shopify.install")}
+        </a>
+      </Button>
+    </article>
   );
 }
 
@@ -231,18 +209,25 @@ function RequestPlatformCard() {
   const { t } = useTranslation("integrations");
 
   return (
-    <UpcomingCard
-      logo={<WhatsAppLogo className="size-6" />}
-      title={t("request.title")}
-      description={t("request.description")}
-      action={
-        <Button asChild variant="outline" size="sm">
-          <a href={supportWhatsAppUrl(t("request.message"))} target="_blank" rel="noopener noreferrer">
-            <WhatsAppLogo aria-hidden="true" />
-            {t("request.action")}
-          </a>
-        </Button>
-      }
-    />
+    <div className="flex items-start gap-3 rounded-xl border border-dashed border-border bg-card p-5">
+      <span
+        className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted"
+        aria-hidden="true"
+      >
+        <WhatsAppLogo className="size-6" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h2 className="text-base font-semibold text-foreground">{t("request.title")}</h2>
+        <p className="text-sm text-muted-foreground">{t("request.description")}</p>
+        <div className="mt-2">
+          <Button asChild variant="outline" size="sm">
+            <a href={supportWhatsAppUrl(t("request.message"))} target="_blank" rel="noopener noreferrer">
+              <WhatsAppLogo aria-hidden="true" />
+              {t("request.action")}
+            </a>
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }
