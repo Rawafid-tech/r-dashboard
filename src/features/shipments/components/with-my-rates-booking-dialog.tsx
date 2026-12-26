@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -82,6 +82,7 @@ export function WithMyRatesBookingDialog({
     orderNumber?: string;
   } | null>(null);
   const [lastBookedIds, setLastBookedIds] = useState<string[]>([]);
+  const [bookedTotal, setBookedTotal] = useState(0);
   const [heldLines, setHeldLines] = useState<
     (HeldBulkLine & { orderNumber: string })[]
   >([]);
@@ -112,6 +113,7 @@ export function WithMyRatesBookingDialog({
       setDistrictByOrderId({});
       setPackagesEdit(null);
       setLastBookedIds([]);
+      setBookedTotal(0);
       setHeldLines([]);
       setConfirmingLines([]);
       return;
@@ -119,6 +121,7 @@ export function WithMyRatesBookingDialog({
     setDrafts(initialDrafts(ids));
     setDistrictByOrderId({});
     setLastBookedIds([]);
+    setBookedTotal(0);
     setHeldLines([]);
     setConfirmingLines([]);
   }, [open, orderIdsKey]);
@@ -248,6 +251,7 @@ export function WithMyRatesBookingDialog({
       }
 
       setLastBookedIds(bookedIds);
+      setBookedTotal((current) => current + bookedIds.length);
       if (held.length > 0) {
         setHeldLines((current) => [...current, ...held]);
       }
@@ -482,9 +486,19 @@ export function WithMyRatesBookingDialog({
         ) : null}
 
         {remainingActive === 0 && !bulkMutation.isPending && previewQuery.data ? (
-          <p className="py-6 text-center text-sm text-muted-foreground" role="status">
-            {t("bulkBooking.allDone")}
-          </p>
+          bookedTotal > 0 ? (
+            <div className="flex flex-col items-center gap-2 py-8 text-center" role="status">
+              <CheckCircle2 className="size-10 text-success-text dark:text-success" aria-hidden="true" />
+              <p className="text-base font-semibold">
+                {t("bulkBooking.bookedTitle", { count: bookedTotal })}
+              </p>
+              <p className="text-sm text-muted-foreground">{t("bulkBooking.bookedHint")}</p>
+            </div>
+          ) : (
+            <p className="py-6 text-center text-sm text-muted-foreground" role="status">
+              {t("bulkBooking.allDone")}
+            </p>
+          )
         ) : null}
       </DialogBody>
 

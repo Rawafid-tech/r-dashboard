@@ -66,6 +66,13 @@ describe("createRateCardFormSchema", () => {
     });
   });
 
+  it("needs at least one governorate in each zone", () => {
+    const zone = valid().zones[0]!;
+    expect(issues(valid({ zones: [{ ...zone, governorateIds: [] }] }))).toEqual({
+      "zones.0.governorateIds": "form.validation.governoratesRequired",
+    });
+  });
+
   it("needs 1–30 zones with a 1–60 character name", () => {
     const zone = valid().zones[0]!;
     expect(issues(valid({ zones: [] }))).toEqual({ zones: "form.validation.zonesMin" });

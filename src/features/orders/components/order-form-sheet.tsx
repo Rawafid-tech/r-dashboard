@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, Loader2, Plus, Trash2 } from "lucide-react";
+import { Check, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -33,7 +33,13 @@ import type { Order, OrderListRow } from "@/features/orders/types";
 import { useProducts } from "@/features/products/hooks/use-products";
 import type { Product } from "@/features/products/types";
 import { DimensionInput } from "@/features/shipping-boxes/components/dimension-input";
+import { useCreateShippingBox } from "@/features/shipping-boxes/hooks/use-create-shipping-box";
 import { useShippingBoxes } from "@/features/shipping-boxes/hooks/use-shipping-boxes";
+import {
+  isDuplicateNameConflict,
+  toShippingBoxPayload,
+} from "@/features/shipping-boxes/lib/shipping-box-form-errors";
+import { createShippingBoxFormSchema } from "@/features/shipping-boxes/schema";
 import type { ShippingBox } from "@/features/shipping-boxes/types";
 import {
   getFieldErrors,
@@ -141,6 +147,7 @@ export function OrderFormSheet({
   const [returnDialogOpen, setReturnDialogOpen] = useState(false);
   const [exchangeDialogOpen, setExchangeDialogOpen] = useState(false);
   const [productSearch, setProductSearch] = useState("");
+  const [productPickerIndex, setProductPickerIndex] = useState<number | null>(null);
   const debouncedProductSearch = useDebounce(productSearch.trim(), 300);
 
   const resolvedId = orderId ?? listRow?.id ?? null;
@@ -200,7 +207,7 @@ export function OrderFormSheet({
   );
   const productsQuery = useProducts(
     { page: 0, size: 20, search: debouncedProductSearch || undefined },
-    { enabled: open && debouncedProductSearch.length > 0 },
+    { enabled: open && productPickerIndex !== null },
   );
 
   const step1Schema = useMemo(
@@ -257,6 +264,7 @@ export function OrderFormSheet({
       setLockedAsBooked(false);
       setLockedAsDelivered(false);
       setProductSearch("");
+      setProductPickerIndex(null);
       return;
     }
 
@@ -413,6 +421,34 @@ export function OrderFormSheet({
     isSubmitting || createMutation.isPending || updateMutation.isPending;
   const locations = locationsQuery.data?.content ?? [];
   const shippingBoxes = shippingBoxesQuery.data?.content ?? [];
+  const { t: tBoxes } = useTranslation("shippingBoxes");
+  const createBoxMutation = useCreateShippingBox();
+  const [savingBoxIndex, setSavingBoxIndex] = useState<number | null>(null);
+
+  const saveBoxAsPreset = async (index: number) => {
+    const pkg = getValues(`packages.${index}`);
+    const result = createShippingBoxFormSchema(tBoxes).safeParse({
+      name: pkg?.boxName ?? "",
+      lengthCm: pkg?.lengthCm ?? "",
+      widthCm: pkg?.widthCm ?? "",
+      heightCm: pkg?.heightCm ?? "",
+      isDefault: false,
+    });
+    if (!result.success) {
+      toast.error(t("form.saveBoxIncomplete"));
+      return;
+    }
+    setSavingBoxIndex(index);
+    try {
+      await createBoxMutation.mutateAsync(toShippingBoxPayload(result.data));
+    } catch (error) {
+      if (isDuplicateNameConflict(error)) {
+        toast.error(parseApiError(error).detail || t("form.saveBoxDuplicate"));
+      }
+    } finally {
+      setSavingBoxIndex(null);
+    }
+  };
   const productSuggestions = productsQuery.data?.content ?? [];
 
   const title =
@@ -911,20 +947,35 @@ export function OrderFormSheet({
                             </div>
 
                             {!readOnly ? (
-                              <Field className="mb-3">
+                              <Field
+                                className="mb-3"
+                                onBlur={(event) => {
+                                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                                    setProductPickerIndex(null);
+                                    setProductSearch("");
+                                  }
+                                }}
+                              >
                                 <FieldLabel htmlFor={`${formId}-product-search-${index}`}>
                                   {t("form.productSearch")}
                                 </FieldLabel>
                                 <Input
                                   id={`${formId}-product-search-${index}`}
-                                  value={productSearch}
+                                  value={productPickerIndex === index ? productSearch : ""}
                                   placeholder={t("form.productSearchPlaceholder")}
+                                  autoComplete="off"
+                                  onFocus={() => {
+                                    if (productPickerIndex !== index) {
+                                      setProductSearch("");
+                                      setProductPickerIndex(index);
+                                    }
+                                  }}
                                   onChange={(event) =>
                                     setProductSearch(event.target.value)
                                   }
                                 />
-                                {productSuggestions.length > 0 &&
-                                debouncedProductSearch ? (
+                                {productPickerIndex === index &&
+                                productSuggestions.length > 0 ? (
                                   <ul
                                     className="mt-1 max-h-40 overflow-y-auto rounded-md border border-border bg-popover p-1"
                                     role="listbox"
@@ -936,9 +987,11 @@ export function OrderFormSheet({
                                           type="button"
                                           role="option"
                                           className="flex w-full flex-col px-2 py-1.5 text-start text-sm hover:bg-muted/70"
+                                          onMouseDown={(event) => event.preventDefault()}
                                           onClick={() => {
                                             applyProductToRow(index, product);
                                             setProductSearch("");
+                                            setProductPickerIndex(null);
                                           }}
                                         >
                                           <span>{product.name}</span>
@@ -1221,6 +1274,24 @@ export function OrderFormSheet({
                               />
                             </Field>
                           </div>
+                          {!readOnly ? (
+                            <div className="mt-3 flex justify-end">
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                disabled={savingBoxIndex !== null}
+                                onClick={() => void saveBoxAsPreset(index)}
+                              >
+                                {savingBoxIndex === index ? (
+                                  <Loader2 className="animate-spin" aria-hidden="true" />
+                                ) : (
+                                  <Save aria-hidden="true" />
+                                )}
+                                {t("form.saveBox")}
+                              </Button>
+                            </div>
+                          ) : null}
                         </li>
                       ))}
                     </ul>

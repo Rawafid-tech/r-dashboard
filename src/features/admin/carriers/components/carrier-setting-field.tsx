@@ -202,11 +202,10 @@ export function CarrierSettingField({
     return (
       <Field data-invalid={Boolean(error) || undefined}>
         <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
-        <div className="relative">
+        <div dir="ltr" className="relative">
           <Input
             id={inputId}
             type={revealed ? "text" : "password"}
-            dir="ltr"
             autoComplete="new-password"
             autoCapitalize="off"
             autoCorrect="off"

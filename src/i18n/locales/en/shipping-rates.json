@@ -87,7 +87,7 @@
     "removeZone": "Remove",
     "removeZoneLabel": "Remove zone {{index}}",
     "zonesLimit": "A card can have up to {{max}} zones.",
-    "zoneEmpty": "No governorates in this zone yet, so it won't apply to any order.",
+    "zoneEmpty": "Add at least one governorate to this zone before saving.",
     "coverage": "{{covered}} of {{total}} governorates covered",
     "coverageFull": "Every governorate has a price.",
     "coverageGap_one": "{{count}} governorate has no price, so orders there will get no estimate:",
@@ -106,7 +106,8 @@
       "zonesMin": "Add at least one zone.",
       "zonesMax": "A card can have up to {{max}} zones.",
       "codMinWithoutPercent": "A minimum needs a percentage.",
-      "governorateTwice": "A governorate in this zone is also in another zone."
+      "governorateTwice": "A governorate in this zone is also in another zone.",
+      "governoratesRequired": "Pick at least one governorate for this zone."
     }
   },
   "governoratePicker": {

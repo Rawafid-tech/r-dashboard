@@ -382,10 +382,9 @@ export function ProductFormDialog({
                         {t("form.weightKg")}
                       </FieldLabel>
                       <FieldDescription>{t("form.weightHint")}</FieldDescription>
-                      <div className="relative pt-1">
+                      <div dir="ltr" className="relative pt-1">
                         <Input
                           id={`${formId}-weightKg`}
-                          dir="ltr"
                           inputMode="decimal"
                           disabled={busy}
                           aria-invalid={Boolean(errors.weightKg) || undefined}

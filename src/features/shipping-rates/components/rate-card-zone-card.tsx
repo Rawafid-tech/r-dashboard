@@ -162,7 +162,7 @@ export function RateCardZoneCard({
               />
             )}
           />
-          {isEmpty ? (
+          {isEmpty && !zoneErrors?.governorateIds ? (
             <FieldDescription className="text-warning-text">
               {t("form.zoneEmpty")}
             </FieldDescription>
