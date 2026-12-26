@@ -327,7 +327,7 @@ export function WithMyRatesBookingDialog({
         </DialogHeader>
       ) : null}
 
-      <DialogBody className="max-h-[min(65vh,32rem)] space-y-4">
+      <DialogBody className={embedded ? "space-y-4" : "max-h-[min(65vh,32rem)] space-y-4"}>
         {showIndex ? (
           <p className="text-xs text-muted-foreground">
             {t("bulkBooking.summaryLine", { count: remainingActive })}
@@ -592,7 +592,7 @@ export function WithMyRatesBookingDialog({
   );
 
   if (embedded) {
-    return open ? <div className="flex flex-col gap-0">{dialogBody}</div> : null;
+    return open ? <div className="flex min-h-0 flex-1 flex-col gap-0">{dialogBody}</div> : null;
   }
 
   return (
