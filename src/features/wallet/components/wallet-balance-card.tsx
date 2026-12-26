@@ -35,7 +35,7 @@ export function WalletBalanceCard({
 
   return (
     <Card className="overflow-hidden border-primary/15 bg-gradient-to-br from-card via-card to-primary/5">
-      <CardHeader className="flex flex-row items-start gap-3 border-b border-border/60 bg-muted/15 pb-4">
+      <CardHeader className="flex flex-row flex-wrap items-start gap-3 border-b border-border/60 bg-muted/15 pb-4 sm:flex-nowrap">
         <span
           className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15"
           aria-hidden="true"
@@ -56,7 +56,7 @@ export function WalletBalanceCard({
           </p>
         </div>
         {canTopUpWallet ? (
-          <div className="shrink-0 self-center">
+          <div className="shrink-0 basis-full self-center sm:basis-auto">
             <WalletTopUpDialog
               currency={wallet.currency}
               intlLocale={intlLocale}

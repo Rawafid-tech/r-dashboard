@@ -270,6 +270,7 @@ export function WalletTransactionsTable({
           },
         }}
         mobile={{
+          className: "grid-cols-1",
           renderRow: (transaction) => {
             const label = labelFor(transaction);
             const signed = formatSignedWalletAmount(
@@ -312,11 +313,13 @@ export function WalletTransactionsTable({
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="self-start"
+                    className="max-w-full self-start"
                     onClick={() => setSelectedTransaction(transaction)}
                   >
                     <Eye className="size-4" aria-hidden="true" />
-                    {t("table.viewDetails", { label })}
+                    <span className="truncate">
+                      {t("table.viewDetails", { label })}
+                    </span>
                   </Button>
                 </div>
               </article>

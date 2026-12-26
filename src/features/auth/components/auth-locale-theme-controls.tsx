@@ -3,8 +3,15 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/ui";
 import { useThemeStore } from "@/stores/theme.store";
 import { useLocaleStore } from "@/stores/locale.store";
+import { cn } from "@/shared/lib/utils";
 
-export function AuthLocaleThemeControls() {
+interface AuthLocaleThemeControlsProps {
+  compactOnMobile?: boolean;
+}
+
+export function AuthLocaleThemeControls({
+  compactOnMobile = false,
+}: AuthLocaleThemeControlsProps) {
   const { t } = useTranslation("auth");
   const { theme, toggleTheme } = useThemeStore();
   const { locale, setLocale } = useLocaleStore();
@@ -28,11 +35,14 @@ export function AuthLocaleThemeControls() {
         type="button"
         variant="outline"
         size="sm"
+        className={cn(compactOnMobile && "max-md:w-8 max-md:px-0!")}
         onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
         aria-label={t("controls.switchLocale")}
       >
         <Languages data-icon="inline-start" />
-        {locale === "ar" ? t("controls.localeEn") : t("controls.localeAr")}
+        <span className={cn(compactOnMobile && "max-md:hidden")}>
+          {locale === "ar" ? t("controls.localeEn") : t("controls.localeAr")}
+        </span>
       </Button>
     </div>
   );

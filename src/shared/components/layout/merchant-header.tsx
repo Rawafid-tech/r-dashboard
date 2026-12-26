@@ -55,7 +55,7 @@ export function MerchantHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 flex h-12 shrink-0 items-center gap-3 border-b border-border bg-background px-4 sm:px-5",
+        "sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-background px-4 sm:px-5 md:gap-3",
         className,
       )}
     >
@@ -75,16 +75,16 @@ export function MerchantHeader({
         <SidebarExpandButton />
       ) : null}
 
-      <div className="flex min-w-0 flex-1 items-center gap-2 md:hidden">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 md:hidden">
         <RawafidLogoMark className="size-7" />
         <p className="truncate text-sm font-semibold">{t("common:app.name")}</p>
       </div>
 
-      <div className="min-w-0 flex-1">
+      <div className="hidden min-w-0 flex-1 md:block">
         <MerchantAppBreadcrumbs className="md:flex" />
       </div>
 
-      <AuthLocaleThemeControls />
+      <AuthLocaleThemeControls compactOnMobile />
 
       <NotificationBell />
 
@@ -96,7 +96,7 @@ export function MerchantHeader({
             type="button"
             variant="outline"
             size="sm"
-            className="max-w-[min(100%,14rem)] ps-2"
+            className="max-w-[min(100%,14rem)] ps-2 max-md:w-8 max-md:px-0"
             aria-label={t("dashboard:shell.userMenuLabel", {
               name: userName ?? t("common:common.loading"),
             })}
@@ -112,7 +112,7 @@ export function MerchantHeader({
                 {getInitials(userName)}
               </AvatarFallback>
             </Avatar>
-            <span className="truncate">
+            <span className="truncate max-md:hidden">
               {userName ?? t("common:common.loading")}
             </span>
           </Button>

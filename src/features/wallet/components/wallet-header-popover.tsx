@@ -89,7 +89,7 @@ export function WalletHeaderPopover() {
           type="button"
           variant="outline"
           size="sm"
-          className="max-w-[11rem] gap-2 rounded-full ps-2.5"
+          className="max-w-[11rem] gap-2 rounded-full ps-2.5 max-md:w-8 max-md:px-0"
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-label={t("header.triggerLabel")}
@@ -103,15 +103,15 @@ export function WalletHeaderPopover() {
             <Wallet className="size-3.5" />
           </span>
           {walletQuery.isLoading && !wallet ? (
-            <Skeleton className="h-4 w-16" />
+            <Skeleton className="h-4 w-16 max-md:hidden" />
           ) : formattedBalance ? (
-            <span className="truncate tabular-nums font-medium">
+            <span className="truncate tabular-nums font-medium max-md:hidden">
               <span dir="ltr" className="inline-block">
                 {formattedBalance}
               </span>
             </span>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-muted-foreground max-md:hidden">—</span>
           )}
         </Button>
       </PopoverTrigger>
