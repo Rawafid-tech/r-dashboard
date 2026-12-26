@@ -88,6 +88,7 @@
   "empty": {
     "title": "No orders yet",
     "description": "Add your first manual order — you can book a shipment when carriers are connected.",
+    "shipmentDescription": "Create your first shipment. The order is saved even if you don't book it now.",
     "searchTitle": "No matching orders",
     "searchDescription": "Try another search term or adjust the filters."
   },

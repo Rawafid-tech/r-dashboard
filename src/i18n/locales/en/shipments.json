@@ -333,6 +333,7 @@
   "wizard": {
     "title": "Create shipment",
     "description": "Add the order, then book it with one of your connected shipping companies.",
+    "orderSaved": "Order saved. Book it now, or close and book later from Orders.",
     "stepper": {
       "label": "Create shipment steps",
       "stepOf": "Step {{current}} of {{total}}",

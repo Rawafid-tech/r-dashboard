@@ -65,16 +65,16 @@ export function OrdersHero({
         {canManage || canBookShipment ? (
           <div className="flex shrink-0 flex-wrap gap-2">
             {canBookShipment && onCreateShipment ? (
-              <Button type="button" variant="outline" onClick={onCreateShipment}>
+              <Button type="button" onClick={onCreateShipment}>
+                <Plus aria-hidden="true" />
                 {t("hero.createShipment")}
               </Button>
-            ) : null}
-            {canManage ? (
+            ) : (
               <Button type="button" onClick={onAdd}>
                 <Plus aria-hidden="true" />
                 {t("hero.add")}
               </Button>
-            ) : null}
+            )}
           </div>
         ) : null}
       </div>
