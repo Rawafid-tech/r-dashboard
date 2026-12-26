@@ -15,8 +15,8 @@ export function supportWhatsAppUrl(message: string): string {
   return `https://wa.me/${SUPPORT_WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
 }
 
-const SHOPIFY_APP_HANDLE = "rawafid-shipping";
-export const SHOPIFY_APP_LISTING_URL = `https://apps.shopify.com/${SHOPIFY_APP_HANDLE}`;
+export const SHOPIFY_APP_LISTING_URL = "https://apps.shopify.com/rawafid-shipping";
+const SHOPIFY_ADMIN_APP_HANDLE = "rawafid-shipping-2";
 const MYSHOPIFY_SUFFIX = ".myshopify.com";
 
 export function shopifyPlansUrl(storeDomain: string | null | undefined): string | null {
@@ -24,5 +24,5 @@ export function shopifyPlansUrl(storeDomain: string | null | undefined): string 
   if (!domain?.endsWith(MYSHOPIFY_SUFFIX)) return null;
   const storeHandle = domain.slice(0, -MYSHOPIFY_SUFFIX.length);
   if (!/^[a-z0-9][a-z0-9-]*$/.test(storeHandle)) return null;
-  return `https://admin.shopify.com/store/${storeHandle}/charges/${SHOPIFY_APP_HANDLE}/pricing_plans`;
+  return `https://admin.shopify.com/store/${storeHandle}/charges/${SHOPIFY_ADMIN_APP_HANDLE}/pricing_plans`;
 }
