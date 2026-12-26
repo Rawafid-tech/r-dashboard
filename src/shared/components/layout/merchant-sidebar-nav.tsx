@@ -3,6 +3,10 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Badge, Tooltip, TooltipContent, TooltipTrigger } from "@/shared/components/ui";
 import { cn } from "@/shared/lib/utils";
+import { ShipmentUsageMeter } from "@/features/subscription/components/shipment-usage-meter";
+import { getShipmentUsage } from "@/features/subscription/lib/shipment-usage";
+import type { SubscriptionQuota } from "@/features/subscription/types";
+import { useLocaleStore } from "@/stores/locale.store";
 import {
   groupMerchantNavItems,
   type MerchantNavItem,
@@ -168,6 +172,7 @@ export function MerchantSidebarNavList({
 interface MerchantSidebarPlanFooterProps {
   collapsed: boolean;
   planName?: string;
+  quota?: SubscriptionQuota | null;
   tooltipSide: "left" | "right";
   className?: string;
 }
@@ -175,14 +180,25 @@ interface MerchantSidebarPlanFooterProps {
 export function MerchantSidebarPlanFooter({
   collapsed,
   planName,
+  quota,
   tooltipSide,
   className,
 }: MerchantSidebarPlanFooterProps) {
   const { t } = useTranslation(["common", "dashboard"]);
+  const locale = useLocaleStore((state) => state.locale);
   const resolvedPlan = planName ?? t("common:common.loading");
-  const planTooltip = t("dashboard:shell.currentPlanValue", {
-    plan: resolvedPlan,
-  });
+  const usage = quota ? getShipmentUsage(quota) : null;
+  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const planTooltip =
+    usage && !usage.unlimited
+      ? t("dashboard:shell.currentPlanUsage", {
+          plan: resolvedPlan,
+          used: usage.used.toLocaleString(intlLocale),
+          limit: usage.limit.toLocaleString(intlLocale),
+        })
+      : t("dashboard:shell.currentPlanValue", {
+          plan: resolvedPlan,
+        });
   const collapsedPlanLabel = planName
     ? planName.slice(0, 2).toUpperCase()
     : "…";
@@ -218,6 +234,7 @@ export function MerchantSidebarPlanFooter({
         {t("dashboard:shell.currentPlan")}
       </p>
       <p className="mt-0.5 truncate text-sm font-semibold">{resolvedPlan}</p>
+      {quota ? <ShipmentUsageMeter quota={quota} className="mt-2" /> : null}
     </NavLink>
   );
 }

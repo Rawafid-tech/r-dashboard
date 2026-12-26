@@ -8,6 +8,7 @@ import type { BookExchangePayload } from "@/features/exchanges/types";
 import { orderKeys } from "@/features/orders/hooks/use-orders";
 import { returnKeys } from "@/features/returns/hooks/query-keys";
 import { shipmentKeys } from "@/features/shipments/hooks/query-keys";
+import { subscriptionQueryKeys } from "@/features/subscription/hooks/use-subscription";
 import { isApiError, parseApiError } from "@/shared/api/error-handler";
 
 export function useBookExchange() {
@@ -20,6 +21,7 @@ export function useBookExchange() {
     onSuccess: (result) => {
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.counts() });
+      void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
       void queryClient.invalidateQueries({ queryKey: orderKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: exchangeKeys.previews() });
       void queryClient.invalidateQueries({ queryKey: returnKeys.previews() });
@@ -48,6 +50,7 @@ export function useBookExchange() {
       if (parsed.action === "heldForSupport") {
         // The shipment was created and stays in booking for support.
         void queryClient.invalidateQueries({ queryKey: shipmentKeys.all });
+        void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
         void queryClient.invalidateQueries({ queryKey: orderKeys.all });
         toast.warning(parsed.detail || t("toast.held"));
         return;

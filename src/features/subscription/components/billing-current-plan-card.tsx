@@ -18,6 +18,7 @@ import { useMerchantPermissions } from "@/shared/hooks/use-merchant-permissions"
 import { usePatchAutoRenew } from "@/features/subscription/hooks/use-patch-auto-renew";
 import { getSubscriptionPeriodContext } from "@/features/subscription/lib/subscription-period-label";
 import { BillingCancelDialog } from "@/features/subscription/components/billing-cancel-dialog";
+import { ShipmentUsageMeter } from "@/features/subscription/components/shipment-usage-meter";
 import type { Subscription } from "@/features/subscription/types";
 import type { DateFormat } from "@/shared/types/enums";
 import { useWallet } from "@/features/wallet/hooks/use-wallet";
@@ -203,6 +204,16 @@ export function BillingCurrentPlanCard({
               )}
             </Link>
           </div>
+
+          {subscription.quota ? (
+            <ShipmentUsageMeter quota={subscription.quota} size="md" className="mt-5 text-start">
+              {subscription.quota.resetsAt ? (
+                <p className="text-xs text-muted-foreground">
+                  {t("usage.resets", { date: formatDate(subscription.quota.resetsAt, dateFormat) })}
+                </p>
+              ) : null}
+            </ShipmentUsageMeter>
+          ) : null}
 
           {/* Auto-renew toggle */}
           {showAutoRenew ? (

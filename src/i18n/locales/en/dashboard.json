@@ -82,6 +82,7 @@
     },
     "currentPlan": "Current plan",
     "currentPlanValue": "Plan: {{plan}}",
+    "currentPlanUsage": "Plan: {{plan}} · {{used}} of {{limit}} shipments this month",
     "userMenuLabel": "Menu for {{name}}",
     "loggingOut": "Signing out...",
     "menu": {

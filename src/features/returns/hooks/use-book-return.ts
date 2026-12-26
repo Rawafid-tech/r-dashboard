@@ -8,6 +8,7 @@ import { parseReturnBookingError } from "@/features/returns/lib/return-booking-e
 import type { BookReturnPayload } from "@/features/returns/types";
 import { orderKeys } from "@/features/orders/hooks/use-orders";
 import { shipmentKeys } from "@/features/shipments/hooks/query-keys";
+import { subscriptionQueryKeys } from "@/features/subscription/hooks/use-subscription";
 import { isApiError, parseApiError } from "@/shared/api/error-handler";
 
 export function useBookReturn() {
@@ -20,6 +21,7 @@ export function useBookReturn() {
     onSuccess: (result) => {
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.counts() });
+      void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
       void queryClient.invalidateQueries({ queryKey: orderKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: returnKeys.previews() });
       // A booked return rules out an exchange for the same items: do not keep offering it.
@@ -49,6 +51,7 @@ export function useBookReturn() {
       if (parsed.action === "heldForSupport") {
         // The shipment was created and stays in booking for support.
         void queryClient.invalidateQueries({ queryKey: shipmentKeys.all });
+        void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
         void queryClient.invalidateQueries({ queryKey: orderKeys.all });
         toast.warning(parsed.detail || t("toast.held"));
         return;

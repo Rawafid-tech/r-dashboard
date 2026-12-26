@@ -39,7 +39,7 @@ function MerchantLayoutShell() {
 
   return (
     <div className="flex min-h-dvh w-full bg-background">
-      <MerchantSidebar planName={subscription?.planName} />
+      <MerchantSidebar planName={subscription?.planName} quota={subscription?.quota} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <MerchantHeader
@@ -70,6 +70,7 @@ function MerchantLayoutShell() {
             </SheetTitle>
             <MerchantMobileSidebar
               planName={subscription?.planName}
+              quota={subscription?.quota}
               onNavigate={() => setMobileOpen(false)}
               onClose={() => setMobileOpen(false)}
             />
