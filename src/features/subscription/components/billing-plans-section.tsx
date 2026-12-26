@@ -16,6 +16,7 @@ import { useWallet } from "@/features/wallet/hooks/use-wallet";
 import { useLocaleStore } from "@/stores/locale.store";
 import { BillingPeriod } from "@/shared/types/enums";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface BillingPlansSectionProps {
   subscription?: Subscription;
@@ -42,7 +43,7 @@ export function BillingPlansSection({
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const walletBalance = walletQuery.data?.balance ?? 0;
   const walletCurrency = walletQuery.data?.currency ?? currency;
   const sortedPlans = sortPublicPlans(plansQuery.data ?? []);

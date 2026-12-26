@@ -5,6 +5,7 @@ import { getShipmentUsage } from "@/features/subscription/lib/shipment-usage";
 import type { SubscriptionQuota } from "@/features/subscription/types";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShipmentUsageMeterProps {
   quota: SubscriptionQuota;
@@ -21,7 +22,7 @@ export function ShipmentUsageMeter({
 }: ShipmentUsageMeterProps) {
   const { t } = useTranslation("billing");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const labelId = useId();
   const usage = getShipmentUsage(quota);
 

@@ -24,6 +24,7 @@ import type { DateFormat } from "@/shared/types/enums";
 import { useWallet } from "@/features/wallet/hooks/use-wallet";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface BillingCurrentPlanCardProps {
   subscription: Subscription;
@@ -66,7 +67,7 @@ export function BillingCurrentPlanCard({
 }: BillingCurrentPlanCardProps) {
   const { t } = useTranslation("billing");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const { isOwner } = useMerchantPermissions();
   const patchMutation = usePatchAutoRenew();
   const walletQuery = useWallet();

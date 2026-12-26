@@ -12,6 +12,7 @@ import { formatCurrency, formatDate } from "@/shared/lib/formatters";
 import type { Subscription } from "@/features/subscription/types";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanySubscriptionsSectionProps {
   subscriptions?: Subscription[];
@@ -36,7 +37,7 @@ function getStatusVariant(
 function SubscriptionTimelineItem({ subscription }: { subscription: Subscription }) {
   const { t } = useTranslation(["admin", "billing"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const isFree = subscription.planCode === "FREE";
 
   const billingLabel = subscription.billingPeriod

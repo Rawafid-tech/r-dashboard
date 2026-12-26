@@ -24,6 +24,7 @@ import { formatDateTime } from "@/shared/lib/formatters";
 import { useSettings } from "@/features/account/hooks/use-settings";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShipmentDetailTimelineProps {
   entries: ShipmentTimelineEntry[] | null | undefined;
@@ -67,7 +68,7 @@ export function ShipmentDetailTimeline({
 }: ShipmentDetailTimelineProps) {
   const { t } = useTranslation("shipments");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const settingsQuery = useSettings();
   const dateFormat = settingsQuery.data?.dateFormat ?? "DD_MM_YYYY";
 

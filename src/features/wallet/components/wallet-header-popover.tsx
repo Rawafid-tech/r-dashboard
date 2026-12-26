@@ -19,13 +19,14 @@ import {
 import { useIsMobile } from "@/shared/hooks/use-is-mobile";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const HOVER_CLOSE_DELAY_MS = 120;
 
 export function WalletHeaderPopover() {
   const { t } = useTranslation("wallet");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const isMobile = useIsMobile();
   const { hasPermission, canTopUpWallet, isLoading: isPermissionsLoading } =
     useMerchantPermissions();

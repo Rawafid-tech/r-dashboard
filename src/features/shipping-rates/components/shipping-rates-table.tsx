@@ -10,6 +10,7 @@ import {
   type DataTableColumn,
 } from "@/shared/components/data-display/data-table";
 import { Badge, Button } from "@/shared/components/ui";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 export type ShippingRatesRowAction = "edit" | "view" | "delete";
 
@@ -21,21 +22,17 @@ interface ShippingRatesTableProps {
   onRowAction: (action: ShippingRatesRowAction, row: ShippingRatesRow) => void;
 }
 
-function intlLocale(locale: string): string {
-  return locale.startsWith("ar") ? "ar-EG" : "en-GB";
-}
-
 function formatUpdatedAt(iso: string, locale: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat(intlLocale(locale), {
+  return new Intl.DateTimeFormat(toIntlLocale(locale, "en-GB"), {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);
 }
 
 function formatNumber(value: number, locale: string): string {
-  return value.toLocaleString(intlLocale(locale), { maximumFractionDigits: 2 });
+  return value.toLocaleString(toIntlLocale(locale, "en-GB"), { maximumFractionDigits: 2 });
 }
 
 function CoverageCell({

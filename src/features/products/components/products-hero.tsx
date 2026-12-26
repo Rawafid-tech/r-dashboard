@@ -7,6 +7,7 @@ import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
 import type { ProductsTab } from "@/features/products/types";
 import { handleTablistKeyDown } from "@/shared/lib/tablist-keyboard";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ProductsHeroProps {
   totalElements?: number;
@@ -31,7 +32,7 @@ export function ProductsHero({
 }: ProductsHeroProps) {
   const { t } = useTranslation("products");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const tabs: ProductsTab[] = canManage
     ? ["products", "categories", "import"]

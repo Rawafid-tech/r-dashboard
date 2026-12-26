@@ -33,6 +33,7 @@ import type { Subscription } from "@/features/subscription/types";
 import { formatCurrency } from "@/shared/lib/formatters";
 import { BillingPeriod, PlanStatus } from "@/shared/types/enums";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanyAssignSubscriptionPanelProps {
   company: AdminCompany;
@@ -55,7 +56,7 @@ export function CompanyAssignSubscriptionPanel({
 }: CompanyAssignSubscriptionPanelProps) {
   const { t } = useTranslation(["admin", "billing"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
 
   const plansQuery = useAdminPlans();

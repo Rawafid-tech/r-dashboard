@@ -31,6 +31,7 @@ import {
   writePageIndex,
 } from "@/shared/lib/pagination-params";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const PAGE_SIZE = 20;
 
@@ -53,7 +54,7 @@ export function CompanyWalletLedgerSheet({
 }: CompanyWalletLedgerSheetProps) {
   const { t } = useTranslation(["admin", "wallet"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const updateParams = useCallback(

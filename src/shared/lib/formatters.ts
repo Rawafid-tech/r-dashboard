@@ -1,3 +1,4 @@
+import { ARABIC_INTL_LOCALE } from "@/shared/lib/intl-locale";
 import type { DateFormat } from "@/shared/types/enums";
 
 export function formatDate(
@@ -38,7 +39,7 @@ export function formatDateTime(
 export function formatCurrency(
   amount: number,
   currency: string = "EGP",
-  locale: string = "ar-EG",
+  locale: string = ARABIC_INTL_LOCALE,
 ): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
@@ -52,7 +53,7 @@ export function formatPhone(phone: string): string {
   return phone;
 }
 
-export function formatRelativeTime(isoString: string, locale: string = "ar"): string {
+export function formatRelativeTime(isoString: string, locale: string = ARABIC_INTL_LOCALE): string {
   const date = new Date(isoString);
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();

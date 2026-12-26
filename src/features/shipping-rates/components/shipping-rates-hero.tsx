@@ -2,6 +2,7 @@ import { Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { PageStat } from "@/shared/components/layout/page-stat";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShippingRatesHeroProps {
   withCard?: number;
@@ -10,7 +11,7 @@ interface ShippingRatesHeroProps {
 
 export function ShippingRatesHero({ withCard, total }: ShippingRatesHeroProps) {
   const { t, i18n } = useTranslation("shippingRates");
-  const intlLocale = i18n.language.startsWith("ar") ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(i18n.language);
   const showStat = typeof withCard === "number" && typeof total === "number" && total > 0;
 
   return (

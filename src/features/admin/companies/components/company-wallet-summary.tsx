@@ -15,6 +15,7 @@ import {
 } from "@/shared/components/ui";
 import { formatCurrency, formatDate } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanyWalletSummaryProps {
   company: AdminCompany;
@@ -37,7 +38,7 @@ export function CompanyWalletSummary({
 }: CompanyWalletSummaryProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const sectionId = useId();
   const [adjustOpen, setAdjustOpen] = useState(false);
 

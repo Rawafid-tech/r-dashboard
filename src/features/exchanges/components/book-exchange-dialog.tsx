@@ -46,6 +46,7 @@ import {
 import { cn } from "@/shared/lib/utils";
 import { connectionSupportsRefunds } from "@/shared/types/carrier-capabilities";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface BookExchangeDialogProps {
   orderId: string;
@@ -65,7 +66,7 @@ export function BookExchangeDialog({
   const { t } = useTranslation(["exchanges", "shipments", "common"]);
   const navigate = useNavigate();
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
   const moneyGroupName = `${formId}-money-mode`;
 

@@ -1,66 +1,102 @@
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AccountOverviewCard } from "@/features/dashboard/components/account-overview-card";
-import { CompanyOverviewCard } from "@/features/dashboard/components/company-overview-card";
+import { useMe } from "@/features/account/hooks/use-me";
+import { DashboardStart } from "@/features/dashboard/components/dashboard-start";
+import { DashboardStats } from "@/features/dashboard/components/dashboard-stats";
+import { CustomRangeFields, PeriodSelect } from "@/features/dashboard/components/period-picker";
+import { useStatsLocale } from "@/features/dashboard/hooks/use-stats-locale";
+import { formatDay } from "@/features/dashboard/lib/format";
 import {
-  DashboardErrorState,
-  DashboardHero,
-} from "@/features/dashboard/components/dashboard-hero";
-import {
-  DashboardOverviewSkeleton,
-  SubscriptionOverviewCard,
-} from "@/features/dashboard/components/subscription-overview-card";
-import { useDashboardData } from "@/features/dashboard/hooks/use-dashboard-data";
+  addDays,
+  DEFAULT_STATS_PERIOD,
+  previousRange,
+  readStatsPeriod,
+  resolveRange,
+  type StatsPeriod,
+} from "@/features/dashboard/lib/period";
+import type { DateRange } from "@/features/dashboard/types";
+import { useOrderCounts } from "@/features/orders/hooks/use-order-counts";
+import { PageLoader } from "@/shared/components/feedback/page-loader";
+import { PageHeader } from "@/shared/components/layout/page-header";
+import { useMerchantPermissions } from "@/shared/hooks/use-merchant-permissions";
+import { zonedDateOf } from "@/shared/lib/zoned-date";
 
 export function DashboardHome() {
   const { t } = useTranslation("dashboard");
-  const { user, company, subscription, isLoading, isError, refetchAll } =
-    useDashboardData();
+  const { intlLocale } = useStatsLocale();
+  const { data: user } = useMe();
+  const { isLoading, canReadOrders, canReadShipments } = useMerchantPermissions();
+  const canReadStats = canReadOrders && canReadShipments;
+  const { data: orderCounts } = useOrderCounts({ enabled: canReadStats });
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const companyLabel =
-    company && user
-      ? t("hero.companyLabel", {
-          company: company.name,
-          identifier: company.identifier,
-        })
-      : undefined;
+  const hasNoOrders =
+    orderCounts !== undefined && Object.values(orderCounts).every((count) => count === 0);
+  const showStats = canReadStats && !hasNoOrders;
+
+  const today = zonedDateOf(new Date().toISOString());
+  const period = readStatsPeriod(searchParams.get("period"));
+  const custom = {
+    from: searchParams.get("from") ?? "",
+    lastDay: searchParams.get("to") ?? "",
+  };
+  const range = resolveRange(period, today, custom);
+  const previous = range ? previousRange(period, range) : null;
+
+  const handlePeriodChange = (next: StatsPeriod) => {
+    const params = new URLSearchParams();
+    if (next !== DEFAULT_STATS_PERIOD) params.set("period", next);
+    if (next === "custom") {
+      const start = range ?? resolveRange(DEFAULT_STATS_PERIOD, today, custom);
+      params.set("from", start?.from ?? today);
+      params.set("to", start ? addDays(start.to, -1) : today);
+    }
+    setSearchParams(params, { replace: true });
+  };
+
+  const handleCustomChange = (dates: { from?: string; lastDay?: string }) => {
+    setSearchParams(
+      { period: "custom", from: dates.from ?? custom.from, to: dates.lastDay ?? custom.lastDay },
+      { replace: true },
+    );
+  };
+
+  const describe = ({ from, to }: DateRange) => {
+    const lastDay = addDays(to, -1);
+    const withYear = from.slice(0, 4) !== today.slice(0, 4);
+    const start = formatDay(from, intlLocale, withYear);
+    return from === lastDay ? start : `${start} – ${formatDay(lastDay, intlLocale, withYear)}`;
+  };
+
+  if (isLoading) return <PageLoader />;
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
-      <a
-        href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
-      >
-        {t("skipToContent")}
-      </a>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6">
+      <PageHeader
+        title={t("hero.greeting", { name: user?.firstName ?? t("hero.fallbackName") })}
+        description={
+          !canReadStats
+            ? t("limitedAccess")
+            : showStats && range && previous
+              ? t("period.comparison", { current: describe(range), previous: describe(previous) })
+              : undefined
+        }
+        actions={showStats ? <PeriodSelect period={period} onChange={handlePeriodChange} /> : null}
+        footer={
+          showStats && period === "custom" ? (
+            <CustomRangeFields
+              from={custom.from}
+              lastDay={custom.lastDay}
+              today={today}
+              invalid={range === null}
+              onChange={handleCustomChange}
+            />
+          ) : null
+        }
+      />
 
-      <DashboardHero firstName={user?.firstName} companyLabel={companyLabel} />
-
-      {isError ? (
-        <DashboardErrorState onRetry={() => void refetchAll()} />
-      ) : null}
-
-      <section
-        id="dashboard-main"
-        aria-labelledby="dashboard-overview-title"
-        className="space-y-4 border-t border-border pt-6"
-      >
-        <div>
-          <h2 id="dashboard-overview-title" className="text-base font-semibold">
-            {t("overview.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t("overview.subtitle")}</p>
-        </div>
-
-        {isLoading ? (
-          <DashboardOverviewSkeleton />
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <SubscriptionOverviewCard subscription={subscription} />
-            <AccountOverviewCard user={user} />
-            <CompanyOverviewCard company={company} />
-          </div>
-        )}
-      </section>
+      {canReadStats && hasNoOrders ? <DashboardStart /> : null}
+      {showStats && range && previous ? <DashboardStats range={range} previous={previous} /> : null}
     </div>
   );
 }

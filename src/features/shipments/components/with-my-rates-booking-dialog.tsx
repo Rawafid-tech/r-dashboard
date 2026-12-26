@@ -41,6 +41,7 @@ import {
   useMerchantPermissions,
 } from "@/shared/hooks/use-merchant-permissions";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface WithMyRatesBookingDialogProps {
   orderIds: string[];
@@ -65,7 +66,7 @@ export function WithMyRatesBookingDialog({
 }: WithMyRatesBookingDialogProps) {
   const { t } = useTranslation(["shipments", "common"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
   const { hasPermission } = useMerchantPermissions();
   const canEditPackages = hasPermission(MerchantPermission.ORDER_MANAGE);

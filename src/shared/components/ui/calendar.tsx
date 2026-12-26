@@ -12,6 +12,7 @@ import {
 
 import { cn } from "@/shared/lib/utils";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 function Calendar({
   className,
@@ -41,7 +42,7 @@ function Calendar({
       locale={locale}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          date.toLocaleString(toIntlLocale(locale?.code ?? "en"), { month: "short" }),
         ...formatters,
       }}
       classNames={{

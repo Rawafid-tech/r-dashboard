@@ -5,6 +5,7 @@ import { useLocaleStore } from "@/stores/locale.store";
 import type { CategoryRowAction } from "@/features/products/components/category-row-actions-menu";
 import { CategoryRowActionsMenu } from "@/features/products/components/category-row-actions-menu";
 import type { ProductCategory } from "@/features/products/types";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CategoriesTabProps {
   categories: ProductCategory[];
@@ -19,7 +20,7 @@ export function CategoriesTab({
 }: CategoriesTabProps) {
   const { t } = useTranslation("products");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   if (categories.length === 0) {
     return (

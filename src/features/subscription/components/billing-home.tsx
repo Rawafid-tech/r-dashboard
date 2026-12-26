@@ -10,6 +10,7 @@ import { BillingPlansSection } from "@/features/subscription/components/billing-
 import { BillingShopifySection } from "@/features/subscription/components/billing-shopify-section";
 import { useSubscription } from "@/features/subscription/hooks/use-subscription";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 export function BillingHome() {
   const { t } = useTranslation("billing");
@@ -17,7 +18,7 @@ export function BillingHome() {
   const settingsQuery = useSettings();
   const shopifyStore = useHasShopifyStore();
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const isLoading =
     subscriptionQuery.isLoading ||

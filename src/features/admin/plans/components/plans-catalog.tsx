@@ -26,6 +26,7 @@ import type { AdminPlan } from "@/features/admin/plans/types";
 import { PlanStatus } from "@/shared/types/enums";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface PlansCatalogProps {
   plans: AdminPlan[];
@@ -34,7 +35,7 @@ interface PlansCatalogProps {
 export function PlansCatalog({ plans }: PlansCatalogProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

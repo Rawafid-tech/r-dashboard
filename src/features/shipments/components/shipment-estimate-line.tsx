@@ -8,6 +8,7 @@ import type {
 import { formatCurrency } from "@/shared/lib/formatters";
 import { cn } from "@/shared/lib/utils";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShipmentEstimateLineProps {
   estimate: ShipmentEstimate | null | undefined;
@@ -32,7 +33,7 @@ export function ShipmentEstimateLine({
 }: ShipmentEstimateLineProps) {
   const { t } = useTranslation("shipments");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   if (!estimate && !reason) return null;
 

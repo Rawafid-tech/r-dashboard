@@ -5,6 +5,7 @@ import { PageStat } from "@/shared/components/layout/page-stat";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
 import { handleTablistKeyDown } from "@/shared/lib/tablist-keyboard";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface NotificationsHeroProps {
   unreadOnly: boolean;
@@ -25,7 +26,7 @@ export function NotificationsHero({
 }: NotificationsHeroProps) {
   const { t } = useTranslation("notifications");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const filters = [
     { id: "all" as const, unreadOnly: false, label: t("filters.all") },

@@ -29,6 +29,7 @@ import {
 } from "@/shared/components/ui";
 import { formatCurrency } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface BulkBookingRowProps {
   index: number;
@@ -71,7 +72,7 @@ export function BulkBookingRow({
 }: BulkBookingRowProps) {
   const { t } = useTranslation(["shipments", "orders"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const order = previewLine?.order;
   const title = order?.orderNumber ?? draft.orderId;
