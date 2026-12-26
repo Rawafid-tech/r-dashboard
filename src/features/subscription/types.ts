@@ -29,6 +29,13 @@ export interface PublicPlan {
   features: PlanFeature[];
 }
 
+export interface SubscriptionQuota {
+  limit: number;
+  used: number;
+  remaining: number;
+  resetsAt: string | null;
+}
+
 export interface Subscription {
   id: string;
   planId: string;
@@ -43,6 +50,7 @@ export interface Subscription {
   autoRenew: boolean;
   graceUntil: string | null;
   billingSource: BillingSource;
+  quota?: SubscriptionQuota | null;
 }
 
 export interface CreateSubscriptionRequest {

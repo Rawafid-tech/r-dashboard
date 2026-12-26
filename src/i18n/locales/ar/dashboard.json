@@ -82,6 +82,7 @@
     },
     "currentPlan": "خطتك الحالية",
     "currentPlanValue": "الخطة: {{plan}}",
+    "currentPlanUsage": "الخطة: {{plan}} · {{used}} من {{limit}} شحنة هذا الشهر",
     "userMenuLabel": "قائمة {{name}}",
     "loggingOut": "جاري تسجيل الخروج...",
     "menu": {

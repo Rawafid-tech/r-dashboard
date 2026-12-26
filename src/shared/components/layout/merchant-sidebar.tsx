@@ -14,6 +14,7 @@ import { SidebarCollapseButton } from "@/shared/components/layout/sidebar-toggle
 import { useSidebar } from "@/shared/components/layout/sidebar-provider";
 import { useLocaleStore } from "@/stores/locale.store";
 import { useMerchantPermissions } from "@/shared/hooks/use-merchant-permissions";
+import type { SubscriptionQuota } from "@/features/subscription/types";
 
 function useMerchantNavItems() {
   const { hasPermission, isLoading } = useMerchantPermissions();
@@ -31,11 +32,13 @@ function useMerchantNavItems() {
 
 interface MerchantSidebarProps {
   planName?: string;
+  quota?: SubscriptionQuota | null;
   className?: string;
 }
 
 export function MerchantSidebar({
   planName,
+  quota,
   className,
 }: MerchantSidebarProps) {
   const { t } = useTranslation(["common", "dashboard"]);
@@ -95,6 +98,7 @@ export function MerchantSidebar({
         <MerchantSidebarPlanFooter
           collapsed={collapsed}
           planName={planName}
+          quota={quota}
           tooltipSide={tooltipSide}
         />
       </div>
@@ -104,10 +108,12 @@ export function MerchantSidebar({
 
 export function MerchantMobileSidebar({
   planName,
+  quota,
   onNavigate,
   onClose,
 }: {
   planName?: string;
+  quota?: SubscriptionQuota | null;
   onNavigate?: () => void;
   onClose?: () => void;
 }) {
@@ -152,6 +158,7 @@ export function MerchantMobileSidebar({
         <MerchantSidebarPlanFooter
           collapsed={false}
           planName={planName}
+          quota={quota}
           tooltipSide={tooltipSide}
         />
       </div>

@@ -179,5 +179,12 @@
     "loadFailed": "Could not load subscription data",
     "loadFailedHint": "Check your connection and try again.",
     "retry": "Try again"
+  },
+  "usage": {
+    "label": "Shipments this month",
+    "value": "{{used}} of {{limit}}",
+    "unlimited": "Unlimited shipments",
+    "full": "No shipments left this month",
+    "resets": "Resets on {{date}}"
   }
 }

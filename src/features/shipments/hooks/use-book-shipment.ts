@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { bookShipment } from "@/features/shipments/api/shipments.api";
 import { shipmentKeys } from "@/features/shipments/hooks/query-keys";
+import { subscriptionQueryKeys } from "@/features/subscription/hooks/use-subscription";
 import { parseShipmentBookingError } from "@/features/shipments/lib/shipment-booking-errors";
 import type { BookShipmentPayload } from "@/features/shipments/types";
 import { orderKeys } from "@/features/orders/hooks/use-orders";
@@ -18,6 +19,7 @@ export function useBookShipment() {
     onSuccess: (result) => {
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: shipmentKeys.counts() });
+      void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
       void queryClient.invalidateQueries({ queryKey: orderKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: orderKeys.counts() });
       queryClient.setQueryData(
@@ -43,6 +45,7 @@ export function useBookShipment() {
       if (parsed.action === "heldForSupport") {
         // The shipment was created and its order is now booked.
         void queryClient.invalidateQueries({ queryKey: shipmentKeys.all });
+        void queryClient.invalidateQueries({ queryKey: subscriptionQueryKeys.current() });
         void queryClient.invalidateQueries({ queryKey: orderKeys.all });
         toast.warning(parsed.detail || t("booking.heldTitle"));
         return;
