@@ -327,6 +327,12 @@ export function WithMyRatesBookingDialog({
       ) : null}
 
       <DialogBody className={embedded ? "space-y-4" : "max-h-[min(65vh,32rem)] space-y-4"}>
+        {embedded && remainingActive > 0 ? (
+          <p className="text-sm text-muted-foreground" role="status">
+            {t("wizard.orderSaved")}
+          </p>
+        ) : null}
+
         {showIndex ? (
           <p className="text-xs text-muted-foreground">
             {t("bulkBooking.summaryLine", { count: remainingActive })}

@@ -391,7 +391,11 @@ export function OrdersHome() {
                 onClearSelection={() => setSelectedOrderIds(new Set())}
                 isFetching={ordersQuery.isFetching}
                 emptyState={
-                  <OrdersEmptyState hasSearch={hasSearch} hasFilters={hasFilters} />
+                  <OrdersEmptyState
+                    hasSearch={hasSearch}
+                    hasFilters={hasFilters}
+                    canBookShipment={canBookShipment}
+                  />
                 }
               />
             </div>

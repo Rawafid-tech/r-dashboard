@@ -4,11 +4,13 @@ import { useTranslation } from "react-i18next";
 interface OrdersEmptyStateProps {
   hasSearch: boolean;
   hasFilters: boolean;
+  canBookShipment?: boolean;
 }
 
 export function OrdersEmptyState({
   hasSearch,
   hasFilters,
+  canBookShipment = false,
 }: OrdersEmptyStateProps) {
   const { t } = useTranslation("orders");
 
@@ -16,7 +18,9 @@ export function OrdersEmptyState({
   const description =
     hasSearch || hasFilters
       ? t("empty.searchDescription")
-      : t("empty.description");
+      : canBookShipment
+        ? t("empty.shipmentDescription")
+        : t("empty.description");
 
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-16 text-center">

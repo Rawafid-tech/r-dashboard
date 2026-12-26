@@ -453,7 +453,11 @@ export function OrderFormSheet({
 
   const title =
     mode === "create"
-      ? t("form.createTitle")
+      ? t(
+          presentation === "embedded"
+            ? "hero.createShipment"
+            : "form.createTitle",
+        )
       : readOnly
         ? t("form.viewTitle", {
             number: orderQuery.data?.orderNumber ?? listRow?.orderNumber ?? "",
