@@ -17,6 +17,7 @@ import {
   type DataTableColumn,
 } from "@/shared/components/data-display/data-table";
 import { Badge, Button, Switch } from "@/shared/components/ui";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ConnectionsDataTableProps {
   connections: CarrierConnection[];
@@ -50,7 +51,7 @@ function formatVerified(iso: string | null, locale: string): string {
   if (!iso) return "—";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+  return new Intl.DateTimeFormat(toIntlLocale(locale, "en-GB"), {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);

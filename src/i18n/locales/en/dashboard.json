@@ -1,70 +1,101 @@
 {
   "metaTitle": "Dashboard — Rawafid",
-  "metaDescription": "Track your account, company, and subscription in Rawafid — the operating system for e-commerce logistics.",
+  "metaDescription": "Follow your orders, shipments, delivery and return rates and COD in one place.",
   "skipToContent": "Skip to main content",
   "hero": {
-    "eyebrow": "Merchant dashboard",
     "greeting": "Welcome, {{name}}",
-    "fallbackName": "merchant",
-    "companyLabel": "{{company}} · Account #{{identifier}}",
-    "description": "Review your subscription, account, and store details here — shipments, wallet, and more will appear in the same workspace as they roll out."
+    "fallbackName": "merchant"
   },
-  "overview": {
-    "title": "Overview",
-    "subtitle": "A quick snapshot of your account, store, and current plan."
+  "period": {
+    "label": "Period",
+    "7d": "Last 7 days",
+    "30d": "Last 30 days",
+    "month": "This month",
+    "custom": "Custom",
+    "from": "From",
+    "to": "To",
+    "invalid": "Choose a start date before the end date, up to 366 days and no later than today.",
+    "comparison": "{{current}}, compared with {{previous}}"
   },
-  "cards": {
-    "subscription": {
-      "title": "Subscription",
-      "plan": "Current plan",
-      "shipments": "Shipments/month",
-      "price": "Price",
-      "validity": "Validity",
-      "renewal": "Renews / expires",
-      "openEnded": "No expiry",
-      "upgradeCta": "Upgrade plan — contact us",
-      "viewBillingCta": "View billing & plan"
-    },
-    "account": {
-      "title": "Your account",
-      "fullName": "Name",
-      "email": "Email",
-      "phone": "Phone",
-      "role": "Role",
-      "verified": "Verified",
-      "unverified": "Not verified"
-    },
-    "company": {
-      "title": "Your company",
-      "name": "Store name",
-      "accountNumber": "Account number",
-      "shipFromCountry": "Ship-from country",
-      "monthlyVolume": "Monthly shipment volume"
-    }
+  "change": {
+    "up": "Up {{value}}",
+    "down": "Down {{value}}",
+    "upPoints": "Up {{value}} percentage points",
+    "downPoints": "Down {{value}} percentage points",
+    "same": "No change",
+    "none": "No earlier period to compare",
+    "noData": "No completed orders"
   },
-  "billingPeriod": {
-    "MONTHLY": "Monthly",
-    "YEARLY": "Yearly"
+  "summary": {
+    "title": "Main numbers",
+    "orders": "Orders",
+    "deliveryRate": "Delivery rate",
+    "returnRate": "Return rate",
+    "cod": "COD of delivered orders"
   },
-  "subscriptionStatus": {
-    "ACTIVE": "Active",
-    "REPLACED": "Replaced",
-    "EXPIRED": "Expired"
+  "attention": {
+    "title": "Needs follow-up",
+    "empty": "No shipments need follow-up right now.",
+    "issues": "Issue reported by the carrier",
+    "stuck_one": "No update for {{days}} day",
+    "stuck_other": "No update for {{days}} days",
+    "lastUpdate": "Last update {{time}}",
+    "toReview": "Start with these",
+    "openList": "View shipments: {{title}}, {{total}}",
+    "listDescription": "Select a shipment to open its details.",
+    "notListed": "Showing {{shown}} of {{total}}"
   },
-  "roles": {
-    "OWNER": "Owner",
-    "AGENT": "Agent"
+  "pipeline": {
+    "title": "Shipments now",
+    "empty": "No shipments are with the carriers right now.",
+    "awaitingPickup": "Awaiting pickup",
+    "inTransit": "In transit",
+    "outForDelivery": "Out for delivery",
+    "returning": "Returning"
   },
-  "monthlyShipmentVolume": {
-    "VOL_0_50": "0 – 50",
-    "VOL_50_200": "50 – 200",
-    "VOL_200_500": "200 – 500",
-    "VOL_500_1000": "500 – 1,000",
-    "VOL_1000_PLUS": "1,000+"
+  "daily": {
+    "title": "Activity over the period",
+    "day": "Day",
+    "orders": "Orders",
+    "delivered": "Delivered",
+    "returned": "Returned",
+    "showTable": "Show as table",
+    "showChart": "Show as chart",
+    "chartLabel": "Running totals over the period, use the arrow keys to move between days",
+    "onDay": "That day",
+    "runningTotal": "Total"
   },
+  "count": {
+    "orders_one": "{{value}} order",
+    "orders_other": "{{value}} orders",
+    "shipments_one": "{{value}} shipment",
+    "shipments_other": "{{value}} shipments",
+    "returns_one": "{{value}} return",
+    "returns_other": "{{value}} returns"
+  },
+  "breakdown": {
+    "carriersByRate": "Carriers by delivery rate",
+    "carriersByShipments": "Carriers by shipments",
+    "governoratesByReturns": "Governorates with the most returns",
+    "governoratesByOrders": "Governorates with the most orders",
+    "sources": "Order sources",
+    "manual": "Dashboard",
+    "deliveryTime": "{{value}} average delivery",
+    "deliveryRate": "{{value}} delivered",
+    "showAll": "Show all",
+    "showLess": "Show less"
+  },
+  "empty": "No data in this period.",
+  "start": {
+    "title": "Start with your first shipment",
+    "description": "Create a shipment or connect your store, and your numbers will show up here.",
+    "createShipment": "Create shipment",
+    "addOrder": "Add order",
+    "connectStore": "Connect a store"
+  },
+  "limitedAccess": "Use the menu to open the pages available to you.",
   "errors": {
-    "loadFailed": "Could not load dashboard data",
-    "loadFailedHint": "Check your connection and try again.",
+    "loadFailed": "This part could not be loaded.",
     "retry": "Try again"
   },
   "shell": {

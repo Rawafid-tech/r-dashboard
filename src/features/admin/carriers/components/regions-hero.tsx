@@ -7,6 +7,7 @@ import { PageHeader } from "@/shared/components/layout/page-header";
 import { PageStat } from "@/shared/components/layout/page-stat";
 import { Button } from "@/shared/components/ui";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface RegionsHeroProps {
   name: string;
@@ -29,7 +30,7 @@ export function RegionsHero({
 }: RegionsHeroProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   return (
     <div className="space-y-4">

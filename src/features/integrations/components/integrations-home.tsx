@@ -10,6 +10,7 @@ import { SalesChannels } from "@/features/integrations/components/sales-channels
 import { useWooPluginRelease } from "@/features/integrations/hooks/use-woo-plugin-release";
 import { SHOPIFY_APP_LISTING_URL, supportWhatsAppUrl, WOO_PLUGIN_DOWNLOAD_URL } from "@/features/integrations/lib/config";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const WOO_FEATURES: { key: string; icon: LucideIcon }[] = [
   { key: "autoSend", icon: Send },
@@ -41,7 +42,7 @@ function WooCommerceCard() {
   const unavailable = WOO_PLUGIN_DOWNLOAD_URL === null || release.data === null || release.isError;
 
   const updatedOn = release.data?.last_updated
-    ? new Date(release.data.last_updated).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", {
+    ? new Date(release.data.last_updated).toLocaleDateString(toIntlLocale(locale), {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -155,7 +156,7 @@ function WooCommerceCard() {
                 className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary ring-1 ring-primary/15"
                 aria-hidden="true"
               >
-                {(index + 1).toLocaleString(locale === "ar" ? "ar-EG" : "en-US")}
+                {(index + 1).toLocaleString(toIntlLocale(locale))}
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-medium text-foreground">{t(`woo.steps.${step}.title`)}</p>

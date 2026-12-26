@@ -1,70 +1,117 @@
 {
   "metaTitle": "لوحة التحكم — روافد",
-  "metaDescription": "تابع حسابك، شركتك، واشتراكك في روافد — نظام تشغيل لوجستيات التجارة الإلكترونية.",
+  "metaDescription": "تابع طلباتك وشحناتك ونسب التسليم والمرتجعات والتحصيل في مكان واحد.",
   "skipToContent": "انتقل إلى المحتوى الرئيسي",
   "hero": {
-    "eyebrow": "لوحة التاجر",
     "greeting": "مرحباً، {{name}}",
-    "fallbackName": "تاجرنا",
-    "companyLabel": "{{company}} · حساب #{{identifier}}",
-    "description": "من هنا تتابع اشتراكك، بيانات حسابك، ومعلومات متجرك — ومع كل تحديث جديد ستجد الشحنات والمحفظة والمزيد في نفس المكان."
+    "fallbackName": "تاجرنا"
   },
-  "overview": {
-    "title": "نظرة عامة",
-    "subtitle": "ملخص سريع لحسابك ومتجرك وخطتك الحالية."
+  "period": {
+    "label": "الفترة",
+    "7d": "آخر 7 أيام",
+    "30d": "آخر 30 يومًا",
+    "month": "هذا الشهر",
+    "custom": "فترة محددة",
+    "from": "من",
+    "to": "إلى",
+    "invalid": "اختر تاريخ بداية قبل تاريخ النهاية، وبحد أقصى 366 يومًا حتى اليوم.",
+    "comparison": "{{current}}، مقارنة بـ {{previous}}"
   },
-  "cards": {
-    "subscription": {
-      "title": "الاشتراك",
-      "plan": "الخطة الحالية",
-      "shipments": "شحنات/شهر",
-      "price": "السعر",
-      "validity": "الصلاحية",
-      "renewal": "التجديد / الانتهاء",
-      "openEnded": "بدون انتهاء",
-      "upgradeCta": "ترقية الخطة — تواصل معنا",
-      "viewBillingCta": "عرض الفوترة والاشتراك"
-    },
-    "account": {
-      "title": "حسابك",
-      "fullName": "الاسم",
-      "email": "البريد الإلكتروني",
-      "phone": "الهاتف",
-      "role": "الدور",
-      "verified": "موثّق",
-      "unverified": "غير موثّق"
-    },
-    "company": {
-      "title": "شركتك",
-      "name": "اسم المتجر",
-      "accountNumber": "رقم الحساب",
-      "shipFromCountry": "بلد الشحن",
-      "monthlyVolume": "حجم الشحن الشهري"
-    }
+  "change": {
+    "up": "زيادة {{value}}",
+    "down": "انخفاض {{value}}",
+    "upPoints": "زيادة {{value}} نقطة مئوية",
+    "downPoints": "انخفاض {{value}} نقطة مئوية",
+    "same": "بدون تغيير",
+    "none": "لا توجد فترة سابقة للمقارنة",
+    "noData": "لا توجد طلبات مكتملة"
   },
-  "billingPeriod": {
-    "MONTHLY": "شهري",
-    "YEARLY": "سنوي"
+  "summary": {
+    "title": "الأرقام الرئيسية",
+    "orders": "الطلبات",
+    "deliveryRate": "نسبة التسليم",
+    "returnRate": "نسبة المرتجعات",
+    "cod": "تحصيل الطلبات المسلّمة"
   },
-  "subscriptionStatus": {
-    "ACTIVE": "نشط",
-    "REPLACED": "مستبدل",
-    "EXPIRED": "منتهي"
+  "attention": {
+    "title": "تحتاج إلى متابعة",
+    "empty": "لا توجد شحنات تحتاج إلى متابعة الآن.",
+    "issues": "مشكلة من شركة الشحن",
+    "stuck_zero": "بدون تحديث",
+    "stuck_one": "بدون تحديث منذ يوم",
+    "stuck_two": "بدون تحديث منذ يومين",
+    "stuck_few": "بدون تحديث منذ {{days}} أيام",
+    "stuck_many": "بدون تحديث منذ {{days}} يومًا",
+    "stuck_other": "بدون تحديث منذ {{days}} يوم",
+    "lastUpdate": "آخر تحديث {{time}}",
+    "toReview": "ابدأ بهذه الشحنات",
+    "openList": "عرض الشحنات: {{title}}، {{total}}",
+    "listDescription": "اضغط على أي شحنة لفتح تفاصيلها.",
+    "notListed": "المعروض {{shown}} من {{total}}"
   },
-  "roles": {
-    "OWNER": "مالك",
-    "AGENT": "وكيل"
+  "pipeline": {
+    "title": "الشحنات الآن",
+    "empty": "لا توجد شحنات لدى شركات الشحن الآن.",
+    "awaitingPickup": "بانتظار الاستلام",
+    "inTransit": "في الطريق",
+    "outForDelivery": "خرجت للتوصيل",
+    "returning": "في طريق المرتجع"
   },
-  "monthlyShipmentVolume": {
-    "VOL_0_50": "0 – 50",
-    "VOL_50_200": "50 – 200",
-    "VOL_200_500": "200 – 500",
-    "VOL_500_1000": "500 – 1,000",
-    "VOL_1000_PLUS": "1,000+"
+  "daily": {
+    "title": "الحركة خلال الفترة",
+    "day": "اليوم",
+    "orders": "الطلبات",
+    "delivered": "تم التسليم",
+    "returned": "مرتجع",
+    "showTable": "عرض كجدول",
+    "showChart": "عرض كرسم",
+    "chartLabel": "رسم إجمالي الحركة خلال الفترة، استخدم الأسهم للتنقل بين الأيام",
+    "onDay": "في اليوم",
+    "runningTotal": "الإجمالي"
   },
+  "count": {
+    "orders_zero": "لا طلبات",
+    "orders_one": "طلب واحد",
+    "orders_two": "طلبان",
+    "orders_few": "{{value}} طلبات",
+    "orders_many": "{{value}} طلبًا",
+    "orders_other": "{{value}} طلب",
+    "shipments_zero": "لا شحنات",
+    "shipments_one": "شحنة واحدة",
+    "shipments_two": "شحنتان",
+    "shipments_few": "{{value}} شحنات",
+    "shipments_many": "{{value}} شحنة",
+    "shipments_other": "{{value}} شحنة",
+    "returns_zero": "لا مرتجعات",
+    "returns_one": "مرتجع واحد",
+    "returns_two": "مرتجعان",
+    "returns_few": "{{value}} مرتجعات",
+    "returns_many": "{{value}} مرتجعًا",
+    "returns_other": "{{value}} مرتجع"
+  },
+  "breakdown": {
+    "carriersByRate": "شركات الشحن حسب نسبة التسليم",
+    "carriersByShipments": "شركات الشحن حسب عدد الشحنات",
+    "governoratesByReturns": "المحافظات الأكثر مرتجعات",
+    "governoratesByOrders": "المحافظات الأكثر طلبات",
+    "sources": "مصادر الطلبات",
+    "manual": "لوحة التحكم",
+    "deliveryTime": "متوسط التسليم {{value}}",
+    "deliveryRate": "تسليم {{value}}",
+    "showAll": "عرض الكل",
+    "showLess": "عرض أقل"
+  },
+  "empty": "لا توجد بيانات في هذه الفترة.",
+  "start": {
+    "title": "ابدأ بأول شحنة",
+    "description": "أنشئ شحنة أو اربط متجرك، وستظهر أرقامك هنا.",
+    "createShipment": "إنشاء شحنة",
+    "addOrder": "إضافة طلب",
+    "connectStore": "ربط متجر"
+  },
+  "limitedAccess": "استخدم القائمة للوصول إلى الصفحات المتاحة لك.",
   "errors": {
-    "loadFailed": "تعذر تحميل بيانات لوحة التحكم",
-    "loadFailedHint": "تحقق من اتصالك وحاول مرة أخرى.",
+    "loadFailed": "تعذّر تحميل هذا الجزء.",
     "retry": "إعادة المحاولة"
   },
   "shell": {

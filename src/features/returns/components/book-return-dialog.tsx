@@ -44,6 +44,7 @@ import {
 } from "@/shared/components/ui";
 import { connectionSupportsRefunds } from "@/shared/types/carrier-capabilities";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface BookReturnDialogProps {
   orderId: string;
@@ -63,7 +64,7 @@ export function BookReturnDialog({
   const { t } = useTranslation(["returns", "shipments", "common"]);
   const navigate = useNavigate();
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
 
   const [connectionId, setConnectionId] = useState<string | undefined>();

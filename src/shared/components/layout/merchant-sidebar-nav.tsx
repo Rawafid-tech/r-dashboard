@@ -15,6 +15,7 @@ import {
   sidebarNavActiveClassName,
   sidebarNavItemClassName,
 } from "@/shared/components/layout/sidebar-nav-styles";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface MerchantSidebarNavItemProps {
   item: MerchantNavItem;
@@ -188,7 +189,7 @@ export function MerchantSidebarPlanFooter({
   const locale = useLocaleStore((state) => state.locale);
   const resolvedPlan = planName ?? t("common:common.loading");
   const usage = quota ? getShipmentUsage(quota) : null;
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const planTooltip =
     usage && !usage.unlimited
       ? t("dashboard:shell.currentPlanUsage", {

@@ -30,6 +30,7 @@ import { Button, Skeleton } from "@/shared/components/ui";
 import { useDocumentMeta } from "@/shared/hooks/use-document-meta";
 import { cn } from "@/shared/lib/utils";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 /**
  * Public shipment tracking for the store's customer (docs/2026-11-21-public-tracking-page.md).
@@ -84,11 +85,6 @@ const STATUS_ICON: Record<PublicTrackingStatus, ComponentType<{ className?: stri
   FAILED: AlertTriangle,
   CANCELLED: AlertTriangle,
 };
-
-/** Latin digits in both languages, so dates read like the tracking number next to them. */
-function intlLocale(locale: string) {
-  return locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
-}
 
 export function TrackPage() {
   const { code = "" } = useParams<{ code: string }>();
@@ -213,13 +209,13 @@ function TrackDetails({
 
   const formats = useMemo(
     () => ({
-      step: new Intl.DateTimeFormat(intlLocale(locale), {
+      step: new Intl.DateTimeFormat(toIntlLocale(locale, "en-GB"), {
         day: "numeric",
         month: "short",
         hour: "numeric",
         minute: "2-digit",
       }),
-      full: new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "medium", timeStyle: "short" }),
+      full: new Intl.DateTimeFormat(toIntlLocale(locale, "en-GB"), { dateStyle: "medium", timeStyle: "short" }),
     }),
     [locale],
   );

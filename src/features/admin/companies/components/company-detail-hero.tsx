@@ -9,6 +9,7 @@ import type { AdminWallet } from "@/features/wallet/types";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { formatCurrency } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanyDetailHeroProps {
   company: AdminCompany;
@@ -23,7 +24,7 @@ export function CompanyDetailHero({
 }: CompanyDetailHeroProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const accountNumber = formatCompanyAccountNumber(company.identifier);
 
   return (

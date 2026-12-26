@@ -4,6 +4,7 @@ import { getNotificationTopicMeta } from "@/features/notifications/lib/notificat
 import { formatRelativeTime } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
 import { cn } from "@/shared/lib/utils";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface NotificationListItemProps {
   notification: Notification;
@@ -21,7 +22,7 @@ export function NotificationListItem({
 }: NotificationListItemProps) {
   const { t } = useTranslation("notifications");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const meta = getNotificationTopicMeta(notification.topic);
   const Icon = meta.icon;
 

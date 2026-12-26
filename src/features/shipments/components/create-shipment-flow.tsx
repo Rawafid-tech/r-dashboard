@@ -40,6 +40,7 @@ import {
   DialogTitle,
 } from "@/shared/components/ui";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const BOOKING_POLL_MS = 5_000;
 const BOOKING_MAX_POLLS = 24;
@@ -67,7 +68,7 @@ export function CreateShipmentFlow({
 }: CreateShipmentFlowProps) {
   const { t } = useTranslation(["shipments", "common"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
   const queryClient = useQueryClient();
 

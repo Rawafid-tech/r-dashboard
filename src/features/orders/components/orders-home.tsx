@@ -116,6 +116,7 @@ export function OrdersHome() {
   } | null>(null);
 
   const viewOrderId = searchParams.get("viewOrder");
+  const startNew = searchParams.has("new");
   const viewOrderQuery = useOrder(viewOrderId, { enabled: Boolean(viewOrderId) });
   const [selectedOrderIds, setSelectedOrderIds] = useState<Set<string>>(
     () => new Set(),
@@ -157,6 +158,14 @@ export function OrdersHome() {
   );
 
   const ordersQuery = useOrders(queryParams);
+
+  useEffect(() => {
+    if (!startNew) return;
+
+    if (canBookShipment) setWizardOpen(true);
+    else if (canManage) setFormState({ mode: "create", order: null });
+    updateParams({ new: null });
+  }, [startNew, canBookShipment, canManage, updateParams]);
 
   useEffect(() => {
     if (!viewOrderId) return;

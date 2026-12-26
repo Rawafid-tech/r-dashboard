@@ -29,6 +29,7 @@ import {
   useMerchantPermissions,
 } from "@/shared/hooks/use-merchant-permissions";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const PAGE_SIZE = 20;
 const PAYMENTS_PAGE_SIZE = 20;
@@ -45,7 +46,7 @@ const POST_REDIRECT_MAX_POLLS = 4;
 export function WalletHome() {
   const { t } = useTranslation("wallet");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const { hasPermission } = useMerchantPermissions();
   const canReadWallet = hasPermission(MerchantPermission.WALLET_READ);

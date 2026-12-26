@@ -3,6 +3,7 @@ import type { Channel } from "@/features/integrations/types";
 import { Badge } from "@/shared/components/ui";
 import { formatRelativeTime } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 export function ChannelStatusBadge({ enabled }: { enabled: boolean }) {
   const { t } = useTranslation("integrations");
@@ -22,8 +23,8 @@ export function ChannelLastUsed({ channel }: { channel: Channel }) {
   }
 
   return (
-    <time dateTime={channel.lastUsedAt} title={new Date(channel.lastUsedAt).toLocaleString(locale)}>
-      {formatRelativeTime(channel.lastUsedAt, locale)}
+    <time dateTime={channel.lastUsedAt} title={new Date(channel.lastUsedAt).toLocaleString(toIntlLocale(locale))}>
+      {formatRelativeTime(channel.lastUsedAt, toIntlLocale(locale))}
     </time>
   );
 }

@@ -6,6 +6,7 @@ import type { ShippingPartnersTab } from "@/features/shipping-partners/lib/list-
 import { cn } from "@/shared/lib/utils";
 import { useLocaleStore } from "@/stores/locale.store";
 import { handleTablistKeyDown } from "@/shared/lib/tablist-keyboard";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShippingPartnersHeroProps {
   activeTab: ShippingPartnersTab;
@@ -22,7 +23,7 @@ export function ShippingPartnersHero({
 }: ShippingPartnersHeroProps) {
   const { t } = useTranslation("shippingPartners");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   return (
     <PageHeader

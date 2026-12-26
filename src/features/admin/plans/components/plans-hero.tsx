@@ -5,6 +5,7 @@ import { Button } from "@/shared/components/ui";
 import { PageHeader } from "@/shared/components/layout/page-header";
 import { PageStat } from "@/shared/components/layout/page-stat";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface PlansHeroProps {
   totalPlans?: number;
@@ -19,7 +20,7 @@ export function PlansHero({
 }: PlansHeroProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
 
   const actions = (
     <div className="flex flex-col items-stretch gap-3 sm:items-end">

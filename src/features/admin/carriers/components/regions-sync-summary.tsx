@@ -3,6 +3,7 @@ import type { CarrierRegionsSyncResult } from "@/features/admin/carriers/types";
 import { unmappedCityLabel } from "@/features/admin/carriers/lib/region-label";
 import { Badge, Button } from "@/shared/components/ui";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface RegionsSyncSummaryProps {
   result: CarrierRegionsSyncResult;
@@ -17,7 +18,7 @@ export function RegionsSyncSummary({
 }: RegionsSyncSummaryProps) {
   const { t } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formatCount = (value: number) => value.toLocaleString(intlLocale);
   const unmappedLabels = result.unmappedCities
     .map((city) => unmappedCityLabel(city, locale))

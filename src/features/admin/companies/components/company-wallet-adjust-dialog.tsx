@@ -29,6 +29,7 @@ import {
   Input,
 } from "@/shared/components/ui";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanyWalletAdjustDialogProps {
   company: AdminCompany;
@@ -45,7 +46,7 @@ export function CompanyWalletAdjustDialog({
 }: CompanyWalletAdjustDialogProps) {
   const { t, i18n } = useTranslation("admin");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
   const adjustMutation = useAdjustCompanyWallet(company.id);
   const requestIdRef = useRef(crypto.randomUUID());

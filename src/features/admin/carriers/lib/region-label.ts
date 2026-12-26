@@ -1,4 +1,5 @@
 import type { CarrierUnmappedCity } from "@/features/admin/carriers/types";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
 
@@ -46,7 +47,7 @@ export function formatRegionChangedAt(
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
 
-  const cacheKey = locale.startsWith("ar") ? "ar-EG" : "en-GB";
+  const cacheKey = toIntlLocale(locale, "en-GB");
   let formatter = dateTimeFormatters.get(cacheKey);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(cacheKey, {

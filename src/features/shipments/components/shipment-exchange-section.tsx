@@ -4,6 +4,7 @@ import type { Shipment } from "@/features/shipments/types";
 import { useSettings } from "@/features/account/hooks/use-settings";
 import { formatCurrency, formatDateTime } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface ShipmentExchangeSectionProps {
   shipment: Shipment;
@@ -14,7 +15,7 @@ export function ShipmentExchangeSection({
 }: ShipmentExchangeSectionProps) {
   const { t } = useTranslation("shipments");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const settingsQuery = useSettings();
   const dateFormat = settingsQuery.data?.dateFormat ?? "DD_MM_YYYY";
 

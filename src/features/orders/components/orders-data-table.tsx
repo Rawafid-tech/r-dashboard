@@ -22,6 +22,7 @@ import {
 import { formatCurrency, formatDate } from "@/shared/lib/formatters";
 import { useLocaleStore } from "@/stores/locale.store";
 import { useSettings } from "@/features/account/hooks/use-settings";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface OrdersDataTableProps {
   orders: OrderListRow[];
@@ -102,7 +103,7 @@ export function OrdersDataTable({
 }: OrdersDataTableProps) {
   const { t } = useTranslation(["orders", "common"]);
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const settingsQuery = useSettings();
   const dateFormat = settingsQuery.data?.dateFormat ?? "DD_MM_YYYY";
   const { hasPermission } = useMerchantPermissions();

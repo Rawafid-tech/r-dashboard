@@ -30,6 +30,7 @@ import {
   Input,
 } from "@/shared/components/ui";
 import { useLocaleStore } from "@/stores/locale.store";
+import { toIntlLocale } from "@/shared/lib/intl-locale";
 
 interface CompanyWalletRefundDialogProps {
   companyId: string;
@@ -53,7 +54,7 @@ export function CompanyWalletRefundDialog({
   const { t, i18n } = useTranslation("admin");
   const { t: tWallet } = useTranslation("wallet");
   const locale = useLocaleStore((state) => state.locale);
-  const intlLocale = locale === "ar" ? "ar-EG" : "en-US";
+  const intlLocale = toIntlLocale(locale);
   const formId = useId();
   const refundableId = `${formId}-refundable`;
   const amountHintId = `${formId}-amount-hint`;
