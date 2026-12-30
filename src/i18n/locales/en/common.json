@@ -68,6 +68,7 @@
     "rateLimited": "Too many attempts. Please try again later.",
     "unexpected": "An unexpected error occurred. Please try again."
   },
+  "serverUpdating": "We are updating the system. This page will finish loading by itself in a moment.",
   "notFound": {
     "home": "Go to the dashboard"
   },

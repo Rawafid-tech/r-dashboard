@@ -26,7 +26,7 @@ export function ShippingBoxesHero({
       title={t("hero.title")}
       description={t("hero.subtitle")}
       actions={
-        <div className="flex flex-col items-stretch gap-3 sm:items-end">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           {typeof totalElements === "number" ? (
             <PageStat
               label={t("hero.totalLabel")}

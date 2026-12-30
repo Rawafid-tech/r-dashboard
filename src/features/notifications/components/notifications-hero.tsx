@@ -45,8 +45,8 @@ export function NotificationsHero({
           </p>
         </div>
 
-        <div className="flex flex-col items-stretch gap-3 sm:items-end">
-          <div className="flex flex-wrap items-stretch justify-end gap-3">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             {typeof unreadCount === "number" ? (
               <PageStat
                 label={t("hero.unreadLabel")}

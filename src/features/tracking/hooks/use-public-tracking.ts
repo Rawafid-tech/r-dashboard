@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { getPublicTracking } from "@/features/tracking/api/tracking.api";
+import { shouldRetry } from "@/shared/api/query-client";
+import { isServerUnavailable } from "@/shared/api/server-availability";
 
 export const publicTrackingKeys = {
   all: ["publicTracking"] as const,
@@ -20,6 +22,9 @@ export function usePublicTracking(code: string, locale: string) {
     // Rawafid caches the answer for 60 s: asking more often shows nothing new.
     staleTime: 60_000,
     refetchOnWindowFocus: false,
-    retry: (failureCount, error) => !isTrackingNotFound(error) && failureCount < 2,
+    retry: (failureCount, error) =>
+      isServerUnavailable(error)
+        ? shouldRetry(failureCount, error)
+        : !isTrackingNotFound(error) && failureCount < 2,
   });
 }

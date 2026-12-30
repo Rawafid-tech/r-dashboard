@@ -9,8 +9,9 @@ export function NotificationsPageSkeleton() {
             <Skeleton className="h-8 w-48" />
             <Skeleton className="h-4 w-full max-w-xl" />
           </div>
-          <div className="flex gap-3">
-            <Skeleton className="h-[4.25rem] w-28 rounded-lg" />
+          <div className="flex flex-wrap gap-2">
+            <Skeleton className="h-9 w-28 rounded-md" />
+            <Skeleton className="h-9 w-28 rounded-md" />
             <Skeleton className="h-9 w-36 rounded-md" />
           </div>
         </div>

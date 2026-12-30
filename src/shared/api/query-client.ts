@@ -1,8 +1,14 @@
 import { QueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
+import {
+  isServerUnavailable,
+  retryDelay,
+  SERVER_UNAVAILABLE_RETRIES,
+} from "@/shared/api/server-availability";
 
 /** Client errors (4xx) won't succeed on retry; network and 5xx errors might. */
-function shouldRetry(failureCount: number, error: unknown) {
+export function shouldRetry(failureCount: number, error: unknown) {
+  if (isServerUnavailable(error)) return failureCount < SERVER_UNAVAILABLE_RETRIES;
   const status = error instanceof AxiosError ? error.response?.status : undefined;
   if (status !== undefined && status >= 400 && status < 500) return false;
   return failureCount < 1;
@@ -15,6 +21,7 @@ export const queryClient = new QueryClient({
       // carriers, permission catalog) sets its own longer staleTime.
       staleTime: 60 * 1000,
       retry: shouldRetry,
+      retryDelay,
       refetchOnWindowFocus: true,
     },
   },

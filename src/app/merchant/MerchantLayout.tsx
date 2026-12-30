@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Sheet, SheetContent, SheetTitle, TooltipProvider } from "@/shared/components/ui";
 import { ErrorBoundary } from "@/shared/components/feedback/error-boundary";
 import { PageLoader } from "@/shared/components/feedback/page-loader";
+import { ServerUpdatingNotice } from "@/shared/components/feedback/server-updating-notice";
 import { MerchantHeader } from "@/shared/components/layout/merchant-header";
 import {
   MerchantMobileSidebar,
@@ -47,6 +48,8 @@ function MerchantLayoutShell() {
           userEmail={user?.email}
           userAvatarUrl={user?.avatarUrl}
         />
+
+        <ServerUpdatingNotice />
 
         <main id="merchant-main" className="flex-1">
           <ErrorBoundary resetKey={location.pathname}>

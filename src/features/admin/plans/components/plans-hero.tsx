@@ -23,7 +23,7 @@ export function PlansHero({
   const intlLocale = toIntlLocale(locale);
 
   const actions = (
-    <div className="flex flex-col items-stretch gap-3 sm:items-end">
+    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
       {typeof totalPlans === "number" ? (
         <PageStat
           label={t("plans.hero.totalLabel")}

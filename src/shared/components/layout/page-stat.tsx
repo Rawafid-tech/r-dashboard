@@ -12,16 +12,14 @@ export function PageStat({ label, value, hint, className }: PageStatProps) {
   return (
     <div
       className={cn(
-        "min-w-[7rem] rounded-lg border border-border bg-card px-4 py-3 text-end",
+        "flex min-h-9 items-center justify-between gap-2 rounded-md border border-border bg-card px-3 text-sm sm:justify-start",
         className,
       )}
     >
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p dir="ltr" className="mt-0.5 text-2xl font-semibold tabular-nums text-foreground">
-        {value}
-      </p>
+      <p className="text-muted-foreground">{label}</p>
+      <p className="font-semibold tabular-nums text-foreground">{value}</p>
       {hint ? (
-        <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+        <p className="border-s border-border ps-2 text-xs text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );
