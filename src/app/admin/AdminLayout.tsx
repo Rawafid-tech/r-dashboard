@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Sheet, SheetContent, SheetTitle, TooltipProvider } from "@/shared/components/ui";
 import { ErrorBoundary } from "@/shared/components/feedback/error-boundary";
 import { PageLoader } from "@/shared/components/feedback/page-loader";
+import { ServerUpdatingNotice } from "@/shared/components/feedback/server-updating-notice";
 import { AdminHeader } from "@/shared/components/layout/admin-header";
 import {
   AdminMobileSidebar,
@@ -45,6 +46,8 @@ function AdminLayoutShell() {
           userEmail={admin?.email}
           userRole={admin?.role}
         />
+
+        <ServerUpdatingNotice />
 
         <main id="admin-main" className="flex-1">
           <ErrorBoundary resetKey={location.pathname}>

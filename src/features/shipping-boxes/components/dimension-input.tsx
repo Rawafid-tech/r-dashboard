@@ -45,7 +45,8 @@ export function DimensionInput({
   };
 
   const handleBlur = () => {
-    onChange(roundDimensionInput(value));
+    const rounded = roundDimensionInput(value);
+    if (rounded !== value) onChange(rounded);
     onBlur?.();
   };
 

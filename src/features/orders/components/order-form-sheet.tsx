@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
+import type { ZodError } from "zod";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { AreaComboboxField } from "@/features/locations/components/area-combobox";
@@ -11,13 +12,12 @@ import { useOrder } from "@/features/orders/hooks/use-order";
 import { useUpdateOrder } from "@/features/orders/hooks/use-update-order";
 import { OrderShipmentsSection } from "@/features/orders/components/order-shipments-section";
 import {
+  applyOrderFormError,
   applyZodIssues,
-  handleOrderFormError,
   isBookedOrderEdit,
   isDeliveredOrderEdit,
   isConcurrentOrderChange,
   serverErrorOnStep1,
-  summarizeZodIssues,
   toOrderFormValues,
   toOrderPayload,
 } from "@/features/orders/lib/order-form";
@@ -41,11 +41,7 @@ import {
 } from "@/features/shipping-boxes/lib/shipping-box-form-errors";
 import { createShippingBoxFormSchema } from "@/features/shipping-boxes/schema";
 import type { ShippingBox } from "@/features/shipping-boxes/types";
-import {
-  getFieldErrors,
-  isApiError,
-  parseApiError,
-} from "@/shared/api/error-handler";
+import { isApiError, parseApiError } from "@/shared/api/error-handler";
 import {
   Button,
   Dialog,
@@ -97,6 +93,12 @@ function RequiredMark() {
   );
 }
 
+function listError(
+  error?: { message?: string; root?: { message?: string } },
+): string | undefined {
+  return error?.root?.message ?? error?.message;
+}
+
 function focusFirstInvalid(formId: string) {
   window.setTimeout(() => {
     const root = document.getElementById(formId);
@@ -142,6 +144,7 @@ export function OrderFormSheet({
   const bodyRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<1 | 2>(1);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [focusInvalid, setFocusInvalid] = useState(false);
   const [lockedAsBooked, setLockedAsBooked] = useState(false);
   const [lockedAsDelivered, setLockedAsDelivered] = useState(false);
   const [returnDialogOpen, setReturnDialogOpen] = useState(false);
@@ -236,6 +239,13 @@ export function OrderFormSheet({
     shouldUnregister: false,
   });
 
+  useEffect(() => {
+    const subscription = watch((_values, { name }) => {
+      if (name) clearErrors(name);
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, clearErrors]);
+
   const paymentMethod = watch("paymentMethod");
   const governorateId = watch("governorateId");
 
@@ -317,8 +327,8 @@ export function OrderFormSheet({
     [setValue],
   );
 
-  const reportIssues = (error: Parameters<typeof summarizeZodIssues>[0]) => {
-    setSubmitError(summarizeZodIssues(error));
+  const reportIssues = (error: ZodError) => {
+    setSubmitError(null);
     window.setTimeout(() => {
       applyZodIssues(error, setError);
       focusFirstInvalid(formId);
@@ -394,23 +404,21 @@ export function OrderFormSheet({
         onOpenChange(false);
       }
     } catch (error) {
-      const message = handleOrderFormError(error, setError);
-      const detail = message || parseApiError(error).detail || t("toast.saveFailed");
-      setSubmitError(detail);
+      const shownOnFields = applyOrderFormError(error, setError);
+      const detail = isApiError(error, 403)
+        ? tCommon("errors.forbidden")
+        : parseApiError(error).detail || t("toast.saveFailed");
+      setSubmitError(shownOnFields ? null : detail);
       if (serverErrorOnStep1(error)) setStep(1);
+      if (shownOnFields) setFocusInvalid(true);
       if (isBookedOrderEdit(error)) {
         setLockedAsBooked(true);
-        toast.error(detail);
         void orderQuery.refetch();
       } else if (isDeliveredOrderEdit(error)) {
         setLockedAsDelivered(true);
-        toast.error(detail);
         void orderQuery.refetch();
       } else if (isConcurrentOrderChange(error)) {
-        toast.error(detail);
         void orderQuery.refetch();
-      } else if (isApiError(error, 422) || !getFieldErrors(error)) {
-        toast.error(detail);
       }
     }
   };
@@ -419,6 +427,13 @@ export function OrderFormSheet({
     open && mode !== "create" && orderQuery.isLoading && !orderQuery.data;
   const isSaving =
     isSubmitting || createMutation.isPending || updateMutation.isPending;
+
+  useEffect(() => {
+    if (!focusInvalid || isSaving) return;
+    setFocusInvalid(false);
+    focusFirstInvalid(formId);
+  }, [focusInvalid, isSaving, formId]);
+
   const locations = locationsQuery.data?.content ?? [];
   const shippingBoxes = shippingBoxesQuery.data?.content ?? [];
   const { t: tBoxes } = useTranslation("shippingBoxes");
@@ -597,7 +612,9 @@ export function OrderFormSheet({
                         id={`${formId}-last-name`}
                         autoComplete="family-name"
                         {...register("receiverLastName")}
+                        aria-invalid={Boolean(errors.receiverLastName)}
                       />
+                      <FieldError errors={[errors.receiverLastName]} />
                     </Field>
 
                     <Field>
@@ -714,7 +731,12 @@ export function OrderFormSheet({
                       <FieldLabel htmlFor={`${formId}-street`}>
                         {t("form.street")}
                       </FieldLabel>
-                      <Input id={`${formId}-street`} {...register("street")} />
+                      <Input
+                        id={`${formId}-street`}
+                        {...register("street")}
+                        aria-invalid={Boolean(errors.street)}
+                      />
+                      <FieldError errors={[errors.street]} />
                     </Field>
 
                     <Field>
@@ -724,14 +746,21 @@ export function OrderFormSheet({
                       <Input
                         id={`${formId}-building`}
                         {...register("buildingNumber")}
+                        aria-invalid={Boolean(errors.buildingNumber)}
                       />
+                      <FieldError errors={[errors.buildingNumber]} />
                     </Field>
 
                     <Field>
                       <FieldLabel htmlFor={`${formId}-floor`}>
                         {t("form.floor")}
                       </FieldLabel>
-                      <Input id={`${formId}-floor`} {...register("floor")} />
+                      <Input
+                        id={`${formId}-floor`}
+                        {...register("floor")}
+                        aria-invalid={Boolean(errors.floor)}
+                      />
+                      <FieldError errors={[errors.floor]} />
                     </Field>
 
                     <Field>
@@ -741,14 +770,21 @@ export function OrderFormSheet({
                       <Input
                         id={`${formId}-apartment`}
                         {...register("apartment")}
+                        aria-invalid={Boolean(errors.apartment)}
                       />
+                      <FieldError errors={[errors.apartment]} />
                     </Field>
 
                     <Field className="sm:col-span-2">
                       <FieldLabel htmlFor={`${formId}-landmark`}>
                         {t("form.landmark")}
                       </FieldLabel>
-                      <Input id={`${formId}-landmark`} {...register("landmark")} />
+                      <Input
+                        id={`${formId}-landmark`}
+                        {...register("landmark")}
+                        aria-invalid={Boolean(errors.landmark)}
+                      />
+                      <FieldError errors={[errors.landmark]} />
                     </Field>
 
                     <Field>
@@ -759,7 +795,9 @@ export function OrderFormSheet({
                         id={`${formId}-postal`}
                         {...register("postalCode")}
                         dir="ltr"
+                        aria-invalid={Boolean(errors.postalCode)}
                       />
+                      <FieldError errors={[errors.postalCode]} />
                     </Field>
                   </FieldGroup>
                 </FieldSet>
@@ -824,7 +862,12 @@ export function OrderFormSheet({
                       <FieldLabel htmlFor={`${formId}-invoice`}>
                         {t("form.invoiceNumber")}
                       </FieldLabel>
-                      <Input id={`${formId}-invoice`} {...register("invoiceNumber")} />
+                      <Input
+                        id={`${formId}-invoice`}
+                        {...register("invoiceNumber")}
+                        aria-invalid={Boolean(errors.invoiceNumber)}
+                      />
+                      <FieldError errors={[errors.invoiceNumber]} />
                     </Field>
 
                     <Field>
@@ -891,7 +934,12 @@ export function OrderFormSheet({
                       <FieldLabel htmlFor={`${formId}-description`}>
                         {t("form.description")}
                       </FieldLabel>
-                      <Input id={`${formId}-description`} {...register("description")} />
+                      <Input
+                        id={`${formId}-description`}
+                        {...register("description")}
+                        aria-invalid={Boolean(errors.description)}
+                      />
+                      <FieldError errors={[errors.description]} />
                     </Field>
 
                     <Field className="sm:col-span-2">
@@ -902,7 +950,9 @@ export function OrderFormSheet({
                         id={`${formId}-delivery-notes`}
                         rows={2}
                         {...register("deliveryNotes")}
+                        aria-invalid={Boolean(errors.deliveryNotes)}
                       />
+                      <FieldError errors={[errors.deliveryNotes]} />
                     </Field>
                   </FieldGroup>
 
@@ -1031,8 +1081,10 @@ export function OrderFormSheet({
                                 <Input
                                   id={`${formId}-item-sku-${index}`}
                                   dir="ltr"
+                                  aria-invalid={Boolean(errors.items?.[index]?.sku)}
                                   {...register(`items.${index}.sku`)}
                                 />
+                                <FieldError errors={[errors.items?.[index]?.sku]} />
                               </Field>
                               <Field>
                                 <FieldLabel htmlFor={`${formId}-item-price-${index}`}>
@@ -1069,6 +1121,7 @@ export function OrderFormSheet({
                         ))}
                       </ul>
                     )}
+                    <FieldError>{listError(errors.items)}</FieldError>
                   </div>
 
                   <div className="mt-8 space-y-3">
@@ -1150,112 +1203,114 @@ export function OrderFormSheet({
                               </FieldLabel>
                               <Input
                                 id={`${formId}-box-name-${index}`}
+                                aria-invalid={Boolean(errors.packages?.[index]?.boxName)}
                                 {...register(`packages.${index}.boxName`)}
                               />
+                              <FieldError errors={[errors.packages?.[index]?.boxName]} />
                             </Field>
                             <Controller
                               name={`packages.${index}.lengthCm`}
                               control={control}
                               render={({ field: lengthField }) => (
-                                <>
-                                <DimensionInput
-                                  id={`${formId}-length-${index}`}
-                                  label={
-                                    <>
-                                      {t("form.lengthCm")}
-                                      <RequiredMark />
-                                    </>
-                                  }
-                                  required
-                                  value={lengthField.value}
-                                  onChange={lengthField.onChange}
-                                  onBlur={lengthField.onBlur}
-                                  disabled={readOnly || isSaving}
-                                  invalid={Boolean(
-                                    errors.packages?.[index]?.lengthCm,
-                                  )}
-                                  unitLabel={t("form.unit")}
-                                  decreaseLabel={t("form.decrease", {
-                                    field: t("form.lengthCm"),
-                                  })}
-                                  increaseLabel={t("form.increase", {
-                                    field: t("form.lengthCm"),
-                                  })}
-                                />
-                                <FieldError
-                                  errors={[errors.packages?.[index]?.lengthCm]}
-                                />
-                                </>
+                                <div className="space-y-2">
+                                  <DimensionInput
+                                    id={`${formId}-length-${index}`}
+                                    label={
+                                      <>
+                                        {t("form.lengthCm")}
+                                        <RequiredMark />
+                                      </>
+                                    }
+                                    required
+                                    value={lengthField.value}
+                                    onChange={lengthField.onChange}
+                                    onBlur={lengthField.onBlur}
+                                    disabled={readOnly || isSaving}
+                                    invalid={Boolean(
+                                      errors.packages?.[index]?.lengthCm,
+                                    )}
+                                    unitLabel={t("form.unit")}
+                                    decreaseLabel={t("form.decrease", {
+                                      field: t("form.lengthCm"),
+                                    })}
+                                    increaseLabel={t("form.increase", {
+                                      field: t("form.lengthCm"),
+                                    })}
+                                  />
+                                  <FieldError
+                                    errors={[errors.packages?.[index]?.lengthCm]}
+                                  />
+                                </div>
                               )}
                             />
                             <Controller
                               name={`packages.${index}.widthCm`}
                               control={control}
                               render={({ field: widthField }) => (
-                                <>
-                                <DimensionInput
-                                  id={`${formId}-width-${index}`}
-                                  label={
-                                    <>
-                                      {t("form.widthCm")}
-                                      <RequiredMark />
-                                    </>
-                                  }
-                                  required
-                                  value={widthField.value}
-                                  onChange={widthField.onChange}
-                                  onBlur={widthField.onBlur}
-                                  disabled={readOnly || isSaving}
-                                  invalid={Boolean(
-                                    errors.packages?.[index]?.widthCm,
-                                  )}
-                                  unitLabel={t("form.unit")}
-                                  decreaseLabel={t("form.decrease", {
-                                    field: t("form.widthCm"),
-                                  })}
-                                  increaseLabel={t("form.increase", {
-                                    field: t("form.widthCm"),
-                                  })}
-                                />
-                                <FieldError
-                                  errors={[errors.packages?.[index]?.widthCm]}
-                                />
-                                </>
+                                <div className="space-y-2">
+                                  <DimensionInput
+                                    id={`${formId}-width-${index}`}
+                                    label={
+                                      <>
+                                        {t("form.widthCm")}
+                                        <RequiredMark />
+                                      </>
+                                    }
+                                    required
+                                    value={widthField.value}
+                                    onChange={widthField.onChange}
+                                    onBlur={widthField.onBlur}
+                                    disabled={readOnly || isSaving}
+                                    invalid={Boolean(
+                                      errors.packages?.[index]?.widthCm,
+                                    )}
+                                    unitLabel={t("form.unit")}
+                                    decreaseLabel={t("form.decrease", {
+                                      field: t("form.widthCm"),
+                                    })}
+                                    increaseLabel={t("form.increase", {
+                                      field: t("form.widthCm"),
+                                    })}
+                                  />
+                                  <FieldError
+                                    errors={[errors.packages?.[index]?.widthCm]}
+                                  />
+                                </div>
                               )}
                             />
                             <Controller
                               name={`packages.${index}.heightCm`}
                               control={control}
                               render={({ field: heightField }) => (
-                                <>
-                                <DimensionInput
-                                  id={`${formId}-height-${index}`}
-                                  label={
-                                    <>
-                                      {t("form.heightCm")}
-                                      <RequiredMark />
-                                    </>
-                                  }
-                                  required
-                                  value={heightField.value}
-                                  onChange={heightField.onChange}
-                                  onBlur={heightField.onBlur}
-                                  disabled={readOnly || isSaving}
-                                  invalid={Boolean(
-                                    errors.packages?.[index]?.heightCm,
-                                  )}
-                                  unitLabel={t("form.unit")}
-                                  decreaseLabel={t("form.decrease", {
-                                    field: t("form.heightCm"),
-                                  })}
-                                  increaseLabel={t("form.increase", {
-                                    field: t("form.heightCm"),
-                                  })}
-                                />
-                                <FieldError
-                                  errors={[errors.packages?.[index]?.heightCm]}
-                                />
-                                </>
+                                <div className="space-y-2">
+                                  <DimensionInput
+                                    id={`${formId}-height-${index}`}
+                                    label={
+                                      <>
+                                        {t("form.heightCm")}
+                                        <RequiredMark />
+                                      </>
+                                    }
+                                    required
+                                    value={heightField.value}
+                                    onChange={heightField.onChange}
+                                    onBlur={heightField.onBlur}
+                                    disabled={readOnly || isSaving}
+                                    invalid={Boolean(
+                                      errors.packages?.[index]?.heightCm,
+                                    )}
+                                    unitLabel={t("form.unit")}
+                                    decreaseLabel={t("form.decrease", {
+                                      field: t("form.heightCm"),
+                                    })}
+                                    increaseLabel={t("form.increase", {
+                                      field: t("form.heightCm"),
+                                    })}
+                                  />
+                                  <FieldError
+                                    errors={[errors.packages?.[index]?.heightCm]}
+                                  />
+                                </div>
                               )}
                             />
                             <Field>
@@ -1299,9 +1354,7 @@ export function OrderFormSheet({
                         </li>
                       ))}
                     </ul>
-                    {errors.packages?.root ? (
-                      <FieldError errors={[errors.packages.root]} />
-                    ) : null}
+                    <FieldError>{listError(errors.packages)}</FieldError>
                   </div>
 
                   {readOnly && resolvedId ? (

@@ -64,7 +64,7 @@ export function RegionsHero({
           </span>
         }
         actions={
-          <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:items-end">
+          <div className="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
             {typeof totalElements === "number" ? (
               <PageStat
                 label={t("carriers.regions.hero.totalLabel")}

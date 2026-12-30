@@ -21,11 +21,6 @@ const CONCURRENT_CHANGE_MARKERS = [
   "تم تغيير هذا الطلب من شخص آخر في نفس الوقت",
 ] as const;
 
-const CANCELLED_EDIT_MARKERS = [
-  "cancelled and can no longer be changed",
-  "ملغى ولا يمكن تعديله",
-] as const;
-
 const BOOKED_EDIT_MARKERS = [
   "booked with a shipping partner",
   "already booked",
@@ -49,12 +44,6 @@ export function isConcurrentOrderChange(error: unknown): boolean {
   if (!isApiError(error, 409)) return false;
   const detail = parseApiError(error).detail;
   return CONCURRENT_CHANGE_MARKERS.some((marker) => detail.includes(marker));
-}
-
-export function isCancelledOrderEdit(error: unknown): boolean {
-  if (!isApiError(error, 409)) return false;
-  const detail = parseApiError(error).detail;
-  return CANCELLED_EDIT_MARKERS.some((marker) => detail.includes(marker));
 }
 
 export function isBookedOrderEdit(error: unknown): boolean {
@@ -260,13 +249,6 @@ function mapServerFieldPath(path: string): string | null {
   return null;
 }
 
-export function summarizeZodIssues(error: ZodError): string {
-  const messages = [
-    ...new Set(error.issues.map((issue) => issue.message).filter(Boolean)),
-  ];
-  return messages.slice(0, 4).join("\n");
-}
-
 export function serverErrorOnStep1(error: unknown): boolean {
   const fieldErrors = getFieldErrors(error);
   if (!fieldErrors) return false;
@@ -293,42 +275,36 @@ export function applyZodIssues(
   }
 }
 
-export function applyOrderFieldErrors(
+function applyOrderFieldErrors(
   error: unknown,
   setError: UseFormSetError<OrderFormValues>,
-) {
+): boolean {
   const fieldErrors = getFieldErrors(error);
-  if (!fieldErrors) return;
+  if (!fieldErrors) return false;
 
+  let allMapped = true;
   Object.entries(fieldErrors).forEach(([name, message]) => {
     const mapped = mapServerFieldPath(name);
-    if (!mapped) return;
+    if (!mapped) {
+      allMapped = false;
+      return;
+    }
     setError(mapped as keyof OrderFormValues & string, {
       type: "server",
       message,
     });
   });
+  return allMapped;
 }
 
-export function handleOrderFormError(
+export function applyOrderFormError(
   error: unknown,
   setError: UseFormSetError<OrderFormValues>,
-): string | null {
-  applyOrderFieldErrors(error, setError);
-
+): boolean {
   if (isDuplicateOrderNumberConflict(error)) {
-    const detail = parseApiError(error).detail;
-    setError("orderNumber", { type: "server", message: detail });
-    return detail;
+    setError("orderNumber", { type: "server", message: parseApiError(error).detail });
+    return true;
   }
 
-  if (
-    isCancelledOrderEdit(error) ||
-    isBookedOrderEdit(error) ||
-    isConcurrentOrderChange(error)
-  ) {
-    return parseApiError(error).detail;
-  }
-
-  return parseApiError(error).detail;
+  return applyOrderFieldErrors(error, setError);
 }
